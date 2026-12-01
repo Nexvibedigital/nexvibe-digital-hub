@@ -1,901 +1,897 @@
 {
-  "syncedAt": "2026-12-01T03:03:50.212Z",
+  "syncedAt": "2026-12-01T20:52:16.942Z",
   "items": [
     {
-      "id": "CVE-2026-133779",
-      "published": "2026-11-24T09:17:07.707",
-      "lastModified": "2026-11-25T17:17:38.617",
-      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. The checks matched attribute names as written in the icon, while browsers and the renderer read some names differently.\n\nOn 2.x, fromFile() keys the attributes of the root <svg> element by their local name. A handler like x:onload passed the check, and was then rendered as onload, which runs on load. HTML parsers also read attribute names case-insensitively, so a SMIL animation with ATTRIBUTENAME=\"href\" could set a javascript: URL on a link. And an href in the XLink namespace under another prefix, like q:href, wasn't checked. On 3.x, the sanitizer writes it out as xlink:href, and XML parsers resolve the prefix on both branches.\n\nApplications are exposed when an attacker can influence the SVG of the icons they render. The sources are the same as for CVE-2026-55877, like local icon files and the responses of the Iconify API.\n\nThe sanitizer now checks attributes by local name. It also finds the attributeName of animations in any case, and ignores the prefix of its value.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133779"
-    },
-    {
-      "id": "CVE-2026-133778",
-      "published": "2026-11-24T09:17:07.570",
-      "lastModified": "2026-11-25T17:17:38.470",
-      "description": "#[AsLiveComponent(route: '...')] makes a live component send its requests to another route. The documentation suggests it so that the component lives under a specific firewall, for example. The default /_components/{_live_component}/{_live_action} route still served the component, though. A request to it rendered the component and ran its actions outside the firewall and the access rules of the configured route.\n\nThe request needs props signed by the application, which a page that rendered the component provides. Controller attributes on the component, like #[IsGranted], still applied.\n\nA live component is now only served by the route it is configured with.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133778"
-    },
-    {
-      "id": "CVE-2026-133777",
-      "published": "2026-11-24T09:17:07.423",
-      "lastModified": "2026-11-25T17:17:38.303",
-      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. Browsers parse an inline <svg> element with the rules of SVG, until they meet a start tag like <p>, <img> or <meta>. They then parse the rest of the icon as HTML, and they also parse the content of <title> and <desc> elements as HTML. The sanitizer only checked icons as SVG, so an icon could contain markup that becomes live once parsed as HTML. For example, after a <p> element, a comment can end a <style> element early and add an <img> element with an event handler:\n\n<p/><style><!--</style><img src=1 onerror=alert(1)>--></style>\n\nIn the same way, an icon could add a <base> element to the page, which changes where its relative links and forms go. It could also add a <meta> element that redirects the page.\n\nComments were kept too, while browsers end a comment at <!--> or <!--->. The rest of such a comment then became live markup, even without any HTML element before it.\n\nApplications are exposed when an attacker can influence the SVG of the icons they render. The sources are the same as for CVE-2026-55877, like local icon files and the responses of the Iconify API.\n\nThe sanitizer now removes comments and the elements that make browsers switch to HTML, and only keeps the text of <title> and <desc> elements. It also makes sure that markup in CDATA sections and attribute values can't end a <noscript> element around the icon.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133777"
-    },
-    {
-      "id": "CVE-2026-133776",
-      "published": "2026-11-24T09:17:07.237",
-      "lastModified": "2026-11-25T17:17:38.103",
-      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. When the sanitizer changes an icon, it writes the icon out again as HTML. HTML writes the content of some elements, like <style>, without escaping it. But inside an <svg>, browsers parse the content of a <style> element as markup. Escaped markup in such an element then becomes live in the page:\n\n<path onclick=\"x\"/><style xmlns=\"http://www.w3.org/1999/xhtml\">&lt;img src=x onerror=alert(1)&gt;</style>\n\nThe event handler of the <path> element only makes the sanitizer change the icon. Depending on the version, this affects every <style> element, or the elements of the XHTML namespace, like <style>, <xmp> or <noembed>.\n\nOn 2.x, the elements of the XHTML namespace were also kept. An XHTML <form> or <base> element then becomes live where icons are parsed as XML, like in the Google Maps bridge of ux-map.\n\nApplications are exposed when an attacker can influence the SVG of the icons they render. The sources are the same as for CVE-2026-55877, like local icon files and the responses of the Iconify API.\n\nOn 2.x, the sanitizer now writes icons out as XML, which escapes their text, and only keeps the elements of the SVG namespace. On 3.x, it now only keeps the elements of the SVG namespace.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133776"
-    },
-    {
-      "id": "CVE-2026-133775",
-      "published": "2026-11-24T09:17:07.083",
-      "lastModified": "2026-11-25T17:17:37.957",
-      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. It removes scripts and event handlers everywhere, except inside <style> elements.\n\nUnlike in HTML, the content of an SVG <style> element is parsed as markup. An icon can therefore still run JavaScript in the page with, for example:\n\n<style><script>alert(1)</script></style>\n<style><img src=\"invalid:\" onerror=\"alert(1)\"/></style>\n\nApplications are exposed when an attacker can influence the SVG of the icons they render. The sources are the same as for CVE-2026-55877, like local icon files and the responses of the Iconify API.\n\n<style> elements are now sanitized like any other element, so their descendants lose scripts and event handlers. A <style> element that tries to close itself early is still removed. Otherwise, its CSS is kept.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133775"
-    },
-    {
-      "id": "CVE-2026-133774",
-      "published": "2026-11-24T09:17:06.890",
-      "lastModified": "2026-11-25T17:17:37.760",
-      "description": "A live component protected by #[IsGranted], on its class or on its default action, can be rendered by a caller who is not granted access. POST /_components/{name}/_batch is handled by Symfony\\UX\\LiveComponent\\Controller\\BatchActionController, which has no controller attributes: the attributes of the component are only checked by the sub-request issued for each action. With an empty actions list, no sub-request was issued, and the hydrated component was rendered and returned with a 200.\n\nThe caller needs a valid signed props payload for the component, such as the data-live-props-value of a page that rendered it: one the caller could see before losing access, or a cached or shared page. The checksum binds the props to the component name, not to a user, a session or a time, so such a payload can be replayed. Actions are not affected, since each action of a non-empty batch is still checked in its own sub-request. Components that load data from their props, like an entity identifier, disclose that data to the caller.\n\nBatchActionController now rejects a batch without any action with a BadRequestHttpException. The JavaScript client never sends such a request: it uses the URL of the component when there is no action, /{action} for a single one and /_batch for two or more.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133774"
-    },
-    {
-      "id": "CVE-2026-120950",
-      "published": "2026-11-24T09:17:06.760",
-      "lastModified": "2026-11-25T17:17:33.020",
-      "description": "A stack-based buffer overflow vulnerability exists in the IP block management component of ADM due to insufficient input validation and bounds checking. This vulnerability may allow an authenticated administrator to cause memory corruption, potentially resulting in application crashes or denial of service (DoS).\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 5.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120950"
-    },
-    {
-      "id": "CVE-2026-120945",
-      "published": "2026-11-24T09:17:06.637",
-      "lastModified": "2026-11-25T18:18:47.487",
-      "description": "A relative path traversal vulnerability in the FTP Backup of ADM, allows an attacker controlling a configured FTP server to cause files to be created or overwritten outside the selected NAS backup destination. Successful exploitation can modify or destroy files writable by that identity.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.3,
+      "id": "CVE-2026-132735",
+      "published": "2026-11-24T23:17:29.910",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/Auth/ReauthPrimaryAuthenticationProvider.php, src/Auth/SecondaryAuthenticationProvider.php. This issue affects MediaWiki - OATHAuth Extension: 1.47.",
+      "score": 7.6,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120945"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132735"
     },
     {
-      "id": "CVE-2026-120944",
-      "published": "2026-11-24T09:17:06.507",
-      "lastModified": "2026-11-25T17:17:32.867",
-      "description": "A stack-based buffer overflow vulnerability in the ADM allows remote authenticated administrators to cause a denial of service (service crash) or potentially execute arbitrary code via a crafted tag parameter in settings CGI.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120944"
-    },
-    {
-      "id": "CVE-2026-120943",
-      "published": "2026-11-24T09:17:06.377",
-      "lastModified": "2026-11-25T20:18:31.413",
-      "description": "An improper TLS certificate validation vulnerability exists in the ADM online update service. An unauthenticated attacker capable of performing a Man-in-the-Middle (MitM) attack against the device's firmware update connection can impersonate the update server using an untrusted TLS certificate and supply malicious update metadata. The attacker may cause a crafted firmware image to be installed and execute arbitrary code with root privileges when automatic firmware updates are enabled.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 7.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120943"
-    },
-    {
-      "id": "CVE-2026-120942",
-      "published": "2026-11-24T09:17:06.243",
-      "lastModified": "2026-11-25T18:18:47.360",
-      "description": "A path traversal vulnerability in the regional options of ADM allows attackers to read arbitrary files on the system. The function fails to properly canonicalize user-supplied directory paths, enabling attackers to bypass path restriction checks via crafted path traversal sequences.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 6.7,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120942"
-    },
-    {
-      "id": "CVE-2026-120941",
-      "published": "2026-11-24T09:17:06.110",
-      "lastModified": "2026-11-25T20:18:31.293",
-      "description": "An improper certificate validation vulnerability exists in ADM App Central, due to disabled peer verification within the set-used-server endpoint, enabling an unauthenticated Man-in-the-Middle (MitM) attacker to intercept HTTPS traffic, bypass TLS validation, and modify App Central server redirection settings to cause a persistent service outage for application updates without bypassing package signature verification.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120941"
-    },
-    {
-      "id": "CVE-2026-120933",
-      "published": "2026-11-24T09:17:05.970",
-      "lastModified": "2026-11-25T17:17:32.090",
-      "description": "A cleartext transmission of sensitive information vulnerability in the ADM Notifications allows network eavesdroppers on the outbound network path to obtain Clickatell service credentials via the SMS. When executing an SMS test for Clickatell Communicator Central, the backend function Send_Test_SMS embeds the sensitive contents directly into an unencrypted HTTP request URL. An observer on the NAS network egress path can capture the plain text credentials and message payload since the initial request is transmitted without TLS protection or secret redaction.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120933"
-    },
-    {
-      "id": "CVE-2026-135779",
-      "published": "2026-11-24T08:17:06.147",
-      "lastModified": "2026-11-25T17:17:46.327",
-      "description": "Reliance on an untrusted source of the client address in the WebSocket listener of the NetBird relay server (relay/server/listener/ws) in NetBird versions 0.31.1 through 0.74.7 allows an attacker with an enrolled peer to spoof the source address of their relay connection. The listener used the values of the X-Real-Ip and X-Real-Port request headers as the remote address of the connection unconditionally, without checking that the request came from a trusted upstream proxy. A WebSocket client that sends both headers makes the relay record and use an arbitrary address for its connection, including in the relay connection log, so a client can hide its real address or attribute its connection to another host. Only the relay server is affected; the NetBird client, including the Android and iOS apps, does not run the relay listener. The issue is fixed in version 0.75.0, which honours these headers only for requests whose direct connection address is in a configured set of trusted proxies and ignores them by default.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135779"
-    },
-    {
-      "id": "CVE-2026-134897",
-      "published": "2026-11-24T08:17:06.040",
-      "lastModified": "2026-11-25T17:17:42.467",
-      "description": "An OS command injection vulnerability in ADM allows an authenticated administrator to create an iSCSI LUN with a crafted name and schedule a snapshot. The scheduler embeds the name in a root cron job without correctly neutralizing shell metacharacters, allowing arbitrary command execution as root when the job runs.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134897"
-    },
-    {
-      "id": "CVE-2026-134896",
-      "published": "2026-11-24T08:17:05.937",
-      "lastModified": "2026-11-25T17:17:42.343",
-      "description": "An improper input validation vulnerability in the OpenVPN client configuration import feature of ADM allows authenticated administrative users to execute arbitrary operating system commands via a crafted .ovpn profile.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.4,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134896"
-    },
-    {
-      "id": "CVE-2026-121019",
-      "published": "2026-11-24T08:17:05.787",
-      "lastModified": "2026-11-24T15:17:15.143",
-      "description": "An unauthenticated attacker can trick a local user into generating an offline boot application from a malicious CODESYS project, causing the affected products to write files in arbitrary directories on the engineering workstation. The destination path is derived from attacker-controlled project data, whereas the file name and file contents are generated by the affected products and are not attacker-controlled.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121019"
-    },
-    {
-      "id": "CVE-2026-121018",
-      "published": "2026-11-24T08:17:05.643",
-      "lastModified": "2026-11-24T17:18:12.873",
-      "description": "The affected products insufficiently restrict runtime-supplied visualization commands, allowing local functionality on the engineering workstation to be invoked, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121018"
-    },
-    {
-      "id": "CVE-2026-121017",
-      "published": "2026-11-24T08:17:05.513",
-      "lastModified": "2026-11-24T13:17:21.943",
-      "description": "The affected products insufficiently restrict runtime-supplied visualization data, allowing to invoke local COM/ActiveX functionality on the engineering workstation, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121017"
-    },
-    {
-      "id": "CVE-2026-121016",
-      "published": "2026-11-24T08:17:05.363",
-      "lastModified": "2026-11-28T04:17:01.013",
-      "description": "The affected products insufficiently restrict runtime-supplied visualization data, allowing local program execution on the engineering workstation, if a user is both logged in to a CODESYS Control runtime and operates a visualization. An unauthenticated remote attacker controlling a malicious runtime and tricking a user to trust it, or performing a man-in-the-middle attack on the communication between the CODESYS Control runtime and the engineering workstation, may cause arbitrary code execution on the engineering workstation.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121016"
-    },
-    {
-      "id": "CVE-2026-120948",
-      "published": "2026-11-24T08:17:05.243",
-      "lastModified": "2026-11-25T16:17:38.050",
-      "description": "An OS command injection vulnerability in the PPPoE configuration of ADM allows an authenticated administrator to store shell syntax in the PPPoE account value. When the service loads the resulting configuration, the injected commands can execute with root privileges.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120948"
-    },
-    {
-      "id": "CVE-2026-120947",
-      "published": "2026-11-24T08:17:05.127",
-      "lastModified": "2026-11-25T16:17:37.677",
-      "description": "A potential stack-based buffer overflow exists in ADM Defender Firewall configuration handling. Before the fix, firewall policy processing used string operations without sufficient destination-size checks and did not consistently validate array bounds. Malformed or oversized configuration data may cause an out-of-bounds write and corrupt stack memory.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 5.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120947"
-    },
-    {
-      "id": "CVE-2026-120946",
-      "published": "2026-11-24T08:17:05.003",
-      "lastModified": "2026-11-25T16:17:37.510",
-      "description": "An OS command injection vulnerability in ADM allows remote authenticated administrators to execute arbitrary commands as root. The set action in settings/ddns.cgi fails to sanitize configuration delimiters in user-supplied parameters before writing them into the DDNS configuration file, allowing an attacker to inject directives that execute arbitrary system commands upon service restart.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120946"
-    },
-    {
-      "id": "CVE-2026-120940",
-      "published": "2026-11-24T08:17:04.873",
-      "lastModified": "2026-11-25T17:17:32.720",
-      "description": "A stack-based buffer overflow in the DHCP Server helper of ASUSTOR ADM allows an unauthenticated attacker on the local network to trigger stack memory corruption by sending a crafted DHCP hostname to a device with DHCP Server enabled. This may disrupt DHCP service.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 2.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120940"
-    },
-    {
-      "id": "CVE-2026-120936",
-      "published": "2026-11-24T08:17:04.753",
-      "lastModified": "2026-11-25T16:17:36.950",
-      "description": "An arbitrary file creation and truncation vulnerability exists in the File Explorer of ADM. An authenticated low-privileged user can upload a file with crafted path components containing quote and redirection characters. When music.cgi processes the entry for audio playback operations, the unescaped path string breaks out of the expected argument context in the internal command parser. This causes the system execution helper to open the attacker-specified path with root privileges using O_TRUNC, allowing remote attackers to truncate or create arbitrary system files.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
+      "id": "CVE-2026-132734",
+      "published": "2026-11-24T23:17:29.790",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/connectors/EDConnectorDb.php, includes/connectors/EDConnectorLdap.php, includes/presets/Test.php, includes/presets/docker-compose.yml. This issue affects MediaWiki - ExternalData Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 8.7,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120936"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132734"
     },
     {
-      "id": "CVE-2026-120935",
-      "published": "2026-11-24T08:17:04.620",
-      "lastModified": "2026-11-25T17:17:32.333",
-      "description": "An argument injection vulnerability exists in the settings/vpn.cgi endpoint in the ADM. When processing a WireGuard profile, the internal command parser removes quotes and performs a quote-agnostic scan on arguments without properly sanitizing redirection operators. An authenticated administrator can supply a crafted parameter to cause the execution helper to open and truncate arbitrary files on the filesystem with root privileges, resulting in an arbitrary file truncation and denial-of-service (DoS) condition.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120935"
+      "id": "CVE-2026-132733",
+      "published": "2026-11-24T23:17:29.660",
+      "lastModified": "2026-12-01T20:18:22.767",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files src/SpecialMathWikibase.php. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132733"
     },
     {
-      "id": "CVE-2026-120934",
-      "published": "2026-11-24T08:17:04.427",
-      "lastModified": "2026-11-25T17:17:32.213",
-      "description": "An External Control of File Name or Path (Argument Injection) vulnerability in the settings/notification.cgi component of ADM allows authenticated remote administrators to create or truncate arbitrary files with root privileges via crafted request parameters. An authenticated administrator can truncate arbitrary critical files across the root filesystem, leading to system failure or Denial of Service (DoS).\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120934"
-    },
-    {
-      "id": "CVE-2026-10084",
-      "published": "2026-11-24T08:17:04.263",
-      "lastModified": "2026-11-25T17:17:31.820",
-      "description": "An unauthenticated attacker can send an unsigned SAML single logout request to force users to log out of Grafana Enterprise instances configured for SAML single logout (improper signature verification).",
+      "id": "CVE-2026-132732",
+      "published": "2026-11-24T23:17:29.533",
+      "lastModified": "2026-12-01T20:18:22.643",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files extension.json, modules/ext.math.popup.js. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10084"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132732"
     },
     {
-      "id": "CVE-2026-105431",
-      "published": "2026-11-24T08:17:04.130",
-      "lastModified": "2026-11-25T17:17:31.527",
-      "description": "A protection mechanism failure in the userspace firewall of the NetBird client (client/firewall/uspfilter) in NetBird versions 0.55.0 through 0.74.6 allows an attacker who controls an enrolled peer to bypass the access control rules of another peer by sending IP-fragmented packets. The packet filter returned an allow verdict for any IPv4 fragment, and for any IPv6 packet carrying a Fragment extension header, before evaluating the ACL rules. This applied to the leading fragment as well as to continuation fragments, so no part of a fragmented datagram was filtered and ports denied by policy could be reached. The userspace filter is the packet filter wherever the client does not program the kernel firewall, which includes the Android and iOS apps. The issue is fixed in version 0.74.7, in the Android app from version 0.6.0 and in the iOS app from version 0.3.3, which evaluate fragments against the same ACL rules as unfragmented packets.",
+      "id": "CVE-2026-132731",
+      "published": "2026-11-24T23:17:29.403",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GuidedTour Extension. This vulnerability is associated with program files modules/ext.guidedTour.lib.internal.js. This issue affects MediaWiki - GuidedTour Extension: 1.45, 1.46, 1.47.",
+      "score": 4.6,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132731"
+    },
+    {
+      "id": "CVE-2026-132730",
+      "published": "2026-11-24T23:17:29.277",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Specials/SpecialUserRights.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132730"
+    },
+    {
+      "id": "CVE-2026-132729",
+      "published": "2026-11-24T23:17:29.143",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - Score Extension. This vulnerability is associated with program files includes/Score.php. This issue affects MediaWiki - Score Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 2.1,
       "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105431"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132729"
     },
     {
-      "id": "CVE-2026-105430",
-      "published": "2026-11-24T08:17:03.997",
-      "lastModified": "2026-11-25T17:17:31.383",
-      "description": "Deserialization of untrusted data in the relay server handshake of NetBird versions 0.29.0 through 0.74.7 allows an unauthenticated remote attacker to reach the Go encoding/gob decoder with attacker-supplied bytes before any credential is checked, which can lead to denial of service of the relay server. The deprecated Hello handshake message was still accepted before authentication and its token was decoded with gob.NewDecoder (shared/relay/auth/hmac) before the HMAC signature was verified. The handshake buffer limits the input to 212 bytes and the pre-authentication phase to 10 seconds, so there is no impact on confidentiality or integrity and the impact on availability depends on a separate weakness in the gob decoder of the Go toolchain used to build the relay server, such as CVE-2024-34156. The Auth handshake, used by clients since version 0.29.1, does not use gob. The issue is fixed in version 0.75.0, which removes the Hello handshake and the gob-based token decoding.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105430"
-    },
-    {
-      "id": "CVE-2026-105428",
-      "published": "2026-11-24T08:17:02.677",
-      "lastModified": "2026-11-25T17:17:31.237",
-      "description": "Binding to an unrestricted IP address in the netstack SOCKS5 proxy of the NetBird client (client/iface/netstack) in NetBird versions before 0.74.7 allows an unauthenticated attacker on the same network as the client to relay traffic through the client into its NetBird overlay network. When the client runs in netstack mode (NB_USE_NETSTACK_MODE=true), it starts a SOCKS5 proxy, without authentication, that is meant to bridge applications on the local host into the userspace WireGuard stack. The listener was bound to 0.0.0.0 instead of the loopback address, so any host that can reach the proxy port (1080 by default) can connect and reach peers and internal resources with the network position of the affected client. Netstack mode is not enabled by default. The issue is fixed in version 0.74.7, which binds the proxy to 127.0.0.1 by default.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105428"
-    },
-    {
-      "id": "CVE-2026-134893",
-      "published": "2026-11-24T07:17:19.723",
-      "lastModified": "2026-11-25T17:17:42.107",
-      "description": "An externally controlled format string vulnerability in the Snapshot CGI components of ADM allows an authenticated administrator to cause repeatable premature termination of affected privileged CGI requests by supplying crafted input.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
+      "id": "CVE-2026-132728",
+      "published": "2026-11-24T23:17:29.020",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Special/SpecialAbuseFilter.php, includes/View/AbuseFilterViewTestBatch.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
       "score": 5.1,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134893"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132728"
     },
     {
-      "id": "CVE-2026-120951",
-      "published": "2026-11-24T07:17:19.590",
-      "lastModified": "2026-11-25T17:17:33.150",
-      "description": "An externally-controlled format string vulnerability exists in the authenticated upload_wireguard action of settings/vpnupload.cgi in the ADM. The CGI takes an attacker-controlled WireGuard profile name, inserts it into a JSON object, serializes it, and passes the resulting formatted string directly to printf as the format argument without validation or escaping. An authenticated remote attacker can exploit this vulnerability by sending format string specifiers, or leverage variadic read/write primitives within the non-PIE, non-Canary root CGI to potentially achieve arbitrary remote code execution with root privileges.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120951"
+      "id": "CVE-2026-132727",
+      "published": "2026-11-24T23:17:28.890",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Ballots/BallotStatus.php, includes/Pages/VotePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132727"
     },
     {
-      "id": "CVE-2026-120932",
-      "published": "2026-11-24T07:17:19.393",
-      "lastModified": "2026-11-25T16:17:36.820",
-      "description": "A format string vulnerability has been reported in the Internal Backup of ADM. User-controlled input from the source_folders parameter is passed by internalbackup.cgi to a shared string-copy routine in libbackup.so.0.0 and used directly as the format-string argument to snprintf() without corresponding variadic arguments. This may allow an authenticated attacker to disclose process memory addresses or trigger unintended memory writes that terminate the affected CGI process.\nAffected products and versions include: from ADM 4.1.0 through ADM 4.3.3.RY62 as well as from ADM 5.0.0 through ADM 5.1.4.RM62.",
+      "id": "CVE-2026-132726",
+      "published": "2026-11-24T23:17:28.767",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Deserialization of Untrusted Data vulnerability in Wikimedia Foundation MediaWiki - Echo Extension. This vulnerability is associated with program files includes/Model/Event.php. This issue affects MediaWiki - Echo Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 9.2,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132726"
+    },
+    {
+      "id": "CVE-2026-132725",
+      "published": "2026-11-24T23:17:28.640",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki - OAuth Extension. This vulnerability is associated with program files src/Frontend/SpecialPages/SpecialMWOAuth.php. This issue affects MediaWiki - OAuth Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 5.1,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120932"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132725"
     },
     {
-      "id": "CVE-2026-135202",
-      "published": "2026-11-24T06:17:08.080",
-      "lastModified": "2026-11-24T17:18:19.513",
-      "description": "Several plugins for WordPress published by WP connect (Orders Sync to Airtable for WooCommerce, Add-On for Contact Form 7 to Notion, WP Sync for Notion – Notion to WordPress, Add-On for Contact Form 7 to Airtable, Add-on Brevo for Gravity Forms, and Air WP Sync – Airtable to WordPress) contain embedded malicious code (a backdoor) in the versions listed. The affected releases unconditionally load a backdoor module (includes/airwp-online.php) that runs on every request via the 'init' hook and on a half-hourly WP-Cron event, sends site information (site URL, PHP, WordPress and OS versions, and the server user) to a remote command-and-control server at tascredit-pay.com with TLS certificate verification disabled, and executes the PHP code returned by that server via eval(). The module also accepts queued commands that run shell commands, read, write and delete arbitrary files, query arbitrary database tables, dump the users table including password hashes, drop a webshell into the uploads directory, and install persistent hourly code execution. This makes it possible for unauthenticated attackers in control of the remote server, or able to intercept its traffic, to execute arbitrary code on the server and fully compromise affected sites. All affected plugins have been closed on WordPress.org and no patched versions are available; we strongly recommend uninstalling them and running a complete malware scan.",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135202"
-    },
-    {
-      "id": "CVE-2026-129544",
-      "published": "2026-11-24T06:17:07.940",
-      "lastModified": "2026-11-25T17:17:35.323",
-      "description": "Zoraxy provided by Zoraxy Project does not add HttpOnly attribute to session cookies that allows an attacker to retrieve session cookies via a script executed on the browser.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129544"
-    },
-    {
-      "id": "CVE-2026-128798",
-      "published": "2026-11-24T06:17:07.803",
-      "lastModified": "2026-11-27T17:17:37.933",
-      "description": "Any connected WiFi client can fetch device info and meeting recording metadata without credentials.",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128798"
-    },
-    {
-      "id": "CVE-2026-128797",
-      "published": "2026-11-24T06:17:07.683",
-      "lastModified": "2026-11-27T17:17:37.810",
-      "description": "Web administration panel (port 8080) binds to all network interfaces including public IPv6 addresses, making internal API endpoints reachable over WAN without firewall protection (related to CVE-2026-50224).",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128797"
-    },
-    {
-      "id": "CVE-2026-128796",
-      "published": "2026-11-24T06:17:07.553",
-      "lastModified": "2026-11-26T04:17:10.173",
-      "description": "System service 'antaiuiserver' exposes transaction 14 (sendMyATCmd) & 4, allowing ANY app on device to send arbitrary AT commands to modem without permissions (no READ_PHONE_STATE, SEND_SMS). Enables reading IMEI, IMSI, ICCID, and managing SMS.",
-      "score": 8.5,
+      "id": "CVE-2026-132724",
+      "published": "2026-11-24T23:17:28.520",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - EasyTimeline Extension. This vulnerability is associated with program files scripts/EasyTimeline.pl. This issue affects MediaWiki - EasyTimeline Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 8.7,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128796"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132724"
     },
     {
-      "id": "CVE-2026-128795",
-      "published": "2026-11-24T06:17:07.423",
-      "lastModified": "2026-11-26T04:17:10.053",
-      "description": "After authentication, /user/getNetworkStatus discloses SIM phone number, cell tower ID (enabling geolocation), and network type.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128795"
-    },
-    {
-      "id": "CVE-2026-128794",
-      "published": "2026-11-24T06:17:07.300",
-      "lastModified": "2026-11-26T04:17:09.940",
-      "description": "Admin password stored in plaintext at /data/data/com.acer.android.m3.webserver/shared_prefs/userInfo.xml, allowing any app with root or file access to read credentials directly.",
+      "id": "CVE-2026-132723",
+      "published": "2026-11-24T23:17:28.383",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Api/ApiInvalidateImageRecommendation.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 6.9,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128794"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132723"
     },
     {
-      "id": "CVE-2026-128793",
-      "published": "2026-11-24T06:17:07.170",
-      "lastModified": "2026-11-26T04:17:09.823",
-      "description": "Accessible without authentication via /user/resetPasswordFlagTest, forcing a password change prompt on the next admin login.",
+      "id": "CVE-2026-132722",
+      "published": "2026-11-24T23:17:28.260",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Mentorship/Provider/CommunityStructuredMentorProvider.php, includes/Specials/SpecialEnrollAsMentor.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132722"
+    },
+    {
+      "id": "CVE-2026-132721",
+      "published": "2026-11-24T23:17:28.130",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files extension.json, includes/Api/ApiSetMentor.php, includes/MentorDashboard/MenteeOverview/StarredMenteesStore.php, includes/Mentorship/ChangeMentor.php, includes/Rest/Handler/UserImpactHandler.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 6.9,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128793"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132721"
     },
     {
-      "id": "CVE-2026-127026",
-      "published": "2026-11-24T06:17:07.063",
-      "lastModified": "2026-11-24T17:56:30.220",
-      "description": "The 3D Website Builder WordPress plugin through 2.0.3 does not perform any authorisation check in one of its publicly accessible AJAX actions, and the nonce guarding it is exposed to visitors on any page embedding the 3D Website Builder WordPress plugin through 2.0.3's shortcode, allowing unauthenticated users to permanently delete any of the 3D Website Builder WordPress plugin through 2.0.3's 3D builder objects and their slides.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127026"
-    },
-    {
-      "id": "CVE-2026-127011",
-      "published": "2026-11-24T06:17:06.953",
-      "lastModified": "2026-11-24T17:56:30.220",
-      "description": "The Foxtool All-in-One: Contact chat button, Custom login, Media optimize images WordPress plugin through 2.5.4 does not check that the current user owns or may delete a post's featured image before permanently deleting it along with the post, allowing users with a role as low as Contributor to delete arbitrary image attachments from the media library, such as those uploaded by administrators, when the option to delete attached images on post deletion is enabled.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127011"
-    },
-    {
-      "id": "CVE-2026-105304",
-      "published": "2026-11-24T06:17:06.630",
-      "lastModified": "2026-11-25T17:17:31.107",
-      "description": "ACME challenge routing logic of Zoraxy fails to validate request URIs properly, that allows an attacker to send an arbitrary request to a service on the internal network.",
-      "score": 8.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105304"
-    },
-    {
-      "id": "CVE-2026-105303",
-      "published": "2026-11-24T06:17:06.463",
-      "lastModified": "2026-11-25T17:17:30.963",
-      "description": "The log viewer of Zoraxy admin panel fails to neutralize the output properly, that may cause an arbitrary script to be executed on the administrator's browser.",
-      "score": 6.1,
+      "id": "CVE-2026-132720",
+      "published": "2026-11-24T23:17:27.960",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Allocation of Resources Without Limits or Throttling vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/ApiVisualEditorEdit.php. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 6.9,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105303"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132720"
     },
     {
-      "id": "CVE-2026-135457",
-      "published": "2026-11-24T05:18:22.923",
-      "lastModified": "2026-11-24T13:17:28.997",
-      "description": "A security flaw has been discovered in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. This impacts an unknown function of the file page_action/install/install.php of the component Installer Endpoint. The manipulation of the argument db_name results in code injection. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
-      "score": 7.3,
+      "id": "CVE-2026-132719",
+      "published": "2026-11-24T23:17:27.827",
+      "lastModified": "2026-12-01T20:18:22.517",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/parser/Sanitizer.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132719"
+    },
+    {
+      "id": "CVE-2026-132718",
+      "published": "2026-11-24T23:17:27.697",
+      "lastModified": "2026-12-01T20:18:22.370",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files resources/skins.minerva.scripts/page-issues/overlay/pageIssuesOverlay.js. This issue affects MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132718"
+    },
+    {
+      "id": "CVE-2026-132717",
+      "published": "2026-11-24T23:17:27.567",
+      "lastModified": "2026-12-01T20:18:22.220",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files i18n/wikimediaoverrides/en.json. This issue affects MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.6,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132717"
+    },
+    {
+      "id": "CVE-2026-132716",
+      "published": "2026-11-24T23:17:27.437",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - MobileFrontend Extension. This vulnerability is associated with program files includes/Transforms/QuickFactsTransform.php. This issue affects MediaWiki - MobileFrontend Extension: 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132716"
+    },
+    {
+      "id": "CVE-2026-132715",
+      "published": "2026-11-24T23:17:27.297",
+      "lastModified": "2026-12-01T20:18:22.050",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/SpecialEditChecks.php. This issue affects MediaWiki - VisualEditor Extension: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132715"
+    },
+    {
+      "id": "CVE-2026-132714",
+      "published": "2026-11-24T23:17:27.160",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiBlock.php, includes/Api/ApiUnblock.php, includes/ParamValidator/TypeDef/UserDef.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132714"
+    },
+    {
+      "id": "CVE-2026-132713",
+      "published": "2026-11-24T23:17:27.023",
+      "lastModified": "2026-12-01T20:18:21.897",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files extension.json, modules/ve-mw/dm/nodes/ve.dm.MWLanguageVariantNode.js, modules/ve-mw/ui/contextitems/ve.ui.MWLanguageVariantNodeContextItem.js, modules/ve-mw/ui/inspectors/ve.ui.MWLanguageVariantInspector.js. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132713"
+    },
+    {
+      "id": "CVE-2026-132712",
+      "published": "2026-11-24T23:17:26.890",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki, mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Core/Sanitizer.php. This issue affects MediaWiki, mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132712"
+    },
+    {
+      "id": "CVE-2026-132711",
+      "published": "2026-11-24T23:17:26.763",
+      "lastModified": "2026-12-01T20:18:21.730",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Wt2Html/TT/AttributeExpander.php. This issue affects mediawiki/services/parsoid: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132711"
+    },
+    {
+      "id": "CVE-2026-132710",
+      "published": "2026-11-24T23:17:26.637",
+      "lastModified": "2026-11-24T23:17:26.637",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Rest/Handler/ParsoidHandler.php. This issue affects MediaWiki: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 8.7,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135457"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132710"
     },
     {
-      "id": "CVE-2026-9790",
-      "published": "2026-11-24T04:17:38.043",
-      "lastModified": "2026-11-26T04:17:12.813",
-      "description": "Endpoints accessible without authentication from any WiFi client (e.g., /user/hasSimCard, /user/pooling, /api/device-info).",
-      "score": 10,
+      "id": "CVE-2026-132709",
+      "published": "2026-11-24T23:17:26.517",
+      "lastModified": "2026-12-01T20:18:21.560",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Wt2Html/DOM/Handlers/TableFixups.php. This issue affects mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132709"
+    },
+    {
+      "id": "CVE-2026-132708",
+      "published": "2026-11-24T23:17:26.380",
+      "lastModified": "2026-12-01T20:18:21.387",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Core/Sanitizer.php. This issue affects mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132708"
+    },
+    {
+      "id": "CVE-2026-132707",
+      "published": "2026-11-24T23:17:26.253",
+      "lastModified": "2026-12-01T20:18:21.220",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki, MediaWiki - Translate Extension. This vulnerability is associated with program files includes/Output/OutputPage.php. This issue affects MediaWiki, MediaWiki - Translate Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132707"
+    },
+    {
+      "id": "CVE-2026-132706",
+      "published": "2026-11-24T23:17:26.130",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiQueryPageProps.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132706"
+    },
+    {
+      "id": "CVE-2026-132705",
+      "published": "2026-11-24T23:17:25.997",
+      "lastModified": "2026-12-01T20:18:21.093",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - UrlShortener Extension. This vulnerability is associated with program files includes/SpecialUrlShortener.php. This issue affects MediaWiki - UrlShortener Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 2.1,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132705"
+    },
+    {
+      "id": "CVE-2026-132703",
+      "published": "2026-11-24T23:17:25.867",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - CommunityRequests Extension. This vulnerability is associated with program files includes/AbstractWishlistSpecialPage.php. This issue affects MediaWiki - CommunityRequests Extension: 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132703"
+    },
+    {
+      "id": "CVE-2026-132702",
+      "published": "2026-11-24T23:17:25.740",
+      "lastModified": "2026-12-01T20:18:20.967",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CommunityRequests Extension. This vulnerability is associated with program files includes/EntityDataRenderer.php. This issue affects MediaWiki - CommunityRequests Extension: 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132702"
+    },
+    {
+      "id": "CVE-2026-132701",
+      "published": "2026-11-24T23:17:25.607",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiSectionTranslationPublish.php, includes/Store/SectionTranslationStore.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132701"
+    },
+    {
+      "id": "CVE-2026-132700",
+      "published": "2026-11-24T23:17:25.477",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiContentTranslationPublish.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132700"
+    },
+    {
+      "id": "CVE-2026-132699",
+      "published": "2026-11-24T23:17:25.340",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiSectionTranslationDelete.php, includes/Store/SectionTranslationStore.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132699"
+    },
+    {
+      "id": "CVE-2026-132698",
+      "published": "2026-11-24T23:17:25.207",
+      "lastModified": "2026-12-01T20:18:20.833",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/Special/SpecialAutomaticTranslation.php, minT/src/mintHome.js, minT/src/useUrlHelper.js. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132698"
+    },
+    {
+      "id": "CVE-2026-132697",
+      "published": "2026-11-24T23:17:25.073",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - EmailAuth Extension. This vulnerability is associated with program files includes/EmailAuthSecondaryAuthenticationProvider.php. This issue affects MediaWiki - EmailAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 9.1,
       "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9790"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132697"
     },
     {
-      "id": "CVE-2026-135746",
-      "published": "2026-11-24T04:17:34.150",
-      "lastModified": "2026-11-24T19:18:13.960",
-      "description": "An off-by-one error in String::WriteOneByte() in Samsung lwnode can cause a one-byte out-of-bounds write when copying a UTF-16 string",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135746"
-    },
-    {
-      "id": "CVE-2026-135745",
-      "published": "2026-11-24T04:17:33.987",
-      "lastModified": "2026-11-24T18:25:32.637",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds read vulnerability in the curves filter in libavfilter/vf_curves.c that allows attackers to read past lookup tables by supplying planar high bit depth samples exceeding the nominal depth. Attackers can craft video files with unmasked gbrp9 to gbrp14 samples passed through the rawvideo decoder to crash applications or leak heap contents into output video.",
-      "score": 6.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135745"
-    },
-    {
-      "id": "CVE-2026-135744",
-      "published": "2026-11-24T04:17:33.820",
-      "lastModified": "2026-11-28T04:17:05.333",
-      "description": "FFmpeg before 9.1 contains an out-of-bounds read vulnerability in the lut1d filter in libavfilter/vf_lut3d.c that allows attackers to read heap memory by supplying planar high bit depth samples above the nominal depth. Attackers can craft 9, 10, 12 or 14 bit planar RGB video processed with a large 1D LUT to crash applications or disclose heap contents in output pixels.",
+      "id": "CVE-2026-132696",
+      "published": "2026-11-24T23:17:24.943",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/HTMLForm/RecoveryCodesRemoveTemporaryForm.php, src/HTMLForm/RecoveryCodesStatusForm.php, src/Module/RecoveryCodes.php, src/Special/OATHManage.php. This issue affects MediaWiki - OATHAuth Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3.",
       "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135744"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132696"
     },
     {
-      "id": "CVE-2026-135743",
-      "published": "2026-11-24T04:17:33.657",
-      "lastModified": "2026-11-24T18:25:47.820",
-      "description": "FFmpeg 4.3 before 9.1 contains a heap out-of-bounds read and write vulnerability in the dynaudnorm filter because cqueue_resize() miscalculates gain history queue element counts when gausssize changes at runtime. Attackers can send gausssize commands via asendcmd scripts or an unauthenticated azmq filter to corrupt heap memory, crashing the process or potentially executing code.",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135743"
-    },
-    {
-      "id": "CVE-2026-135742",
-      "published": "2026-11-24T04:17:33.490",
-      "lastModified": "2026-11-24T18:26:03.887",
-      "description": "FFmpeg before 9.1 contains a heap buffer overflow vulnerability in recv_msg() of the zmq and azmq filters that allows unauthenticated network attackers to corrupt memory by sending oversized command messages. Attackers can send a 4 GiB message to the default listening port, truncating the int buffer size so memcpy() writes past the heap allocation and crashes FFmpeg.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135742"
-    },
-    {
-      "id": "CVE-2026-135741",
-      "published": "2026-11-24T04:17:33.320",
-      "lastModified": "2026-11-24T16:28:55.747",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds read vulnerability in libavfilter/vf_lut2.c because the second input's pixel format is unrestricted when the output depth option is set. Attackers can supply crafted media such as monoblack BMP or PBM images to index beyond lookup tables, crashing applications or leaking heap contents into output video.",
+      "id": "CVE-2026-132695",
+      "published": "2026-11-24T23:17:24.813",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Pages/DetailsPage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
       "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135741"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132695"
     },
     {
-      "id": "CVE-2026-135740",
-      "published": "2026-11-24T04:17:33.157",
-      "lastModified": "2026-11-28T04:17:05.190",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds write vulnerability in libavfilter/vf_readeia608.c because build_histogram() does not clamp high bit depth luma samples to the nominal maximum. Attackers can supply crafted 9, 10, 12 or 14 bit gray or YUV video to corrupt heap memory, causing crashes or possibly code execution.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135740"
+      "id": "CVE-2026-132694",
+      "published": "2026-11-24T23:17:24.687",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/Key/WebAuthnKey.php. This issue affects MediaWiki - OATHAuth Extension: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 9.1,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132694"
     },
     {
-      "id": "CVE-2026-135739",
-      "published": "2026-11-24T04:17:32.987",
-      "lastModified": "2026-11-24T17:18:42.430",
-      "description": "FFmpeg 7.1 before 9.1 contains an out-of-bounds read vulnerability in libavfilter/vf_scale.c that allows attackers to read past the filter input array by sending width or height commands using ref variables. Attackers can send such commands via sendcmd scripts or unauthenticated zmq or azmq filters, causing config_props() to dereference an invalid pointer and crash the process.",
+      "id": "CVE-2026-132693",
+      "published": "2026-11-24T23:17:24.560",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Authentication vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/SpecialPage/FormSpecialPage.php, includes/SpecialPage/SpecialPage.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132693"
+    },
+    {
+      "id": "CVE-2026-132692",
+      "published": "2026-11-24T23:17:24.423",
+      "lastModified": "2026-12-01T20:18:20.703",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files modules/ext.securepoll.htmlform/translation/pages/ResultPage.js. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132692"
+    },
+    {
+      "id": "CVE-2026-132691",
+      "published": "2026-11-24T23:17:24.290",
+      "lastModified": "2026-11-24T23:17:24.290",
+      "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Pages/VotePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132691"
+    },
+    {
+      "id": "CVE-2026-132690",
+      "published": "2026-11-24T23:17:24.157",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files includes/Pages/CreatePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132690"
+    },
+    {
+      "id": "CVE-2026-132689",
+      "published": "2026-11-24T23:17:24.027",
+      "lastModified": "2026-11-24T23:17:24.027",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files includes/Pages/TranslatePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132689"
+    },
+    {
+      "id": "CVE-2026-132688",
+      "published": "2026-11-24T23:17:23.897",
+      "lastModified": "2026-12-01T20:18:20.567",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files modules/ext.checkUser.tempAccounts/ipReveal.js. This issue affects MediaWiki - CheckUser Extension: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132688"
+    },
+    {
+      "id": "CVE-2026-132687",
+      "published": "2026-11-24T23:17:23.760",
+      "lastModified": "2026-11-24T23:17:23.760",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/ApiQueryCheckUser.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132687"
+    },
+    {
+      "id": "CVE-2026-132686",
+      "published": "2026-11-24T23:17:23.630",
+      "lastModified": "2026-12-01T20:18:20.430",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files modules/ext.checkUser/checkuser/checkUserHelper/buildUserElement.js. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132686"
+    },
+    {
+      "id": "CVE-2026-132685",
+      "published": "2026-11-24T23:17:23.510",
+      "lastModified": "2026-11-24T23:17:23.510",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/ApiQueryCheckUserLog.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132685"
+    },
+    {
+      "id": "CVE-2026-132684",
+      "published": "2026-11-24T23:17:23.380",
+      "lastModified": "2026-11-24T23:17:23.380",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This vulnerability is associated with program files includes/specials/SpecialCentralNoticeBanners.php. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132684"
+    },
+    {
+      "id": "CVE-2026-132683",
+      "published": "2026-11-24T23:17:23.247",
+      "lastModified": "2026-11-24T23:17:23.247",
+      "description": "Vulnerability in Wikimedia Foundation MediaWiki - AntiSpoof Extension. This vulnerability is associated with program files includes/AntiSpoof.php. This issue affects MediaWiki - AntiSpoof Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132683"
+    },
+    {
+      "id": "CVE-2026-132682",
+      "published": "2026-11-24T23:17:23.117",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Parser/AbuseFilterTokenizer.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132682"
+    },
+    {
+      "id": "CVE-2026-132681",
+      "published": "2026-11-24T23:17:22.980",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/View/AbuseFilterViewRevert.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132681"
+    },
+    {
+      "id": "CVE-2026-132679",
+      "published": "2026-11-24T23:17:22.830",
+      "lastModified": "2026-11-24T23:17:22.830",
+      "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files includes/Api/ApiGlobalBlock.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132679"
+    },
+    {
+      "id": "CVE-2026-132678",
+      "published": "2026-11-24T23:17:22.697",
+      "lastModified": "2026-11-24T23:17:22.697",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files extension.json, includes/Api/ApiQueryGlobalBlocks.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.43, 1.45, 1.46, 1.47.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132678"
+    },
+    {
+      "id": "CVE-2026-132677",
+      "published": "2026-11-24T23:17:22.557",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/CheckUser/ApiQueryCheckUserActionsResponse.php, src/CheckUser/Pagers/CheckUserGetActionsPager.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132677"
+    },
+    {
+      "id": "CVE-2026-132676",
+      "published": "2026-11-24T23:17:22.423",
+      "lastModified": "2026-12-01T20:18:20.293",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/SuggestedInvestigations/Formatters/StatusReasonFormatter.php. This issue affects MediaWiki - CheckUser Extension: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132676"
+    },
+    {
+      "id": "CVE-2026-132675",
+      "published": "2026-11-24T23:17:22.290",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/Rest/Handler/BatchTemporaryAccountHandler.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132675"
+    },
+    {
+      "id": "CVE-2026-132674",
+      "published": "2026-11-24T23:17:22.160",
+      "lastModified": "2026-11-24T23:17:22.160",
+      "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Media/PNGMetadataExtractor.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
       "score": 6.5,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135739"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132674"
     },
     {
-      "id": "CVE-2026-135738",
-      "published": "2026-11-24T04:17:32.827",
-      "lastModified": "2026-11-24T17:23:21.687",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds write vulnerability in libavfilter/vf_signalstats.c that allows attackers to corrupt heap memory by supplying high bit depth samples exceeding the nominal maximum. Attackers can craft planar 9 to 14 bit YUV video whose unclamped samples or saturation values index past histogram ends, crashing applications or possibly executing code.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135738"
-    },
-    {
-      "id": "CVE-2026-135737",
-      "published": "2026-11-24T04:17:32.670",
-      "lastModified": "2026-11-24T17:23:57.750",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds write and read vulnerability in the tmidequalizer filter that allows attackers to corrupt memory by supplying high bit depth samples exceeding the nominal maximum. Attackers can craft planar 9, 10, 12 or 14 bit video so compute_histogram16() and apply_contrast_change16() index unclamped samples, crashing applications, corrupting the heap, and leaking heap contents.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135737"
-    },
-    {
-      "id": "CVE-2026-135736",
-      "published": "2026-11-24T04:17:32.500",
-      "lastModified": "2026-11-24T17:26:04.777",
-      "description": "FFmpeg 4.4 before 9.1 contains a heap out-of-bounds read and write vulnerability in libavfilter/vf_deband.c that allows attackers to corrupt heap memory by sending a runtime coupling command. Attackers can send a 'deband coupling 1' command via sendcmd or an unauthenticated zmq filter, making chroma planes be processed at luma dimensions to crash the process or potentially execute code.",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135736"
-    },
-    {
-      "id": "CVE-2026-135735",
-      "published": "2026-11-24T04:17:32.317",
-      "lastModified": "2026-11-28T04:17:05.047",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds read vulnerability in filter_slice_rgba_planar() that allows attackers to read beyond lookup tables using unmasked high bit depth planar samples. Attackers can supply crafted video with samples exceeding the nominal depth, passed unchanged by rawvideo, to crash the application or leak heap contents into output video.",
-      "score": 6.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135735"
-    },
-    {
-      "id": "CVE-2026-135734",
-      "published": "2026-11-24T04:17:32.137",
-      "lastModified": "2026-11-24T18:26:19.497",
-      "description": "FFmpeg before 9.1 contains a heap out-of-bounds write vulnerability in the deflicker filter that lets attackers corrupt heap memory via unclamped high bit depth luma samples. Attackers can supply crafted video whose luma values exceed the nominal depth, making calc_avgy16() increment counters past the histogram allocation, causing crashes or possibly code execution.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135734"
-    },
-    {
-      "id": "CVE-2026-135733",
-      "published": "2026-11-24T04:17:31.953",
-      "lastModified": "2026-11-24T18:26:26.603",
-      "description": "FFmpeg through 9.1 contains an insecure default configuration in the zmq and azmq filters of libavfilter/f_zmq.c that binds an unauthenticated command socket to all interfaces on TCP port 5555. Remote attackers can send 'TARGET COMMAND [ARG]' messages passed to avfilter_graph_send_command() to change filter runtime parameters and alter processed audio or video.",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135733"
-    },
-    {
-      "id": "CVE-2026-135732",
-      "published": "2026-11-24T04:17:31.773",
-      "lastModified": "2026-11-24T18:26:33.490",
-      "description": "FFmpeg before 9.1 contains an out-of-bounds read vulnerability in mxf_write_d10_audio_packet() in libavformat/mxfenc.c because mxf_init() accepts unsupported D-10 audio codecs. Attackers can supply a crafted input with a non-PCM multichannel audio stream remuxed to D-10 MXF to leak heap memory into the output file or crash the application.",
-      "score": 6.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135732"
-    },
-    {
-      "id": "CVE-2026-135731",
-      "published": "2026-11-24T04:17:31.613",
-      "lastModified": "2026-11-28T04:17:04.903",
-      "description": "FFmpeg before 9.1 contains an integer overflow in send_picture() of libavformat/rtpenc_vc2hq.c that leaves the bit reader without a buffer, causing a NULL pointer dereference. Attackers can supply a Dirac/VC-2 stream with a picture data unit of about 256 MiB or more to crash applications packetizing it to RTP.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135731"
-    },
-    {
-      "id": "CVE-2026-135730",
-      "published": "2026-11-24T04:17:31.413",
-      "lastModified": "2026-11-25T14:01:11.557",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory vulnerability in vpk_read_header() in libavformat/vpk.c that computes a last block size not divisible by the channel count. Attackers can supply a crafted VPK file with a large channel count so the last audio packet exposes leftover heap memory contents.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135730"
-    },
-    {
-      "id": "CVE-2026-135729",
-      "published": "2026-11-24T04:17:31.233",
-      "lastModified": "2026-11-24T18:02:29.000",
-      "description": "FFmpeg before 9.1 contains an XML injection vulnerability in write_adaptation_set() in libavformat/webmdashenc.c that writes stream language metadata unescaped into the AdaptationSet lang attribute. Attackers can supply crafted WebM files whose track language contains quotes or angle brackets to inject attributes or elements, controlling segment URLs and representations in generated MPD manifests.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135729"
-    },
-    {
-      "id": "CVE-2026-135728",
-      "published": "2026-11-24T04:17:31.000",
-      "lastModified": "2026-11-24T18:06:34.823",
-      "description": "FFmpeg before 9.1 contains a signed integer overflow vulnerability in libavformat/dashdec.c that allows attackers to crash applications by supplying a crafted DASH manifest. Attackers can craft an MPD manifest with very long BaseURL and SegmentTemplate strings to overflow max_url_size, causing undersized URL allocations and denial of service.",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135728"
-    },
-    {
-      "id": "CVE-2026-135727",
-      "published": "2026-11-24T04:17:30.833",
-      "lastModified": "2026-11-24T18:50:29.273",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in rfc4175_handle_packet() in libavformat/rtpdec_rfc4175.c that leaks heap contents into decoded video frames. Attackers can send RTP streams containing only some scan lines of a frame, leaving av_malloc buffer bytes uninitialized and exposing process heap memory in displayed, stored or re-streamed video.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135727"
-    },
-    {
-      "id": "CVE-2026-135726",
-      "published": "2026-11-24T04:17:30.670",
-      "lastModified": "2026-11-28T04:17:04.760",
-      "description": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in rdt_parse_packet() in libavformat/rdt.c that allows remote attackers to crash applications by omitting the ASMRuleBook SDP attribute. Attackers can serve an RTSP session selecting RDT transport without ASMRuleBook, then send an RDT data packet to crash ffmpeg or ffprobe.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135726"
-    },
-    {
-      "id": "CVE-2026-135725",
-      "published": "2026-11-24T04:17:30.507",
-      "lastModified": "2026-11-24T18:55:44.200",
-      "description": "FFmpeg before 9.1 contains a stack-based buffer overflow vulnerability in ff_rtmp_packet_write() in libavformat/rtmppkt.c that allows malicious RTMP servers to overflow a 16-byte header buffer. Attackers can send a Set Chunk Size packet on a high channel id with an extended timestamp, which handle_chunk_size() echoes back, corrupting the publishing client's stack.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135725"
-    },
-    {
-      "id": "CVE-2026-135724",
-      "published": "2026-11-24T04:17:30.347",
-      "lastModified": "2026-11-25T14:24:58.287",
-      "description": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in avformat_stream_group_create() in libavformat/options.c that sets the group type before allocating parameters. Attackers can supply crafted HEIF/AVIF files whose tile grid parsing under allocation failure makes ff_free_stream_group() dereference a NULL tile_grid, crashing the application.",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135724"
-    },
-    {
-      "id": "CVE-2026-135723",
-      "published": "2026-11-24T04:17:30.177",
-      "lastModified": "2026-11-24T20:36:17.940",
-      "description": "FFmpeg before 9.1 contains a double free vulnerability in the fill_marker() function of libavformat/imf_cpl.c that frees a Marker label without clearing the pointer when default scope allocation fails. Attackers can supply a crafted Composition Playlist with a Marker Label lacking a scope attribute, triggering a second free in imf_marker_free() under memory pressure and causing memory corruption or a crash.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135723"
-    },
-    {
-      "id": "CVE-2026-135722",
-      "published": "2026-11-24T04:17:30.013",
-      "lastModified": "2026-11-28T04:17:04.613",
-      "description": "FFmpeg before 9.1 contains a heap-based buffer overflow vulnerability in peak_init_writer() and wav_write_packet() in libavformat/wavenc.c that allows attackers to corrupt heap memory by supplying audio with zero channels. Attackers can provide a crafted PCM stream declaring no channels for WAV output with peak envelope enabled, causing out-of-bounds writes past peak_maxpos and peak_maxneg arrays, crashes, and potential code execution.",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135722"
-    },
-    {
-      "id": "CVE-2026-135721",
-      "published": "2026-11-24T04:17:29.850",
-      "lastModified": "2026-11-27T14:21:12.127",
-      "description": "FFmpeg before 9.1 contains an infinite loop vulnerability in ff_rtp_send_vc2hq() in libavformat/rtpenc_vc2hq.c that accepts a Dirac next parse offset of zero. Attackers can supply crafted Dirac/VC-2 video remuxed to the RTP muxer, causing the parsing pointer to never advance and consume CPU indefinitely.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135721"
-    },
-    {
-      "id": "CVE-2026-135720",
-      "published": "2026-11-24T04:17:29.687",
-      "lastModified": "2026-11-25T15:21:11.057",
-      "description": "FFmpeg 9.0 before 9.1 contains a NULL pointer dereference vulnerability in dash_read_header() in libavformat/dashdec.c when building LCEVC stream groups without checking for a missing codecs string. Attackers can supply a crafted MPD manifest with a representation declaring a dependencyId but no codecs attribute to crash applications using the DASH demuxer.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135720"
-    },
-    {
-      "id": "CVE-2026-135719",
-      "published": "2026-11-24T04:17:29.523",
-      "lastModified": "2026-11-25T15:21:18.790",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in dxa_read_packet() in libavformat/dxa.c that ignores short avio_read() results for CMAP palette data. Attackers can supply a crafted DXA stream over a stalling network source so uninitialized stack bytes are copied into returned video packets and decoded frames.",
-      "score": 2.5,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135719"
-    },
-    {
-      "id": "CVE-2026-135718",
-      "published": "2026-11-24T04:17:29.360",
-      "lastModified": "2026-11-25T15:21:27.717",
-      "description": "FFmpeg 7.0 before 9.1 contains an out-of-bounds read vulnerability in dvdvideo_audio_stream_add_all() in libavformat/dvdvideodec.c when parsing menu audio streams. Attackers can supply a crafted DVD image whose menu IFO declares more than 8 audio streams, reading past the audio_control array and crashing applications.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135718"
-    },
-    {
-      "id": "CVE-2026-135717",
-      "published": "2026-11-24T04:17:29.190",
-      "lastModified": "2026-11-28T04:17:04.470",
-      "description": "FFmpeg 8.0 before 9.1 contains a use of uninitialized memory vulnerability in opus_parse_packet() in libavformat/rtpdec_opus.c that reads the Opus TOC byte from stale buffer memory when parsing empty RTP payloads. A malicious RTSP server or RTP sender can deliver an empty Opus payload to cause incorrect packet durations and leak bits of stale memory through pkt->duration.",
-      "score": 2.5,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135717"
-    },
-    {
-      "id": "CVE-2026-135716",
-      "published": "2026-11-24T04:17:29.023",
-      "lastModified": "2026-11-25T15:21:46.773",
-      "description": "FFmpeg before 9.1 contains an out-of-bounds write vulnerability in build_frame_code() in libavformat/nutenc.c that allows attackers to corrupt the header_len[] array by supplying inputs with many audio streams. Attackers can remux a crafted input with many audio streams to NUT, causing out-of-bounds reads past static header tables and crashing the application.",
-      "score": 6.6,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135716"
-    },
-    {
-      "id": "CVE-2026-135715",
-      "published": "2026-11-24T04:17:28.853",
-      "lastModified": "2026-11-27T14:15:09.573",
-      "description": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in the AVIF muxer in libavformat/movenc.c that allows attackers to crash the application through streams with unknown pixel formats. Attackers can supply a crafted input whose video stream is stream-copied to AVIF, causing unchecked av_pix_fmt_desc_get() results to be dereferenced, resulting in denial of service.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135715"
-    },
-    {
-      "id": "CVE-2026-135714",
-      "published": "2026-11-24T04:17:28.677",
-      "lastModified": "2026-11-27T14:12:21.610",
-      "description": "FFmpeg before 9.1 contains an information disclosure vulnerability in amf_get_field_value2() in libavformat/rtmppkt.c that NUL-terminates truncated AMF strings at the declared length instead of bytes read. A malicious RTMP server, or connecting client in listen mode, can send truncated onStatus or _error strings to leak uninitialized stack memory through log messages.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135714"
-    },
-    {
-      "id": "CVE-2026-135713",
-      "published": "2026-11-24T04:17:28.513",
-      "lastModified": "2026-11-28T04:17:04.323",
-      "description": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in libavformat/mmst.c that allows malicious MMS servers to crash clients by sending malformed ASF headers. Attackers can send an ASF header lacking a packet size or stream properties, causing mms_open() to return success after freeing state and crash on first read.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135713"
-    },
-    {
-      "id": "CVE-2026-135712",
-      "published": "2026-11-24T04:17:28.343",
-      "lastModified": "2026-11-25T19:14:18.993",
-      "description": "FFmpeg before 9.1 contains an integer overflow vulnerability in the split_planes size check of write_packet() in libavformat/img2enc.c that allows out-of-bounds heap reads. Attackers can supply a crafted input whose rawvideo stream declares very large width and height, remuxed into .y image files, to leak heap memory into output files or crash the application.",
-      "score": 6.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135712"
-    },
-    {
-      "id": "CVE-2026-135711",
-      "published": "2026-11-24T04:17:28.173",
-      "lastModified": "2026-11-25T19:20:15.537",
-      "description": "FFmpeg before 9.1 contains an XML injection vulnerability in ttml_write_header() in libavformat/ttmlenc.c that writes stream language metadata unescaped into the xml:lang attribute. Attackers can supply media files, such as Matroska subtitle tracks with crafted Language values, to inject markup into converted TTML documents and alter downstream parsing or rendering.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135711"
-    },
-    {
-      "id": "CVE-2026-135710",
-      "published": "2026-11-24T04:17:28.007",
-      "lastModified": "2026-11-25T17:15:03.747",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in vmd_read_packet() in libavformat/sierravmd.c that leaves 16 packet bytes unwritten for Indeo3 frames. Attackers can supply a crafted VMD file with Indeo3 video to expose leftover heap contents in demuxed packets, such as stream-copied output files.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135710"
-    },
-    {
-      "id": "CVE-2026-135709",
-      "published": "2026-11-24T04:17:27.830",
-      "lastModified": "2026-11-25T19:05:19.310",
-      "description": "FFmpeg before 9.1 contains an out-of-bounds write vulnerability in ogg_buffer_data() in libavformat/oggenc.c because ogg_buffer_page() leaves a full page current after failed allocation. When page allocation fails, a memset with length (size_t)-1 or an overflowing memcpy writes past the segment table, causing heap memory corruption and crashes when writing Ogg output.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135709"
-    },
-    {
-      "id": "CVE-2026-135708",
-      "published": "2026-11-24T04:17:27.667",
-      "lastModified": "2026-11-28T04:17:04.170",
-      "description": "FFmpeg 8.0 before 9.1 contains an improper URL scheme validation vulnerability in the WHIP muxer that allows malicious WHIP servers to create or truncate local files via the Location header. Attackers can return a file: URL that dispose_session() opens read-write with truncation on teardown, destroying arbitrary user-writable files or redirecting requests to other protocols.",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135708"
-    },
-    {
-      "id": "CVE-2026-135707",
-      "published": "2026-11-24T04:17:27.493",
-      "lastModified": "2026-11-25T19:22:54.567",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory vulnerability in nist_read_header() in libavformat/nistspheredec.c, where an inverted ff_alloc_extradata() return check leaves the embedded-shorten extradata byte uninitialized. Attackers can supply a crafted NIST SPHERE file declaring pcm,embedded-shorten coding to leak an uninitialized heap byte into copied output or trigger a NULL pointer write on allocation failure.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135707"
-    },
-    {
-      "id": "CVE-2026-135706",
-      "published": "2026-11-24T04:17:27.327",
-      "lastModified": "2026-11-25T19:31:49.153",
-      "description": "FFmpeg before 9.1 contains a heap buffer overflow vulnerability in modplug_read_header() in libavformat/libmodplug.c that allocates the buffer using max_size instead of sz. When max_size is set to 0, attackers can supply crafted module files that avio_read() copies into a zero-sized buffer, causing memory corruption, crashes, or possible code execution.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135706"
-    },
-    {
-      "id": "CVE-2026-135705",
-      "published": "2026-11-24T04:17:27.130",
-      "lastModified": "2026-11-27T13:34:44.280",
-      "description": "FFmpeg before 9.1 contains a stack out-of-bounds read vulnerability in ff_h264_parse_framesize() in libavformat/rtpdec_h264.c when parsing an SDP a=framesize attribute lacking a height. Attackers controlling an RTSP server DESCRIBE response or a crafted .sdp file can make atoi() read past the line buffer, crashing clients or parsing stale stack bytes.",
-      "score": 6.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135705"
-    },
-    {
-      "id": "CVE-2026-135704",
-      "published": "2026-11-24T04:17:26.963",
-      "lastModified": "2026-11-28T04:17:04.020",
-      "description": "FFmpeg before 9.1 contains an information disclosure vulnerability in the MXG demuxer's mxg_read_packet() that allows attackers to leak uninitialized heap memory through truncated marker segments. Attackers can supply a crafted MXG file ending in a truncated APP13 segment with a large declared length, causing uninitialized heap contents to be emitted as audio packet payload, for example into remuxed output files.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135704"
-    },
-    {
-      "id": "CVE-2026-135703",
-      "published": "2026-11-24T04:17:26.793",
-      "lastModified": "2026-11-26T01:05:57.827",
-      "description": "FFmpeg before 9.1 contains an uninitialized memory use vulnerability in asfrtp_parse_packet() in libavformat/rtpdec_asf.c that allows malicious RTP sources to leak heap contents by supplying an oversized ASF packet length. Attackers controlling an RTSP server with an x-asf-pf payload can set len_off beyond the RTP payload so the ASF demuxer returns stale heap memory as demuxed media data.",
-      "score": 3.3,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135703"
-    },
-    {
-      "id": "CVE-2026-135456",
-      "published": "2026-11-24T04:17:26.590",
-      "lastModified": "2026-11-28T04:17:02.993",
-      "description": "A vulnerability was identified in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. This affects an unknown function of the file page_action/user/user_profile.php. The manipulation of the argument update_profile_info leads to cross-site request forgery. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-132673",
+      "published": "2026-11-24T23:17:22.030",
+      "lastModified": "2026-11-24T23:17:22.030",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Specials/SpecialChangeCredentials.php, includes/Specials/SpecialLinkAccounts.php, includes/Specials/SpecialUnlinkAccounts.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
       "score": 4.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135456"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132673"
     },
     {
-      "id": "CVE-2026-135455",
-      "published": "2026-11-24T04:17:26.380",
-      "lastModified": "2026-11-24T17:18:26.177",
-      "description": "A vulnerability was determined in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. The impacted element is an unknown function of the file page_action/nav_bar/chat_system.php of the component Live Chat. Executing a manipulation of the argument send_message_chat can lead to cross site scripting. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
-      "score": 3.5,
-      "severity": "LOW",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135455"
+      "id": "CVE-2026-132672",
+      "published": "2026-11-24T23:17:21.903",
+      "lastModified": "2026-12-01T18:17:20.090",
+      "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Search/SearchHighlighter.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132672"
     },
     {
-      "id": "CVE-2026-134880",
-      "published": "2026-11-24T04:17:26.247",
-      "lastModified": "2026-11-25T16:17:42.027",
-      "description": "XML::Sig versions before 0.74 for Perl allow code execution via a document's Algorithm attribute that verify resolves to a function name and calls.\n\nThe text after the last `#` in the DigestMethod and SignatureMethod Algorithm attributes is looked up with Digest::SHA->can. That returns a code reference for any fully qualified function name, Perl builtins in the CORE namespace included. The digest function is called on the canonical form of the referenced element, so the document picks both the function and its argument.\n\nAn attacker who can submit a signed document can run a command as the verifying process.",
+      "id": "CVE-2026-132671",
+      "published": "2026-11-24T23:17:21.780",
+      "lastModified": "2026-11-24T23:17:21.780",
+      "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/View/AbuseFilterViewTestBatch.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132671"
+    },
+    {
+      "id": "CVE-2026-132670",
+      "published": "2026-11-24T23:17:21.650",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiQueryRevisionsBase.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 8.7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132670"
+    },
+    {
+      "id": "CVE-2026-132669",
+      "published": "2026-11-24T23:17:21.517",
+      "lastModified": "2026-11-24T23:17:21.517",
+      "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - EditAccount Extension.",
+      "score": 9.3,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132669"
+    },
+    {
+      "id": "CVE-2026-132657",
+      "published": "2026-11-24T23:17:21.377",
+      "lastModified": "2026-11-30T15:23:08.957",
+      "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Title/Title.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+      "score": 5.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132657"
+    },
+    {
+      "id": "CVE-2026-123626",
+      "published": "2026-11-24T23:17:20.347",
+      "lastModified": "2026-11-24T23:17:20.347",
+      "description": "Akaunting 3.3.0 contains a stored cross-site scripting vulnerability in the company localisation date format. An authenticated Manager can store an arbitrary date format. When another authenticated user opens a recurring invoice, Akaunting formats dates with that value and sends the result to a raw HTML schedule description, causing attacker-controlled markup to execute in the victim's Akaunting origin.",
+      "score": 7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123626"
+    },
+    {
+      "id": "CVE-2026-66734",
+      "published": "2026-11-24T22:18:53.403",
+      "lastModified": "2026-11-24T22:18:53.403",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-66734"
+    },
+    {
+      "id": "CVE-2026-57840",
+      "published": "2026-11-24T22:18:53.097",
+      "lastModified": "2026-11-24T22:18:53.097",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57840"
+    },
+    {
+      "id": "CVE-2026-57838",
+      "published": "2026-11-24T22:18:53.040",
+      "lastModified": "2026-11-24T22:18:53.040",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57838"
+    },
+    {
+      "id": "CVE-2026-57837",
+      "published": "2026-11-24T22:18:52.960",
+      "lastModified": "2026-11-24T22:18:52.960",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57837"
+    },
+    {
+      "id": "CVE-2026-16665",
+      "published": "2026-11-24T22:18:51.420",
+      "lastModified": "2026-11-30T15:25:02.140",
+      "description": "Summary\n\nMCUboot enforces several security-critical invariants on the boot, image-swap, and validation paths using assert(). In a standard release/production build (NDEBUG defined) assert() expands to a no-op, so an invariant the code intends to halt on instead falls through, and execution continues with the bad or inconsistent state. Where the guarded condition is attacker-influenceable through the flash-write boundary (serial-recovery / DFU), this is a security check that is simply absent in release builds.\n\nThis is one root cause (assert-as-security-guard, no-op under NDEBUG) with one fix approach (replace the security-critical asserts with real fail-closed checks), so it is filed as a single advisory covering the enumerated sites.\n\nWorst reachable instance — inconsistent swap status completes the swap without validation\n\nIn the swap-resume status read, an inconsistent status (erased_sections > 1) is detected, logged, and — when MCUBOOT_VALIDATE_PRIMARY_SLOT is disabled — is meant to abort, because \"there is no way to be sure the swapped primary slot is OK.\" The abort is assert(0):\n\nboot/bootutil/src/swap_move.c:181-194 — if (erased_sections > 1) { ... #if !defined(MCUBOOT_VALIDATE_PRIMARY_SLOT) / ... abort! / assert(0); #endif }, then execution falls through to compute bs->op/idx/state from the inconsistent status (lines 197-208) and return 0 (success).\nboot/bootutil/src/swap_offset.c:266-280 — identical pattern; falls through to bs->op/idx/state and return 0.\nboot/bootutil/src/swap_scratch.c:227-241 — same invalid/assert(0) pattern for the scratch backend.\n\nUnder NDEBUG with primary-slot validation off, the inconsistent status is neither aborted (assert is a no-op) nor re-validated (validation off), so boot_complete_partial_swap() finishes the swap on inconsistent metadata and the primary slot is booted without a signature check. An attacker who can write the swap-status trailer can craft the inconsistent status.\n\nReachability (threat model). Secondary slot + scratch trailers are A2-writable by definition (that is what a DFU upload is). Under MCUBOOT_SERIAL_RECOVERY the primary trailer is A2-writable too: boot/boot_serial/src/boot_serial.c:978 opens flash_area_id_from_multi_image_slot(img_num, 0) (== primary) and writes from offset 0 bounded by area_size, so it can paint the primary swap-status/magic. This is how the A2 (recovery/DFU, unauthenticated by design) attacker influences the guarded condition. Property violated: P1 (image authenticity / secure-boot bypass) when un-revalidated content is booted, and P6 (boot/recovery availability).\n\nSecond reachable instance — resume-path swap_size from an unguarded trailer\n\nboot/bootutil/src/loader.c:1190-1193: the swap resume branch does fap = boot_find_status(...); assert(fap != NULL); rc = boot_read_swap_size(fap, &bs->swap_size); assert(rc == 0);. boot_find_status() (boot/bootutil/src/bootutil_misc.c:166-204) searches {scratch, primary} and, on no-valid-magic-match, returns the last-iterated area (primary), not NULL — so assert(fap != NULL) cannot fire even in debug, and under NDEBUG neither assert fires. swap_size is then read from an A2-writable (serial-recovery primary, or scratch) trailer with no fail-closed handling. This is the same swap-metadata-trust family as the recorded resume/swap_size disclosure.\n\nReachable-security sites (center the fix here)\n\n1. boot/bootutil/src/swap_move.c:193 — inconsistent-status assert(0), falls through to complete swap. A2 + !VALIDATE_PRIMARY. [worst]\n2. boot/bootutil/src/swap_offset.c:278 — same, swap-offset backend.\n3. boot/bootutil/src/swap_scratch.c:239 — same, swap-scratch backend.\n4. boot/bootutil/src/loader.c:1191 and :1193 — resume assert(fap != NULL) / assert(rc == 0) guarding swap_size read from an A2-writable trailer; compounded by boot_find_status() never returning NULL.\n\n(Truncated. The full description is in the advisory: https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-cr9j-p626-pwcc)",
+      "score": 7.4,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16665"
+    },
+    {
+      "id": "CVE-2026-16663",
+      "published": "2026-11-24T22:18:51.263",
+      "lastModified": "2026-11-30T15:25:02.140",
+      "description": "MCUboot's encrypted serial-recovery path contains an attacker-controlled out-of-bounds stack write in decrypt_region_inplace() in boot/boot_serial/src/boot_serial_encryption.c. The routine decrypts an uploaded encrypted image one flash sector at a time into a sector-sized stack VLA buf[sz], but when the current sector is still inside the image header it sets the destination index to the absolute header size (idx = hdr->ih_hdr_size; at boot/boot_serial/src/boot_serial_encryption.c:156) and then decrypts into &buf[idx]. The correct sibling routine boot/bootutil/src/loader.c:876 uses the sector-relative idx = hdr->ih_hdr_size - abs_off; the serial path is missing the - abs_off term, so for any sector after the first the index runs past the end of the stack buffer.\n\nThe ih_hdr_size field is a uint16_t taken verbatim from the uploaded image header. On the second sector onward, when ih_hdr_size exceeds the sector size, &buf[idx] points beyond buf and boot_enc_decrypt() writes attacker-controlled plaintext into adjacent stack frames. The path is reached pre-authentication: bs_upload() calls boot_handle_enc_fw() (boot/boot_serial/src/boot_serial.c:1208) after upload, and the pre-decryption signature gate in decrypt_image_inplace() is compiled out (#if 0 at boot/boot_serial/src/boot_serial_encryption.c:226-233), so the header is never validated before decryption.\n\nA second error in the same window computation affects the first sector. When a sector holds both the end of the header and the start of the TLV area, the decrypt length is clamped to tlv_off - (off + bytes_copied), measured from the start of the sector rather than from idx (boot/boot_serial/src/boot_serial_encryption.c:166). An encrypted image whose header and payload end within the first sector is therefore decrypted for ih_hdr_size bytes more than it should be: into the TLV area and, when the image ends near the end of the sector, past buf. This form needs no oversized header, so even an ordinary small encrypted image can trigger it, and it reaches devices with sectors of up to about 128 KiB rather than only those whose sector is smaller than the 16-bit ih_hdr_size.\n\nReaching the sink requires a build with MCUBOOT_ENC_IMAGES and serial recovery enabled, and access to the device's serial/USB recovery interface (unauthenticated by design). With the public-key encryption schemes the AES content key is wrapped to the device's public encryption key, so an attacker can author a fully crafted encrypted image — including a malicious ih_hdr_size — without the image-signing private key. The result is a controllable stack memory-corruption inside the bootloader before any signature check, providing a path to code execution in the secure-boot root of trust that bypasses image authentication, as well as a denial-of-service. A 2048-byte out-of-bounds write was reproduced under AddressSanitizer (sz=4096, off=4096, ih_hdr_size=6144).\n\nOn releases before v2.0.0 (v1.9.0 and v1.10.0) the destination is a file-scope static uint8_t buf[SOC_FLASH_ERASE_BLK_SZ] in .bss rather than the stack VLA described above — the code then lived in boot/zephyr/single_loader.c, before commit c9fa6088 relocated it to boot/boot_serial/src/boot_serial_encryption.c and changed the buffer's storage class. The out-of-bounds write is equally real and equally pre-authentication on those releases, but it corrupts adjacent static data rather than the stack, so a stack-smashing proof of concept written against a current release will not reproduce as-is there.",
+      "score": 8.4,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16663"
+    },
+    {
+      "id": "CVE-2026-135817",
+      "published": "2026-11-24T22:18:51.063",
+      "lastModified": "2026-11-30T20:17:47.757",
+      "description": "A vulnerability was determined in beenuar AiSOC up to 17.0.0. Affected by this vulnerability is an unknown functionality of the component AuditMiddleware. This manipulation causes improper verification of cryptographic signature. The attack may be initiated remotely. Upgrading to version 17.1.0 addresses this issue. Patch name: 8f2224299124010536ff0e3ebcd9efb0149af26c. Upgrading the affected component is recommended.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135817"
+    },
+    {
+      "id": "CVE-2026-135816",
+      "published": "2026-11-24T22:18:50.847",
+      "lastModified": "2026-11-30T18:18:32.880",
+      "description": "A flaw has been found in GouguCMS up to 4.08.18. This affects the function detail of the file app/home/controller/Pages.php. Executing a manipulation can lead to code injection. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135816"
+    },
+    {
+      "id": "CVE-2026-135815",
+      "published": "2026-11-24T22:18:50.643",
+      "lastModified": "2026-11-25T15:17:42.263",
+      "description": "A vulnerability was found in zhblue hustoj up to 26.08.19. Affected is the function prepare_files of the file trunk/core/judge_client/judge_client.cc. The manipulation results in os command injection. The attack can be launched remotely. The exploit has been made public and could be used. Upgrading to version 26.10.31 is able to address this issue. The patch is identified as 07c73e1434c4c8e49094396c7d93bb09d6f159a4. It is suggested to upgrade the affected component.",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135815"
+    },
+    {
+      "id": "CVE-2026-135814",
+      "published": "2026-11-24T22:18:50.430",
+      "lastModified": "2026-11-30T18:18:32.723",
+      "description": "A vulnerability has been found in zhblue hustoj up to 26.08.19. This impacts an unknown function of the file trunk/core/judged/judged.cc of the component Judge Daemon Sandbox. The manipulation leads to execution with unnecessary privileges. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 26.10.31 will fix this issue. The identifier of the patch is 07c73e1434c4c8e49094396c7d93bb09d6f159a4/b5488154c7842fbfa0c38af93a737a85622cdf86. The affected component should be upgraded.",
+      "score": 7.4,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135814"
+    },
+    {
+      "id": "CVE-2026-133456",
+      "published": "2026-11-24T22:18:50.277",
+      "lastModified": "2026-11-30T20:17:46.593",
+      "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.11.1 before 0.11.3, anyone with an Exa Search Monitor trigger's URL can start one run of the owner's workflow per request with fake event data, even when a secret is set. The workflow runs with the owner's saved credentials and credits, and nothing is returned to the attacker. This issue is fixed in version 0.11.3.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133456"
+    },
+    {
+      "id": "CVE-2026-124284",
+      "published": "2026-11-24T22:18:49.567",
+      "lastModified": "2026-11-27T15:17:36.480",
+      "description": "A critical security vulnerability affects certain authentication methods in Genetec Security Center, including external identity providers using OpenID Connect (OIDC) or SAML 2.0, and Active Directory Federation Services (AD FS) using WS-Trust or WS-Federation.\nUnder specific conditions, successful exploitation may allow an unauthenticated attacker to gain unauthorized access to the system with the privileges of an affected user. Successful exploitation requires a specific combination of conditions to be met, which reduces the likelihood of a successful attack.",
       "score": 9.8,
       "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134880"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124284"
     },
     {
-      "id": "CVE-2026-128791",
-      "published": "2026-11-24T04:17:22.243",
-      "lastModified": "2026-11-26T04:17:09.710",
-      "description": "Any WiFi client can send HTTP DELETE to /meeting-recording/delete to permanently delete files without authentication.",
-      "score": 10,
+      "id": "CVE-2026-61513",
+      "published": "2026-11-24T21:18:31.793",
+      "lastModified": "2026-11-27T14:53:37.457",
+      "description": "VeraCrypt through 1.26.31 on Linux contains an improper path restriction vulnerability in the elevated CoreService, which passes the path and owner UID from a SetFileOwnerRequest directly to chown() in CoreUnix::SetFileOwner without target validation on Linux. An attacker with an active elevated CoreService session and same-UID access who reopens the request pipe through /proc/<pid>/fd/<n> can take ownership of arbitrary system files such as /etc/passwd and /etc/shadow, achieving full root compromise.",
+      "score": 7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61513"
+    },
+    {
+      "id": "CVE-2026-61512",
+      "published": "2026-11-24T21:18:31.613",
+      "lastModified": "2026-11-27T14:55:17.500",
+      "description": "VeraCrypt before 1.26.30 on Linux contains a command injection vulnerability in CoreUnix::CheckFilesystem that allows a local attacker with same-UID access and an active elevated CoreService session to execute arbitrary commands by injecting an unsanitized VirtualDevice value into a shell command string. Attackers can reopen the request pipe through /proc/<pid>/fd/<n> and supply a crafted VirtualDevice value such as /dev/null; <command> to achieve arbitrary command execution as root.",
+      "score": 7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61512"
+    },
+    {
+      "id": "CVE-2026-136540",
+      "published": "2026-11-24T21:18:21.350",
+      "lastModified": "2026-12-01T17:17:32.420",
+      "description": "LiteLLM Secret Manager oidc Resolver Information Disclosure Vulnerability. This vulnerability allows remote attackers to disclose sensitive information on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the secret resolution handler. The issue results from the lack of proper validation of user-supplied input prior to using it to access environment variables. An attacker can leverage this in conjunction with other vulnerabilities to execute arbitrary code in the context of the service account. Was ZDI-CAN-31482.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136540"
+    },
+    {
+      "id": "CVE-2026-136539",
+      "published": "2026-11-24T21:18:21.220",
+      "lastModified": "2026-12-01T17:17:32.293",
+      "description": "LiteLLM Pass-Through Endpoint Code Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the handling of pass_through_endpoints. The issue results from the lack of proper validation of code before it is executed via module import. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-31433.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136539"
+    },
+    {
+      "id": "CVE-2026-136538",
+      "published": "2026-11-24T21:18:21.100",
+      "lastModified": "2026-12-01T17:17:32.170",
+      "description": "LiteLLM Virtual Key Model Alias Incorrect Authorization Privilege Escalation Vulnerability. This vulnerability allows remote attackers to escalate privileges on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the handling of virtual key model aliases. The issue results from incorrect authorization. An attacker can leverage this vulnerability to escalate privileges to resources normally protected from the user. Was ZDI-CAN-32649.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136538"
+    },
+    {
+      "id": "CVE-2026-136537",
+      "published": "2026-11-24T21:18:20.970",
+      "lastModified": "2026-12-01T17:17:32.037",
+      "description": "LiteLLM key_management_endpoints Missing Authorization Security Feature Bypass Vulnerability. This vulnerability allows remote attackers to bypass security features on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the key_management_endpoints module. The issue results from the lack of authorization prior to allowing access to functionality. An attacker can leverage this vulnerability to escalate privileges to resources normally protected from the user. Was ZDI-CAN-32342.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136537"
+    },
+    {
+      "id": "CVE-2026-136536",
+      "published": "2026-11-24T21:18:20.843",
+      "lastModified": "2026-11-24T21:18:20.843",
+      "description": "LiteLLM is_request_body_safe  Server-Side Request Forgery Information Disclosure Vulnerability. This vulnerability allows remote attackers to disclose sensitive information on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the handling of the api_base parameter in chat completion requests. The issue results from the lack of proper validation of a URI prior to accessing resources. An attacker can leverage this vulnerability to disclose information in the context of the service account. Was ZDI-CAN-29838.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136536"
+    },
+    {
+      "id": "CVE-2026-136535",
+      "published": "2026-11-24T21:18:20.720",
+      "lastModified": "2026-12-01T05:18:36.440",
+      "description": "LiteLLM MCP Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of LiteLLM. Authentication is required to exploit this vulnerability.\n\nThe specific flaw exists within the handling of MCP stdio configurations. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-31815.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136535"
+    },
+    {
+      "id": "CVE-2026-136534",
+      "published": "2026-11-24T21:18:20.593",
+      "lastModified": "2026-11-30T21:17:22.903",
+      "description": "Devin Desktop Uncontrolled Search Path Element Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Devin Desktop. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the configuration of the Electron framework. The product loads a script file from an unsecured location. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-33385.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136534"
+    },
+    {
+      "id": "CVE-2026-136522",
+      "published": "2026-11-24T21:18:20.433",
+      "lastModified": "2026-11-25T15:17:46.720",
+      "description": "CubeWP Forms before 1.1.13 contains an unauthenticated stored cross-site scripting vulnerability that allows attackers to inject malicious JavaScript by submitting unregistered field names through the public REST route cubewp-custom-form/v1/submit/, which bypasses its own nonce check and saves unsanitized values due to a missing default case in the sanitizer, later rendered unescaped on the admin Leads detail page. Attackers can send a single crafted GET request containing a script payload in a custom form field to execute arbitrary JavaScript in an administrator's wp-admin session when the lead is viewed, enabling full site takeover such as creating a new administrator account.",
+      "score": 9.6,
       "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128791"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136522"
     },
     {
-      "id": "CVE-2026-135454",
-      "published": "2026-11-24T03:17:09.167",
-      "lastModified": "2026-11-24T17:18:25.967",
-      "description": "A vulnerability was found in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. The affected element is the function sql_action of the file config/connect.php of the component Student Management Module. Performing a manipulation results in sql injection. The attack may be initiated remotely. The exploit has been made public and could be used. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The project was informed of the problem early through an issue report but has not responded yet.",
-      "score": 6.3,
+      "id": "CVE-2026-135812",
+      "published": "2026-11-24T21:18:19.683",
+      "lastModified": "2026-11-30T20:17:47.570",
+      "description": "A weakness has been identified in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. Impacted is an unknown function. This manipulation causes cross-site request forgery. The attack is possible to be carried out remotely. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 4.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135454"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135812"
     },
     {
-      "id": "CVE-2026-135453",
-      "published": "2026-11-24T03:17:08.970",
-      "lastModified": "2026-11-24T13:17:28.843",
-      "description": "A vulnerability has been found in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. Impacted is the function move_uploaded_file of the file student_action.php of the component User Avatar Upload. Such manipulation of the argument File leads to unrestricted upload. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
-      "score": 6.3,
+      "id": "CVE-2026-135811",
+      "published": "2026-11-24T21:18:19.480",
+      "lastModified": "2026-11-27T17:17:42.783",
+      "description": "A security flaw has been discovered in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. This issue affects the function listSplit of the file src/cn/ylcto/book/servlet/BooksServlet.java of the component BooksServlet. The manipulation results in missing authentication. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135453"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135811"
     },
     {
-      "id": "CVE-2026-135451",
-      "published": "2026-11-24T03:17:08.763",
-      "lastModified": "2026-11-28T04:17:02.830",
-      "description": "A flaw has been found in amirhamza05 Student-Management-System up to 449397e35d42e3779f14f0bfc654ab307103f7e3. This issue affects some unknown processing of the file page_action/user/user_profile.php of the component User Profile Handler. This manipulation causes authorization bypass. The attack can be initiated remotely. The exploit has been published and may be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
-      "score": 6.3,
+      "id": "CVE-2026-135810",
+      "published": "2026-11-24T21:18:19.277",
+      "lastModified": "2026-11-25T15:17:42.113",
+      "description": "A vulnerability was identified in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. This vulnerability affects the function insert of the file src/cn/ylcto/book/filter/AdminLoginFilter.java of the component BooksServlet. The manipulation leads to missing authorization. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135810"
+    },
+    {
+      "id": "CVE-2026-135809",
+      "published": "2026-11-24T21:18:19.070",
+      "lastModified": "2026-11-30T18:18:32.577",
+      "description": "A vulnerability has been found in javahuang SurveyKing up to 0.3.0-beta.3. Affected by this vulnerability is the function resolvePath of the file server/shared/src/main/java/cn/surveyking/server/storage/LocalStorageService.java of the component File Upload. Such manipulation of the argument basePath leads to path traversal. The attack can be launched remotely. The name of the patch is d469ef73d935ff64fd0cf603cf91b76877af02b6. It is advisable to implement a patch to correct this issue.",
+      "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135451"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135809"
     },
     {
-      "id": "CVE-2026-124283",
-      "published": "2026-11-24T03:17:07.440",
-      "lastModified": "2026-11-30T14:18:08.987",
-      "description": "Deserialization of Untrusted Data vulnerability in ash-project ash allows an unauthenticated attacker to execute arbitrary code or inject SQL through a forged keyset pagination cursor.\n\nAsh.Page.Keyset.filter/4 in lib/ash/page/keyset.ex decodes the client-supplied page[:after] or page[:before] cursor from Erlang external term format and rejects decoded expressions with Ash.Expr.expr?/1. That check does not examine the fields of a struct. The cast of each value against the type of its sort field accepts structs for the :ci_string, :map, :struct and :term types. A struct in the cursor value for such a sort field therefore reaches the data layer. With AshPostgres, the read passes such a struct to inspect/1, which runs the Inspect implementation of the struct module that the attacker selected. A chain of struct modules from ecto and db_connection then calls a function that the cursor names, which permits OS command execution. An %Ash.Query.Function.Fragment{} inside an %Ash.CiString{} value is written into the SQL query as raw text.\n\nThis issue affects ash: from 3.31.3 before 3.38.0.",
-      "score": 9.8,
+      "id": "CVE-2026-133453",
+      "published": "2026-11-24T21:18:18.070",
+      "lastModified": "2026-11-25T17:17:37.140",
+      "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.7.1 through 0.10.0, a user can add a version under another user's workflow ID and take over its Marketplace listing. An attacker with an account and the target's workflow ID can replace the creator's pending Marketplace submission with their own, so that approval installs the attacker's workflow under the creator's listing. Without reviewer involvement, the attacker can also stop the owner from saving new versions and break runs that name no version. This issue is fixed in version 0.11.0.",
+      "score": 9.1,
       "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124283"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133453"
+    },
+    {
+      "id": "CVE-2026-133449",
+      "published": "2026-11-24T21:18:17.920",
+      "lastModified": "2026-11-25T15:17:37.940",
+      "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.1 through 0.10.0, credentials are sent to a third party when a redirect's Location header hides the new host behind a backslash. A signed-in user who connects an MCP server URL, or runs a shared or marketplace workflow with a host-scoped credential, can have that credential delivered to a third party if the host responds with a redirect whose Location the other party influenced. This issue is fixed in version 0.11.0.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133449"
+    },
+    {
+      "id": "CVE-2026-132264",
+      "published": "2026-11-24T21:18:17.603",
+      "lastModified": "2026-11-30T18:18:31.100",
+      "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.63 through 0.10.0, an external API key or OAuth token that has only the EXECUTE_BLOCK permission can run AutoPilotBlock through the external API and receive a full, unattended AutoPilot turn. This lets the holder use the account owner's stored third-party credentials, library agents, and workspace files, and run AutoPilot's sandboxed shell, which the same key is refused when it requests those directly. This issue is fixed in version 0.11.0.",
+      "score": 8.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132264"
+    },
+    {
+      "id": "CVE-2026-132254",
+      "published": "2026-11-24T21:18:17.453",
+      "lastModified": "2026-11-24T22:18:50.167",
+      "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.67 through 0.11.2, an External API key created while a user was a member of an organization keeps working in that organization after the user is removed. A former member holding such a key with the WRITE_GRAPH and WRITE_LIBRARY scopes, or USE_TOOLS for schedules, can add workflows, library entries, and schedules to the organization, where remaining members can see them. The key gives no read access to the organization's data. This issue is fixed in version 0.11.3.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132254"
+    },
+    {
+      "id": "CVE-2026-129970",
+      "published": "2026-11-24T21:18:17.127",
+      "lastModified": "2026-11-24T21:18:17.127",
+      "description": "A maliciously crafted PNG file, when imported into Autodesk Revit, can trigger a NULL Pointer Dereference vulnerability. A malicious actor may leverage this vulnerability to cause the application to terminate unexpectedly, resulting in a denial-of-service.",
+      "score": 5.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129970"
+    },
+    {
+      "id": "CVE-2026-129969",
+      "published": "2026-11-24T21:18:16.497",
+      "lastModified": "2026-11-24T21:18:16.497",
+      "description": "A maliciously crafted PDF file, when imported into Autodesk Revit, can trigger a Memory Allocation with Excessive Size Value vulnerability. A malicious actor may leverage this vulnerability to cause excessive memory consumption, potentially resulting in the application terminating unexpectedly.",
+      "score": 5.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129969"
+    },
+    {
+      "id": "CVE-2026-121725",
+      "published": "2026-11-24T21:18:10.197",
+      "lastModified": "2026-11-24T21:18:10.197",
+      "description": "A maliciously crafted IFCZIP file, when imported through Autodesk Revit or Autodesk IFC for Revit Add-in, can exploit a path traversal flaw to write attacker-controlled files outside the intended extraction directory. Depending on the destination, a written file may later be loaded or executed, potentially resulting in code execution in the context of the current user. Exploitation requires user interaction to open or import the file.",
+      "score": 5.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121725"
     }
   ]
 }
