@@ -1,899 +1,905 @@
 {
-  "syncedAt": "2026-12-15T16:59:11.528Z",
+  "syncedAt": "2026-12-16T07:58:27.744Z",
   "items": [
     {
-      "id": "CVE-2026-118281",
-      "published": "2026-12-08T18:18:48.770",
-      "lastModified": "2026-12-10T20:17:51.787",
-      "description": "Improper handling of length parameter inconsistency in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118281"
+      "id": "CVE-2026-137154",
+      "published": "2026-12-09T12:17:15.620",
+      "lastModified": "2026-12-15T20:20:19.087",
+      "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, when the ``tcp-connection-limit`` is used and its limit is reached, Unbound does not acocunt properly for the now closed connection and leaves a pointer dangling. On listener teardown events like reload/fast_reload, a use-after-free can crash Unbound resulting in denial of service.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137154"
     },
     {
-      "id": "CVE-2026-118158",
-      "published": "2026-12-08T18:18:48.563",
-      "lastModified": "2026-12-11T18:20:11.697",
-      "description": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
-    },
-    {
-      "id": "CVE-2026-118155",
-      "published": "2026-12-08T18:18:48.350",
-      "lastModified": "2026-12-11T18:20:11.287",
-      "description": "Incorrect authorization in Microsoft Exchange Server allows an authorized attacker to elevate privileges over a network.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118155"
-    },
-    {
-      "id": "CVE-2026-118121",
-      "published": "2026-12-08T18:18:48.097",
-      "lastModified": "2026-12-10T20:17:51.583",
-      "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118121"
-    },
-    {
-      "id": "CVE-2026-116713",
-      "published": "2026-12-08T18:18:47.850",
-      "lastModified": "2026-12-10T20:17:51.203",
-      "description": "Null pointer dereference in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+      "id": "CVE-2026-137136",
+      "published": "2026-12-09T12:17:15.370",
+      "lastModified": "2026-12-09T20:23:51.530",
+      "description": "The VenoBox Lightbox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'href (of an <a> in a rendered comment)' parameter in all versions up to, and including, 2.0.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the site administrator has enabled the \"Add Lightbox for all linked images & galleries\" (ng_all_images) option, and that a visitor clicks the attacker's crafted comment link to trigger the lightbox handler.",
       "score": 7.2,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116713"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137136"
     },
     {
-      "id": "CVE-2026-116711",
-      "published": "2026-12-08T18:18:47.620",
-      "lastModified": "2026-12-10T20:17:51.003",
-      "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116711"
-    },
-    {
-      "id": "CVE-2026-116709",
-      "published": "2026-12-08T18:18:47.383",
-      "lastModified": "2026-12-10T20:17:50.817",
-      "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116709"
-    },
-    {
-      "id": "CVE-2026-110173",
-      "published": "2026-12-08T18:18:39.513",
-      "lastModified": "2026-12-11T18:19:07.043",
-      "description": "The EC host command framework's verify_rx() in subsys/mgmt/ec_host_cmd/ec_host_cmd_handler.c computed the expected request size rx_header->data_len + RX_HEADER_SIZE into a uint16_t. A host-supplied data_len of 0xFFF8-0xFFFF makes the size wrap to 0-7 bytes. The length check against rx->len then passes, and the checksum is computed over zero or a few header bytes, so the request is accepted. The framework then passes the bogus data_len (up to 65535) to the debug request hexdump and to command handlers as args->input_buf_size, which the API documents as the number of valid bytes in input_buf.\n\nThe USB backend (CONFIG_EC_HOST_CMD_BACKEND_USB) forwards a request to the framework as soon as its expected length exceeds rx_ctx->len_max. A USB host can therefore trigger the flaw with one bulk OUT transfer that carries only an 8-byte header with data_len = 0xFFF8. The UART, SPI (STM32), SHI (NPCX/ITE) and eSPI backends reject such requests themselves.\n\nAs a result, the EC reads up to about 64 KiB past the RX buffer. This happens in ec_host_cmd_log_request() when CONFIG_EC_HOST_CMD_LOG_DBG_BUFFERS is enabled, and in any registered handler that trusts input_buf_size. Depending on the handler and memory layout, this can crash the controller by reading past the end of RAM, or leak memory contents back to the host. The fix computes the size as size_t and also rejects requests larger than rx->len_max.",
-      "score": 5.2,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110173"
-    },
-    {
-      "id": "CVE-2026-109470",
-      "published": "2026-12-08T18:18:39.327",
-      "lastModified": "2026-12-10T20:17:50.513",
-      "description": "Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109470"
-    },
-    {
-      "id": "CVE-2026-109458",
-      "published": "2026-12-08T18:18:39.123",
-      "lastModified": "2026-12-10T20:17:50.377",
-      "description": "Out-of-bounds read in Windows Parental Controls allows an authorized attacker to elevate privileges locally.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109458"
-    },
-    {
-      "id": "CVE-2026-105730",
-      "published": "2026-12-08T18:18:38.923",
-      "lastModified": "2026-12-10T20:17:49.627",
-      "description": "Use after free in Windows Subsystem for Linux allows an authorized attacker to elevate privileges locally.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105730"
-    },
-    {
-      "id": "CVE-2026-105576",
-      "published": "2026-12-08T18:18:38.680",
-      "lastModified": "2026-12-10T20:17:49.407",
-      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows CNG Key Isolation Service allows an authorized attacker to disclose information locally.",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105576"
-    },
-    {
-      "id": "CVE-2026-105555",
-      "published": "2026-12-08T18:18:38.433",
-      "lastModified": "2026-12-10T20:17:49.197",
-      "description": "Integer underflow (wrap or wraparound) in Windows Maps allows an authorized attacker to elevate privileges locally.",
-      "score": 7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105555"
-    },
-    {
-      "id": "CVE-2026-105550",
-      "published": "2026-12-08T18:18:38.210",
-      "lastModified": "2026-12-10T20:17:48.990",
-      "description": "Use after free in Windows Maps allows an authorized attacker to disclose information locally.",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105550"
-    },
-    {
-      "id": "CVE-2026-105019",
-      "published": "2026-12-08T18:18:38.000",
-      "lastModified": "2026-12-11T14:53:00.367",
-      "description": "Untrusted pointer dereference in Microsoft Windows Codecs Library allows an unauthorized attacker to disclose information over a network.",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105019"
-    },
-    {
-      "id": "CVE-2026-103566",
-      "published": "2026-12-08T18:18:37.600",
-      "lastModified": "2026-12-10T20:17:48.430",
-      "description": "Stack-based buffer overflow in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103566"
-    },
-    {
-      "id": "CVE-2026-102681",
-      "published": "2026-12-08T18:18:37.227",
-      "lastModified": "2026-12-10T23:17:27.123",
-      "description": "eProsima Fast DDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group). In versions 3.6.2 and earlier, the advisory reports that the bounds check in QosPoliciesSerializer<PartitionQosPolicy>::read_content_from_cdr_message adds an attacker-controlled partition_size to the current buffer position using 32-bit arithmetic. A large value can wrap that addition and bypass the check, after which the code reads out of bounds while checking the partition string's null terminator. An unauthenticated remote peer can trigger the read with a crafted PID_PARTITION parameter in an SEDP reader or writer endpoint-discovery message, before endpoint QoS matching. In a non-secure deployment, this can crash the participant and its hosting process. The demonstrated read uses the byte only in a comparison and does not demonstrate confidentiality or integrity impact. This is a residual flaw in a previous fix for partition deserialization issues. Fixes are present in versions 2.6.13, 2.14.7, 3.2.6 and 3.6.3.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102681"
-    },
-    {
-      "id": "CVE-2026-93887",
-      "published": "2026-12-08T17:17:43.430",
-      "lastModified": "2026-12-09T07:23:44.703",
-      "description": "A heap overflow vulnerability in Fireware OS's IKEv2 EAP-MSCHAPv2 authentication process allows a remote, unauthenticated attacker to execute arbitrary code by sending specially crafted network traffic.",
-      "score": 9.3,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93887"
-    },
-    {
-      "id": "CVE-2026-88936",
-      "published": "2026-12-08T17:17:43.287",
-      "lastModified": "2026-12-08T19:19:09.333",
-      "description": "A session disclosure vulnerability in WatchGuard Fireware OS's Access Portal allows an attacker who can observe or control HTTPS traffic to a sibling subdomain of the portal's parent domain to obtain an authenticated user's Access Portal session token, because the portal scopes the reverse-proxy session cookie to the parent domain rather than the portal host itself. An attacker who captures the disclosed cookie can replay it to hijack the victim's authenticated session without re-authenticating.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88936"
-    },
-    {
-      "id": "CVE-2026-85283",
-      "published": "2026-12-08T17:17:43.103",
-      "lastModified": "2026-12-09T20:30:48.603",
-      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, sanitizeValue in libs/core/src/value-sanitizer.ts handled an array returned by sandboxed code by calling .map() on the untrusted value with a callback from the host realm. A script could return a Proxy over an empty array, which still passes Array.isArray, whose map trap receives the host callback and reads its constructor property to obtain the host Function constructor. Because the property name can be assembled at runtime, the static rule against constructor access does not block this. A sandboxed script can therefore execute arbitrary code in the host realm with the privileges of the Node.js process. This issue is fixed in version 2.15.0.",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85283"
-    },
-    {
-      "id": "CVE-2026-85282",
-      "published": "2026-12-08T17:17:42.923",
-      "lastModified": "2026-12-09T20:30:48.423",
-      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, createSecureProxy in libs/core/src/double-vm/parent-vm-bootstrap.ts re-wrapped values obtained through its get trap but defined no apply trap, so the return value of a call to a wrapped function reached the sandbox without being wrapped. Calling .then() on the secure proxy returned by callTool() therefore yielded a raw host Promise. By walking the prototype chain of that object, with property names assembled at runtime to evade the static metaprogramming and constructor access rules, a sandboxed script could reach the host Function constructor and execute arbitrary code in the host realm with the privileges of the Node.js process. This issue is fixed in version 2.15.0.",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85282"
-    },
-    {
-      "id": "CVE-2026-77576",
-      "published": "2026-12-08T17:17:42.730",
-      "lastModified": "2026-12-09T20:29:13.250",
-      "description": "pygeoapi is a Python server implementation of the OGC API suite of standards. From 0.23.0 until 0.23.5, the OGRProvider in pygeoapi.provider.ogr constructs OGRLayer.SetAttributeFilter() expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers. For collections whose OGR data source is SQLite, GeoPackage, or a relational database, an attacker can inject SQL into the underlying database engine through a property filter value or a feature item identifier. This issue is fixed in version 0.23.5.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77576"
-    },
-    {
-      "id": "CVE-2026-76638",
-      "published": "2026-12-08T17:17:42.547",
-      "lastModified": "2026-12-10T00:18:54.300",
-      "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an OS command injection vulnerability in the api/session/fa_auth.php two-factor authentication endpoint that allows unauthenticated remote attackers to execute arbitrary commands when SMS two-factor authentication is configured. The endpoint performs no token or session check and passes the phone and two_factor_code JSON values to shell_exec() without sanitization, executing injected commands as the omega operating system user.",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76638"
-    },
-    {
-      "id": "CVE-2026-76637",
-      "published": "2026-12-08T17:17:42.370",
-      "lastModified": "2026-12-08T18:24:27.590",
-      "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.10.0 on later release lines, contain an unrestricted file upload vulnerability in the api/pages/company/upload.php and api/pages/product_asset/upload.php endpoints that allows authenticated attackers to execute arbitrary code by uploading PHP files. The upload handlers retain client-supplied filenames without extension, MIME type or content validation and store files in a web-served directory where the global PHP handler executes them as the omega operating system user.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76637"
-    },
-    {
-      "id": "CVE-2026-76636",
-      "published": "2026-12-08T17:17:42.177",
-      "lastModified": "2026-12-10T23:17:32.537",
-      "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an authentication bypass vulnerability in the API getConnection() function that allows unauthenticated remote attackers to perform any application action by sending requests without a User-Agent header. The token and session check is skipped when the User-Agent header is absent, allowing attackers to read site configuration, create administrator accounts and roles, and alter fuel loading gantry parameters and safety interlocks.",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76636"
-    },
-    {
-      "id": "CVE-2026-6021",
-      "published": "2026-12-08T17:17:41.920",
-      "lastModified": "2026-12-11T10:18:33.493",
-      "description": "Under certain microarchitectural conditions, PSTATE.SSBS can lose its protective effect on Arm C2-Ultra, C1-Ultra and C1-Premium CPUs. Speculative Store Bypass may then allow an attacker to read stale or sensitive data from memory.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6021"
-    },
-    {
-      "id": "CVE-2026-5945",
-      "published": "2026-12-08T17:17:41.643",
-      "lastModified": "2026-12-10T11:17:59.880",
-      "description": "On Arm C1-Pro and Arm Neoverse N4, unprivileged software may infer data belonging to a higher privilege level within the same translation regime.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5945"
-    },
-    {
-      "id": "CVE-2026-15987",
-      "published": "2026-12-08T17:17:39.687",
-      "lastModified": "2026-12-08T19:18:52.520",
-      "description": "An improper input validation vulnerability in WatchGuard Fireware OS's configuration process (wgagent) allows an authenticated administrator to crash the management process by submitting a malformed configuration through the management interface.",
-      "score": 6.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15987"
-    },
-    {
-      "id": "CVE-2026-147561",
-      "published": "2026-12-08T17:17:39.477",
-      "lastModified": "2026-12-08T19:18:50.457",
-      "description": "HID Global Mercury EP1502 door controller firmware through 1.24.1 contains a format string vulnerability that allows authenticated users to read and write memory via the comments parameter of ~hnotes_handler. Attackers can bypass client-side percent filtering with a crafted HTTP POST containing format specifiers to leak stack memory and potentially execute code on the controller.",
-      "score": 7.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147561"
-    },
-    {
-      "id": "CVE-2026-147545",
-      "published": "2026-12-08T17:17:39.277",
-      "lastModified": "2026-12-11T18:24:11.300",
-      "description": "XWiki Commons is a set of generic libraries and components used by XWiki Platform and other XWiki projects.\n\nImpact\n\nThe sanitizer in xwiki-commons-xml currently doesn't protect against DOM clobbering attacks. This can disrupt the execution of JavaScript code and lead to vulnerabilities. The worst impact we're currently aware of can be a disruption of the availability of the wiki, denying access to the navigation and disabling many buttons in the UI by creating an image with the name getElementById either in the page content or a comment.\n\nPatches\n\nThe vulnerability has been patched in XWiki 17.10.10, 18.4.2 and 18.6.0RC1 by disallowing the name attribute on all elements except a and map.\n\nWorkarounds\n\nThe name attribute can be completely forbidden by setting xml.htmlElementSanitizer.forbidAttributes = name in xwiki.properties. This breaks legacy anchors and image maps, but these should be rarely used features.",
-      "score": 6.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147545"
-    },
-    {
-      "id": "CVE-2026-147535",
-      "published": "2026-12-08T17:17:39.117",
-      "lastModified": "2026-12-14T15:18:03.683",
-      "description": "XWiki OpenID Connect is a set of extensions that make XWiki an OpenID Connect provider or let it authenticate its users with an external OpenID Connect provider.\n\nImpact\n\nThe OpenID Connect Provider extension does not validate the redirect_uri parameter of authorization requests against any value registered for the given client_id. It also does not enforce confidential client authentication (no client_secret is required at the token endpoint), nor does it enforce client registration. This allows an attacker to craft an authorization URL that, when clicked and approved by an authenticated XWiki user, redirects the resulting authorization code to an attacker-controlled server. The attacker can then exchange this code for an access token and gain unauthorized access to the victim's identity. If the token authenticator is enabled, the token gives access to any endpoint of the XWiki instance, allowing the attacker to access and modify any data the victim has access to.\n\nRoot causes  *  The /oidc/authorization endpoint accepts any redirect_uri value, whatever was registered for the client_id (for example through the /oidc/register endpoint), so an attacker can substitute their own server.\n  *  The provider does not require a client_secret when exchanging an authorization code for a token, so a stolen code can be exchanged by anyone, not only the legitimate client.\n  *  Unregistered clients are accepted by default, with no way for administrators to restrict authorization to pre-registered clients.\n\n\nPatches\n\nThis has been patched in version 2.21.0 of the OpenID Connect Provider extension.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147535"
-    },
-    {
-      "id": "CVE-2026-147526",
-      "published": "2026-12-08T17:17:38.910",
-      "lastModified": "2026-12-09T16:16:47.437",
-      "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in Secrets#setup that allows administrators to read arbitrary files by supplying unrestricted paths in SECRET FILE directives. Attackers able to install plugins can specify absolute or '..' paths to load database credentials, SSH keys, and cloud tokens into the secret store.",
-      "score": 4.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147526"
-    },
-    {
-      "id": "CVE-2026-147525",
-      "published": "2026-12-08T17:17:38.707",
-      "lastModified": "2026-12-10T23:17:30.247",
-      "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in ConfigParser#read_file that allows administrators to read arbitrary files by referencing absolute or '..' paths in plugin configurations. Attackers able to install plugins can use TEMPLATE_FILE or ERB render partials to load credential and key files readable by the COSMOS process user into packet templates.",
-      "score": 4.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147525"
-    },
-    {
-      "id": "CVE-2026-147524",
-      "published": "2026-12-08T17:17:38.490",
-      "lastModified": "2026-12-08T18:24:17.927",
-      "description": "yt-dlp-web-ui through 4.0.0 contains an argument injection vulnerability in PlaylistDetect that allows unauthenticated attackers to inject yt-dlp options via the params array. Attackers can send crafted POST requests to /api/v1/execPlaylist, bypassing the argsSanitizer allowlist, to write files and execute OS commands as the server user.",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147524"
-    },
-    {
-      "id": "CVE-2026-147510",
-      "published": "2026-12-08T17:17:38.280",
-      "lastModified": "2026-12-09T20:24:13.390",
-      "description": "OpenC3 COSMOS before 7.4.0 contains a memory exhaustion vulnerability in LengthProtocol#reduce_to_single_packet that lets interface peers exhaust memory via an unbounded packet length field. Attackers acting as a tcpip_client or tcpip_server peer can declare a huge length and stream data indefinitely, causing an OOM-kill and dropped command/telemetry links.",
-      "score": 5.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147510"
-    },
-    {
-      "id": "CVE-2026-147509",
-      "published": "2026-12-08T17:17:38.083",
-      "lastModified": "2026-12-08T18:24:17.743",
-      "description": "Cloudpods through 4.1.0-rc.4 contains an insecure direct object reference vulnerability in SGuest.PerformAttachnetwork that allows authenticated project users to attach other tenants' private networks to their servers. Attackers can pass another tenant's network id to the attach-network action, obtaining an address in the victim's subnet and gaining layer-2 adjacency to victim hosts.",
-      "score": 4.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147509"
-    },
-    {
-      "id": "CVE-2026-147508",
-      "published": "2026-12-08T17:17:37.857",
-      "lastModified": "2026-12-10T23:17:30.073",
-      "description": "Trudesk through 1.2.11 contains a missing authorization vulnerability that allows any authenticated user to list all groups by calling GET /api/v2/groups with type=all. Attackers with the low-privilege 'User' role can bypass per-group scoping to retrieve every member's username, full name, email, role, and title.",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147508"
-    },
-    {
-      "id": "CVE-2026-147507",
-      "published": "2026-12-08T17:17:37.650",
-      "lastModified": "2026-12-08T18:24:17.537",
-      "description": "Friendica through 2026.05-1 contains an information disclosure vulnerability in Module\\Photo::getPhotoById that allows unauthenticated attackers to retrieve media from private posts without permission checks. Attackers can enumerate sequential post-media and post-link ids via /photo/{media,preview,link}/{id} to obtain externally hosted images and link previews from private or limited posts.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147507"
-    },
-    {
-      "id": "CVE-2026-147506",
-      "published": "2026-12-08T17:17:37.453",
-      "lastModified": "2026-12-09T20:24:13.220",
-      "description": "Yunion Cloudpods through 4.1.0-rc.4 contains an insecure direct object reference vulnerability that allows authenticated project users to bind forwards to other projects' SSH proxy endpoints by supplying a foreign proxy_endpoint id. Attackers knowing the target endpoint id can create or update cloudproxy forwards that open tunnels through the victim tenant's server into its internal network or expose remote listeners.",
-      "score": 4.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147506"
-    },
-    {
-      "id": "CVE-2026-147505",
-      "published": "2026-12-08T17:17:37.267",
-      "lastModified": "2026-12-08T19:18:50.300",
-      "description": "jsdiff through 9.0.0 contains an uncontrolled recursion vulnerability in applyPatches() that allows attackers to exhaust the call stack via multi-file patches. Attackers can supply a patch with thousands of file sections, triggering a RangeError when callbacks complete synchronously and crashing the application.",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147505"
-    },
-    {
-      "id": "CVE-2026-147504",
-      "published": "2026-12-08T17:17:37.067",
-      "lastModified": "2026-12-09T16:16:47.197",
-      "description": "Linphone SDK (mediastreamer2) 5.3.0 before 5.5.42 contains a heap buffer overflow vulnerability that allows attackers holding the outer SRTP key to corrupt memory by sending crafted RFC 8723 double-encrypted RTP packets. Attackers can set extension header length and CSRC count leaving no payload, causing an integer underflow of payload_size in ms_srtp_process_on_receive and an out-of-bounds memcpy that crashes the receiving endpoint.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147504"
-    },
-    {
-      "id": "CVE-2026-147503",
-      "published": "2026-12-08T17:17:36.843",
-      "lastModified": "2026-12-10T23:17:29.903",
-      "description": "DockPanel 2.16.0 before 2.242.5 contains a broken access control vulnerability in dns.rs handlers that allows authenticated administrators to access other administrators' DNS zones by id. Attackers can list, read, modify, import into, or delete victims' zones and records, altering live Cloudflare DNS through the owner's stored API token.",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147503"
-    },
-    {
-      "id": "CVE-2026-147502",
-      "published": "2026-12-08T17:17:36.600",
-      "lastModified": "2026-12-08T18:24:17.360",
-      "description": "NFS-Ganesha V4.0 through V15.14 contains a heap buffer overflow vulnerability in xdr_setaclargs that allows unauthenticated remote clients to corrupt heap memory via mismatched ACL entry counts. Attackers can send a single AUTH_NONE NFSACL v3 SETACL request with acl_access_count zero and 4096 entries to crash ganesha.nfsd or potentially execute code.",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147502"
-    },
-    {
-      "id": "CVE-2026-147478",
-      "published": "2026-12-08T17:17:36.373",
-      "lastModified": "2026-12-11T20:18:08.037",
-      "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to redact the Redis password from configuration change audit records which allows a party with access to the audit log to obtain the Redis authentication credential in plaintext via the audit event recorded when a system administrator updates CacheSettings.RedisPassword.. Mattermost Advisory ID: MMSA-2026-00737",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147478"
-    },
-    {
-      "id": "CVE-2026-145349",
-      "published": "2026-12-08T17:17:31.237",
-      "lastModified": "2026-12-11T18:24:08.733",
-      "description": "pldebugger before 1.11 is affected by a missing authorization vulnerability (CWE-862) in the path a debugger client uses to attach to a debug session. When the plugin_debugger library is loaded and a user is debugging a PL/pgSQL or SPL function, pldbg_attach_to_port() lets any database role attach to that session without checking which role it belongs to, and pldbg_deposit_value() then evaluates caller-supplied SQL expressions in the debugged backend. Because the pldbg_* functions are executable by PUBLIC by default, any authenticated role can take over another role's debug session and run SQL with that role's privileges, including superuser privileges when a superuser is debugging. Exploitation requires plugin_debugger in shared_preload_libraries, the pldbgapi extension installed, and a debug session in progress that the attacker attaches to before the legitimate debugger client. pldebugger is shipped as a server extension for EDB Postgres Advanced Server, EDB Postgres Extended Server and PostgreSQL. The issue is fixed in pldebugger 1.11, which rejects the attach unless the caller is the debugged role or a superuser, and adds pldbgapi extension version 1.2, which revokes EXECUTE on the pldbg_* functions from PUBLIC.",
-      "score": 7.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145349"
-    },
-    {
-      "id": "CVE-2026-144208",
-      "published": "2026-12-08T17:17:30.797",
-      "lastModified": "2026-12-09T07:22:01.080",
-      "description": "An authentication bypass vulnerability in the listed NETGEAR D6400 router firmware allows an attacker authenticated to the Wi-Fi/WLAN or plugged into Local Area Network to access the router's SOAP management service without credentials, which can result in obtaining sensitive information, tampering with router configuration, or gaining unauthenticated access to the web management interface. This affects mainly the confidentiality and integrity of the device.",
-      "score": 7.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144208"
-    },
-    {
-      "id": "CVE-2026-142627",
-      "published": "2026-12-08T17:17:30.670",
-      "lastModified": "2026-12-08T19:18:15.413",
-      "description": "An out-of-bounds read vulnerability in Fireware OS's BOVPN Virtual Interface GRE decapsulation processing allows an authenticated BOVPN peer, or a host on a network behind such a peer, to trigger a denial-of-service condition by sending a specially crafted request through an established BOVPN tunnel when the virtual interface fastpath feature is enabled.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142627"
-    },
-    {
-      "id": "CVE-2026-142619",
-      "published": "2026-12-08T17:17:30.520",
-      "lastModified": "2026-12-11T19:17:58.550",
-      "description": "An improper error handling vulnerability in Fireware OS's license update process allows an attacker positioned on-path between the device and the WatchGuard licensing systems to erase all of a device's feature-key licenses by returning a specially crafted response.",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142619"
-    },
-    {
-      "id": "CVE-2026-142617",
-      "published": "2026-12-08T17:17:30.383",
-      "lastModified": "2026-12-11T19:17:56.423",
-      "description": "An out-of-bounds stack write vulnerability in the WatchGuard Fireware OS fwdbg debug utility allows a local, low-privileged attacker to crash the process by supplying specially crafted input.",
-      "score": 4.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142617"
-    },
-    {
-      "id": "CVE-2026-142615",
-      "published": "2026-12-08T17:17:30.243",
-      "lastModified": "2026-12-08T19:18:15.310",
-      "description": "A heap-based buffer overflow vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker to crash the utility by supplying specially crafted input.",
-      "score": 4.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142615"
-    },
-    {
-      "id": "CVE-2026-142613",
-      "published": "2026-12-08T17:17:30.090",
-      "lastModified": "2026-12-11T18:23:42.907",
-      "description": "An improper null termination vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker with the ability to run fwdbg to read a small portion of adjacent root process stack memory by supplying specially crafted input.",
-      "score": 4.6,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142613"
-    },
-    {
-      "id": "CVE-2026-142606",
-      "published": "2026-12-08T17:17:29.947",
-      "lastModified": "2026-12-11T22:18:16.703",
-      "description": "An out-of-bounds read vulnerability in the IKEv1 processing of the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause the daemon to read memory beyond the bounds of a received network packet by sending a specially crafted IKEv1 message, potentially resulting in a denial of service.",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142606"
-    },
-    {
-      "id": "CVE-2026-142605",
-      "published": "2026-12-08T17:17:29.797",
-      "lastModified": "2026-12-08T19:18:15.207",
-      "description": "A type confusion vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause an out-of-bounds write and crash the process by presenting a specially crafted certificate during IKE negotiation.",
-      "score": 8.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142605"
-    },
-    {
-      "id": "CVE-2026-142602",
-      "published": "2026-12-08T17:17:29.653",
-      "lastModified": "2026-12-09T07:22:00.557",
-      "description": "A stack-based buffer overflow vulnerability in the IKE daemon (iked) of WatchGuard Fireware OS allows a remote attacker holding a certificate that chains to a trusted CA to cause a denial of service or potentially execute arbitrary code by presenting a specially crafted certificate during IKEv1 certificate-based authentication.",
-      "score": 8.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142602"
-    },
-    {
-      "id": "CVE-2026-142599",
-      "published": "2026-12-08T17:17:29.497",
-      "lastModified": "2026-12-09T20:23:55.787",
-      "description": "A missing authorization vulnerability in Fireware OS's CLI allows a remote, authenticated attacker holding only read-only (status) management credentials to execute privileged state-changing operations as root by submitting a specially crafted request.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142599"
-    },
-    {
-      "id": "CVE-2026-142577",
-      "published": "2026-12-08T17:17:29.353",
-      "lastModified": "2026-12-09T07:22:00.210",
-      "description": "A format string vulnerability in Fireware OS's management CLI MUVPN export command allows a remote, authenticated low-privilege (read-only) user to trigger memory disclosure and potentially achieve code execution by submitting a specially crafted request.",
-      "score": 8.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142577"
-    },
-    {
-      "id": "CVE-2026-142521",
-      "published": "2026-12-08T17:17:29.087",
-      "lastModified": "2026-12-09T07:21:59.747",
-      "description": "An insufficient input validation vulnerability in the listed NETGEAR models allows an attacker authenticated to the Wi-Fi or Local Area Network with administrator credentials to execute unauthorized commands on the device, which can result in obtaining sensitive information and tampering with system files. This vulnerability does not impact the availability of the device.",
-      "score": 5.2,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142521"
-    },
-    {
-      "id": "CVE-2026-142520",
-      "published": "2026-12-08T17:17:28.827",
-      "lastModified": "2026-12-09T07:21:59.503",
-      "description": "An authentication bypass vulnerability in the listed NETGEAR RAX30 firmware version allows an adjacent attacker authenticated to the Wi-Fi or Local Area Network to gain administrative access of the device, including the ability to obtain sensitive information and modify device settings.",
-      "score": 7.6,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142520"
-    },
-    {
-      "id": "CVE-2026-142511",
-      "published": "2026-12-08T17:17:28.680",
-      "lastModified": "2026-12-09T07:21:59.330",
-      "description": "A missing authentication vulnerability in WatchGuard System Manager's Management Server agent interface allows a remote, unauthenticated attacker to retrieve sensitive configuration data and modify server configuration or credential store entries through an exposed management endpoint.",
-      "score": 9.9,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142511"
-    },
-    {
-      "id": "CVE-2026-142510",
-      "published": "2026-12-08T17:17:28.497",
-      "lastModified": "2026-12-08T19:18:14.800",
-      "description": "A stack-based buffer overflow vulnerability in Fireware OS's SIP proxy allows a remote, unauthenticated attacker to crash the proxy by sending a specially crafted SIP message through a policy that uses the SIP proxy.",
-      "score": 9.2,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142510"
-    },
-    {
-      "id": "CVE-2026-142508",
-      "published": "2026-12-08T17:17:28.347",
-      "lastModified": "2026-12-08T20:18:17.933",
-      "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS FTP proxy allows a remote, unauthenticated attacker who controls an FTP server, or uses one that allows transfers without login, to crash a proxy process.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142508"
-    },
-    {
-      "id": "CVE-2026-142482",
-      "published": "2026-12-08T17:17:28.197",
-      "lastModified": "2026-12-08T19:18:14.693",
-      "description": "A memory leak vulnerability in the Fireware OS Management Web UI allows a remote, unauthenticated attacker with access to the management interface to exhaust memory and crash the Web UI backend by sending repeated specially crafted login requests.",
-      "score": 8.7,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142482"
-    },
-    {
-      "id": "CVE-2026-142465",
-      "published": "2026-12-08T17:17:28.047",
-      "lastModified": "2026-12-08T19:18:14.590",
-      "description": "A link following vulnerability in WatchGuard Fireware OS's firewall daemon allows a local attacker with code execution as a low-privileged system process to truncate arbitrary files with root privileges, resulting in a denial of service, by planting a crafted file system object before a scheduled update. Written content is not attacker-controlled.",
-      "score": 6.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142465"
-    },
-    {
-      "id": "CVE-2026-142464",
-      "published": "2026-12-08T17:17:27.900",
-      "lastModified": "2026-12-08T19:18:14.490",
-      "description": "An out-of-bounds write vulnerability in Fireware OS's FQDN policy feature allows a remote, unauthenticated attacker to crash the FQDN resolution service and disrupt FQDN-based policies by sending a specially crafted DNS message through the Firebox.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142464"
-    },
-    {
-      "id": "CVE-2026-142458",
-      "published": "2026-12-08T17:17:27.737",
-      "lastModified": "2026-12-11T18:23:41.650",
-      "description": "A stack-based buffer overflow vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process, disrupting VPN connections, by sending a specially crafted IKEv1 Aggressive Mode message.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142458"
-    },
-    {
-      "id": "CVE-2026-142437",
-      "published": "2026-12-08T17:17:27.570",
-      "lastModified": "2026-12-11T18:23:41.037",
-      "description": "A missing authorization vulnerability in the Fireware OS command line interface (CLI) allows an authenticated attacker with read-only (status) credentials to perform a limited set of state-changing administrative actions by running specific CLI commands.",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142437"
-    },
-    {
-      "id": "CVE-2026-142380",
-      "published": "2026-12-08T17:17:27.437",
-      "lastModified": "2026-12-11T18:23:40.410",
-      "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process and disrupt all VPN tunnels on the Firebox by sending a specially crafted IKEv1 message.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142380"
-    },
-    {
-      "id": "CVE-2026-142378",
-      "published": "2026-12-08T17:17:27.320",
-      "lastModified": "2026-12-08T19:18:14.260",
-      "description": "An out-of-bounds read vulnerability in Fireware OS's anti-spoofing netfilter module (xt_ipspoof) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142378"
-    },
-    {
-      "id": "CVE-2026-142377",
-      "published": "2026-12-08T17:17:27.197",
-      "lastModified": "2026-12-09T07:21:58.943",
-      "description": "An out-of-bounds read vulnerability in Fireware OS's device security netfilter module (xt_devsec) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142377"
-    },
-    {
-      "id": "CVE-2026-142179",
-      "published": "2026-12-08T17:17:27.060",
-      "lastModified": "2026-12-08T19:18:14.020",
-      "description": "A path traversal vulnerability in Fireware OS's certificate import and self-signed certificate generation feature allows an authenticated administrator to write certificate or key files to an arbitrary filesystem location by supplying a specially crafted request.",
-      "score": 5.1,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142179"
-    },
-    {
-      "id": "CVE-2026-142128",
-      "published": "2026-12-08T17:17:26.933",
-      "lastModified": "2026-12-08T19:18:13.920",
-      "description": "Multiple vulnerabilities in how Fireware OS handles responses from a Management Server connection allow an attacker who can impersonate a management server for a centrally managed Firebox to create a Denial of Service condition with a specially crafted response. Repeated exploitation prevents the Firebox from receiving configuration, certificate and license updates from its management server.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142128"
-    },
-    {
-      "id": "CVE-2026-133527",
-      "published": "2026-12-08T17:17:25.947",
-      "lastModified": "2026-12-08T19:17:54.770",
-      "description": "An incorrect permission assignment vulnerability in Fireware OS's kernel control interfaces, exposed through world-writable system control nodes, allows a local, non-root attacker to modify sensitive operational and security state, such as queue configuration, quota, debug level, and reset controls, by writing directly to these control nodes.",
-      "score": 4.8,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133527"
-    },
-    {
-      "id": "CVE-2026-133523",
-      "published": "2026-12-08T17:17:25.820",
-      "lastModified": "2026-12-08T19:17:54.663",
-      "description": "A race condition and use-after-free vulnerability in Fireware OS's PPTP GRE passthrough feature allows a remote, unauthenticated attacker to corrupt kernel memory and create a denial-of-service condition by sending specially crafted requests.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133523"
-    },
-    {
-      "id": "CVE-2026-133517",
-      "published": "2026-12-08T17:17:25.673",
-      "lastModified": "2026-12-09T07:20:34.960",
-      "description": "A double free and use-after-free vulnerability in the kernel netlink processing in WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message. The attacker must first be able to run code as an unprivileged process on the device.",
-      "score": 8.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133517"
-    },
-    {
-      "id": "CVE-2026-133507",
-      "published": "2026-12-08T17:17:25.543",
-      "lastModified": "2026-12-09T07:20:34.797",
-      "description": "An out-of-bounds write vulnerability in the IP Spoofing kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run code as an unprivileged process on the device.",
-      "score": 8.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133507"
-    },
-    {
-      "id": "CVE-2026-133504",
-      "published": "2026-12-08T17:17:25.417",
-      "lastModified": "2026-12-09T07:20:34.617",
-      "description": "An out-of-bounds write vulnerability in the Multi-WAN kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run code as an unprivileged process on the device.",
-      "score": 8.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133504"
-    },
-    {
-      "id": "CVE-2026-133164",
-      "published": "2026-12-08T17:17:25.283",
-      "lastModified": "2026-12-09T07:20:33.933",
-      "description": "A heap overflow vulnerability in WatchGuard Fireware OS's IKE daemon (iked) allows a remote, unauthenticated attacker to read out-of-bounds heap memory and potentially execute code by sending a specially crafted IKEv2 message.",
-      "score": 9.3,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133164"
-    },
-    {
-      "id": "CVE-2026-131692",
-      "published": "2026-12-08T17:17:24.573",
-      "lastModified": "2026-12-08T19:17:54.140",
-      "description": "A race condition vulnerability in the FireCluster kernel module of WatchGuard Fireware OS can cause a use-after-free that crashes the Firebox kernel, resulting in a denial of service, when crafted cluster synchronization traffic is sent while a cluster member is being updated or removed.",
-      "score": 6.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131692"
-    },
-    {
-      "id": "CVE-2026-12069",
-      "published": "2026-12-08T17:17:24.450",
-      "lastModified": "2026-12-08T17:17:24.450",
-      "description": "When the Realm Management Extension (RME) is enabled on Arm Neoverse V3 or Neoverse V3AE, an attacker may be able to read certain memory entries after reassignment and potentially modify them.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12069"
-    },
-    {
-      "id": "CVE-2026-129311",
-      "published": "2026-12-08T17:17:24.043",
-      "lastModified": "2026-12-10T23:17:28.430",
-      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, in the default configuration and at every security level, a sandboxed script could obtain a function object of the host realm and from it reach a working Function constructor. The membrane, implemented by createSecureProxy in libs/core/src/double-vm/parent-vm-bootstrap.ts and by libs/core/src/secure-proxy.ts and libs/core/src/safe-runtime.ts for the single VM, proxied host functions directly and handed out methods as bound functions. Because the engine attributes such a callable to the realm of its innermost target, objects it creates on the callable's behalf, such as the resolving functions passed to then when a thenable is adopted and the fallback prototype of Reflect.construct, were host objects that never passed through the membrane. This applied to the then of the promise returned by callTool(), to functions passed in globals, and to methods read from host values. Two further defects made this reachable under validation: globals removed by security level were deleted from the sandbox object passed to vm.createContext rather than from the realm global object, leaving Function, eval, globalThis, Proxy and Reflect available, and the main function ran in sloppy mode, where this is the realm global object and the static rules did not refuse this as a value. Any script run by the enclave could therefore execute arbitrary code in the host process with its privileges. This issue is fixed in version 2.19.0.",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129311"
-    },
-    {
-      "id": "CVE-2026-129310",
-      "published": "2026-12-08T17:17:23.883",
-      "lastModified": "2026-12-08T18:21:15.840",
-      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, running scripts on Node.js 24 could crash the host process with a segmentation fault without any hostile script. The enclave runs a vm.Script repeatedly in fresh contexts, which instantiates the same compiled functions in each context. In V8 13.x, which Node.js 24 uses, entry into baseline-compiled code that is reused in a new context has a defect: a garbage collection that starts during that entry reads a stale register as a pointer and the process terminates with SIGSEGV. Anyone who can submit scripts raises the number of executions and therefore the chance of a crash, causing a denial of service for an application that runs scripts in process. No data is exposed. Node.js 22 does not contain the affected code, and V8 14.1 (Node.js 25) fixed the defect. This issue is fixed in version 2.19.0.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129310"
-    },
-    {
-      "id": "CVE-2026-129249",
-      "published": "2026-12-08T17:17:23.753",
-      "lastModified": "2026-12-08T19:17:52.700",
-      "description": "An improper certificate validation vulnerability in the Fireware OS IKE daemon (iked) allows a remote attacker with a certificate issued by a certificate authority that the Firebox trusts to impersonate a configured VPN peer and establish a VPN tunnel by presenting a certificate whose identity only partially matches the expected peer identity.",
+      "id": "CVE-2026-137053",
+      "published": "2026-12-09T12:17:15.137",
+      "lastModified": "2026-12-09T20:23:51.370",
+      "description": "The Post Meta Data Manager plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'meta.persisted_preferences (array key)' parameter in all versions up to, and including, 1.5.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is stored via the WordPress REST API endpoint POST /wp-json/wp/v2/users/me, which permits any authenticated user to write arbitrary object keys into the wp_persisted_preferences meta field because WordPress core registers that field with additionalProperties: true; the injected script then fires in an administrator's browser when they visit the target user's profile in wp-admin.",
       "score": 6.4,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129249"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137053"
     },
     {
-      "id": "CVE-2026-129189",
-      "published": "2026-12-08T17:17:23.630",
-      "lastModified": "2026-12-09T07:20:28.570",
-      "description": "A use-after-free vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with root privileges by sending a specially crafted response.",
-      "score": 9.5,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129189"
-    },
-    {
-      "id": "CVE-2026-129184",
-      "published": "2026-12-08T17:17:23.507",
-      "lastModified": "2026-12-08T19:17:52.477",
-      "description": "An improper verification of cryptographic signature vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker who has a copy of a trusted peer's certificate to bypass IKEv1 peer authentication and impersonate that peer by sending a specially crafted IKEv1 authentication message.",
-      "score": 9.3,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129184"
-    },
-    {
-      "id": "CVE-2026-129183",
-      "published": "2026-12-08T17:17:23.373",
-      "lastModified": "2026-12-09T07:20:28.390",
-      "description": "A stack-based buffer overflow vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with root privileges by sending a specially crafted response.",
-      "score": 9.5,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129183"
-    },
-    {
-      "id": "CVE-2026-129112",
-      "published": "2026-12-08T17:17:23.237",
-      "lastModified": "2026-12-11T19:17:50.400",
-      "description": "An injection vulnerability in the WatchGuard System Manager (WSM) Management Server allows a remote authenticated attacker with network access to the management server to create an account with the Super Administrator role by sending specially crafted requests.",
-      "score": 9.4,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129112"
-    },
-    {
-      "id": "CVE-2026-129106",
-      "published": "2026-12-08T17:17:23.110",
-      "lastModified": "2026-12-09T07:20:28.220",
-      "description": "An out-of-bounds write vulnerability in the FireCluster kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s interface. The attacker must first be able to run code as an unprivileged process on the device.",
-      "score": 8.5,
+      "id": "CVE-2026-137044",
+      "published": "2026-12-09T12:17:14.903",
+      "lastModified": "2026-12-09T20:23:51.207",
+      "description": "The NP Quote Request for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'rfq_message' parameter in all versions up to, and including, 2.4.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce gating the anonymous checkout handler is publicly emitted on the Quote Request page to every visitor, making it obtainable without authentication; script execution is triggered when a shop administrator opens the resulting order on the WooCommerce order edit screen.",
+      "score": 7.2,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129106"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137044"
     },
     {
-      "id": "CVE-2026-129093",
-      "published": "2026-12-08T17:17:22.970",
-      "lastModified": "2026-12-11T18:22:25.303",
-      "description": "An improper authentication vulnerability in the WatchGuard System Manager (WSM) Management Server and other WSM servers allows a remote, unauthenticated attacker with network access to the server to modify logging and service settings, read stored Log Server encryption keys, and obtain CA-signed certificates with their private keys by sending specially crafted requests.",
-      "score": 9.3,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129093"
-    },
-    {
-      "id": "CVE-2026-103934",
-      "published": "2026-12-08T17:17:22.657",
-      "lastModified": "2026-12-08T19:17:48.270",
-      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.1, two weaknesses in the sandbox could be combined to escape it. Property names computed at runtime, such as a constructor string built with String.fromCharCode, were not checked by the static property access rules, and the secure proxy that wraps host values returned the raw underlying object once its recursion depth exceeded 10. Starting from the then property of the promise returned by callTool, a script could read Function.prototype.bind repeatedly to exceed that depth, obtain an unwrapped host function, and read its constructor to reach the host Function constructor. This allows untrusted code to execute arbitrary code outside the sandbox, for example to read the environment of the host process. This issue is fixed in version 2.15.1.",
-      "score": 10,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103934"
-    },
-    {
-      "id": "CVE-2026-103633",
-      "published": "2026-12-08T17:17:22.530",
-      "lastModified": "2026-12-08T19:17:48.150",
-      "description": "An incorrect calculation of buffer size vulnerability in the WatchGuard Fireware OS H.323 proxy allows a remote, unauthenticated attacker to cause a denial of service by sending specially crafted, fragmented H.323 network traffic.",
-      "score": 8.2,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103633"
-    },
-    {
-      "id": "CVE-2026-103632",
-      "published": "2026-12-08T17:17:22.407",
-      "lastModified": "2026-12-11T18:18:30.090",
-      "description": "A type confusion vulnerability in Fireware OS's SIP/H.323 proxy allows a remote, unauthenticated attacker to crash the proxy or misdirect media traffic by sending specially crafted network traffic.",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103632"
-    },
-    {
-      "id": "CVE-2026-103599",
-      "published": "2026-12-08T17:17:22.283",
-      "lastModified": "2026-12-08T19:17:48.033",
-      "description": "A missing input validation vulnerability in Fireware OS's FTP proxy allows a remote, unauthenticated attacker operating a malicious FTP server to redirect the proxy's data channel to an internal network address by returning a specially crafted response, provided a client behind the firewall connects to the attacker's server.",
-      "score": 8.9,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103599"
-    },
-    {
-      "id": "CVE-2026-103597",
-      "published": "2026-12-08T17:17:22.160",
-      "lastModified": "2026-12-08T19:17:47.920",
-      "description": "A use-after-free vulnerability in Fireware OS's H.323 proxy allows a remote, unauthenticated attacker to bypass configured access control list rules by sending a specially crafted H.225 Setup message.",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103597"
-    },
-    {
-      "id": "CVE-2026-103596",
-      "published": "2026-12-08T17:17:22.040",
-      "lastModified": "2026-12-08T19:17:47.820",
-      "description": "A server-side request forgery (SSRF) vulnerability in Fireware OS's WebFTP proxy allows a remote attacker operating a malicious FTP server to cause the Firebox to attempt connections to arbitrary internal network addresses by returning a specially crafted response when a user connects to the attacker's server through WebFTP.",
-      "score": 9.2,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103596"
-    },
-    {
-      "id": "CVE-2026-103595",
-      "published": "2026-12-08T17:17:21.897",
-      "lastModified": "2026-12-08T19:17:47.710",
-      "description": "A CRLF injection vulnerability in the WatchGuard Fireware OS FTP explicit proxy allows a remote, unauthenticated attacker to inject additional FTP commands into the backend FTP server's command stream by sending specially crafted FTP requests.",
-      "score": 6.9,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103595"
-    },
-    {
-      "id": "CVE-2026-102287",
-      "published": "2026-12-08T17:17:21.710",
-      "lastModified": "2026-12-10T23:17:26.960",
-      "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 1.8.0 until 2.10.5 and 2.16.1, the Apollo Router query planner enters unbounded recursion when an operation contains two nested @defer inline fragments that share an identical label value, resulting in a stack overflow and abnormal termination of the affected Router process. Any party able to submit a GraphQL operation to a supergraph served with @defer support enabled through enable_defer, which is enabled by default, can trigger the condition, requiring no privileges beyond the ability to submit operations and no authentication when the endpoint permits unauthenticated access. Termination of the Router process may disrupt service availability for that instance until it is restarted or otherwise recovers, depending on the deployment's fault tolerance configuration. The issue does not permit unauthorized data access, data modification, or code execution. This issue is fixed in versions 2.10.5 and 2.16.1.",
+      "id": "CVE-2026-136897",
+      "published": "2026-12-09T12:17:14.693",
+      "lastModified": "2026-12-09T15:18:14.770",
+      "description": "The MP3 Audio Player – Music Player, Podcast Player & Radio by Sonaar plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 5.17.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to retrieve the value of any arbitrary post meta key — including private custom fields and sensitive third-party plugin configuration values stored as post meta — from any published post. The disclosure is limited to published, publicly viewable posts; unpublished, private, password-protected, and draft posts are not reachable due to existing post_status and can_read_playlist_post() checks.",
       "score": 7.5,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102287"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136897"
     },
     {
-      "id": "CVE-2026-102286",
-      "published": "2026-12-08T17:17:21.513",
-      "lastModified": "2026-12-10T21:57:47.297",
-      "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.12.0 until 2.16.1, when a client sends an operation containing an input-object typed variable and the supplied object includes a field that is not defined on that input type, Apollo Router returns a VALIDATION_INVALID_TYPE_VARIABLE error whose message embeds the full composed definition of the input type. That definition includes federation and composition directives such as @join__type, @join__field, and @tag, together with the internal subgraph names referenced by those directives. The message is returned even when introspection is disabled and even when query validation error redaction is configured, so an unauthenticated client able to send GraphQL operations can extract subgraph names and composition or @tag metadata for any input-object type it can name, bypassing the controls operators rely on to keep internal schema details private. There is no impact to data integrity or availability, and no end-user data is exposed. This issue is fixed in version 2.16.1.",
+      "id": "CVE-2026-136884",
+      "published": "2026-12-09T12:17:14.437",
+      "lastModified": "2026-12-09T20:23:50.863",
+      "description": "The MP3 Audio Player – Music Player, Podcast Player & Radio by Sonaar plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'feed_img' parameter in all versions up to, and including, 5.17.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136884"
+    },
+    {
+      "id": "CVE-2026-136882",
+      "published": "2026-12-09T12:17:14.210",
+      "lastModified": "2026-12-09T20:23:50.707",
+      "description": "The MP3 Audio Player – Music Player, Podcast Player & Radio by Sonaar plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'progress_bar_style' parameter in all versions up to, and including, 5.17.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wp_kses_post() check applied on save does not neutralize the payload because shortcode text is not HTML — single-quoted shortcode attribute values carrying double quotes pass through unchanged, allowing the stored payload to break out of the class attribute at render time.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136882"
+    },
+    {
+      "id": "CVE-2026-136878",
+      "published": "2026-12-09T12:17:13.980",
+      "lastModified": "2026-12-09T20:23:50.543",
+      "description": "The MP3 Audio Player – Music Player, Podcast Player & Radio by Sonaar plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'button_animation' parameter in all versions up to, and including, 5.17.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Because shortcode syntax contains no HTML tags, a malicious button_animation value survives WordPress core's wp_kses_post filtering on post_content save, allowing a Contributor to store the payload in a pending post that executes against any user — including administrators — who previews or views it.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136878"
+    },
+    {
+      "id": "CVE-2026-136860",
+      "published": "2026-12-09T12:17:13.710",
+      "lastModified": "2026-12-09T20:23:50.383",
+      "description": "The ACF Frontend Admin by DynamiApps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acff[user][<display_name_field_key>]' parameter in all versions up to, and including, 3.30.4 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The unescaped sink is only reached when the targeted user account has an image stored in the plugin's configured local avatar field, meaning the custom avatar code path must be active for the injected display name to execute.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136860"
+    },
+    {
+      "id": "CVE-2026-136608",
+      "published": "2026-12-09T12:17:13.473",
+      "lastModified": "2026-12-09T15:18:14.403",
+      "description": "The Greenshift – animation and page builder blocks plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 13.2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the targeted post contains a Greenshift Element block whose textContent attribute holds a '{{' placeholder with a core/comments block nested inside it, and that the attacker's submitted comment is approved — either by a moderator or via WordPress's default auto-approval for previously-approved email addresses.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136608"
+    },
+    {
+      "id": "CVE-2026-136584",
+      "published": "2026-12-09T12:17:13.243",
+      "lastModified": "2026-12-09T20:23:48.333",
+      "description": "The Greenshift – animation and page builder blocks plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 13.2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that an administrator has explicitly configured a GreenShift Interaction Layer 'attach-attribute' action to copy {{ATTR:title}} from a comment link into a Social Share button's data-href on the same post; a privileged visitor must then click the share button to trigger the window.open() sink. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "score": 6.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136584"
+    },
+    {
+      "id": "CVE-2026-136528",
+      "published": "2026-12-09T12:17:13.010",
+      "lastModified": "2026-12-09T20:23:48.167",
+      "description": "The PagBank / PagSeguro e Vindi para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'charges[0].payment_method.splits.receivers[].configurations.chargeback.charge_transfer.percentage' parameter in all versions up to, and including, 5.1.11 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The only authentication gate on the public webhook endpoint is a 5-hex-character hash compared with a loose != operator, making it bypassable via PHP numeric-string type juggling (hash=0 matches any order whose hash resembles 0e###) or trivial brute-force across the 2^20 hash space with no rate limiting or lockout in place.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136528"
+    },
+    {
+      "id": "CVE-2026-136523",
+      "published": "2026-12-09T12:17:12.780",
+      "lastModified": "2026-12-09T20:23:47.837",
+      "description": "The Extra Product Options For WooCommerce | Custom Product Addons and Fields plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '<plugin extra-option field name> (the custom field registered on the product)' parameter in all versions up to, and including, 3.3.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload executes specifically when an Administrator or Shop Manager opens the WooCommerce order edit screen for an order containing the malicious field value.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136523"
+    },
+    {
+      "id": "CVE-2026-136518",
+      "published": "2026-12-09T12:17:12.530",
+      "lastModified": "2026-12-09T20:23:47.660",
+      "description": "The ConveyThis AI Multilingual Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 271.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit is enabled by the publicly derivable md5 digests of inline scripts (e.g. wp-emoji-settings, speculationrules) served on the source-language page, which an unauthenticated commenter can embed inside an allowed abbr[title] attribute; when a translated URL is requested, strtr() replaces the digest with quote-bearing script content that breaks out of the attribute and promotes attacker-supplied event handler attributes into the live DOM.",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136518"
+    },
+    {
+      "id": "CVE-2026-136458",
+      "published": "2026-12-09T12:17:12.293",
+      "lastModified": "2026-12-09T15:18:13.330",
+      "description": "The PPOM – Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'ppom[fields][<text_field_data_name>]' parameter in all versions up to, and including, 34.0.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The save-time sanitizers (wp_strip_all_tags() and sanitize_textarea_field()) are bypassed by Unicode-escaped angle brackets (\\u003c/\\u003e) in a JSON payload, which are only materialized into literal characters by json_decode() at render time on the Administrator HPOS order edit screen.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136458"
+    },
+    {
+      "id": "CVE-2026-135677",
+      "published": "2026-12-09T12:17:12.060",
+      "lastModified": "2026-12-09T20:23:46.690",
+      "description": "The Photo Gallery, Sliders, Proofing and Themes – NextGEN Gallery plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.6.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page and perform an action. Exploitation requires the non-default Fancybox lightbox with the 'Try to apply to all images' context enabled, an administrator approving the pending comment, and that administrator clicking the attacker-controlled comment anchor — the attacker cannot self-trigger the sink.",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135677"
+    },
+    {
+      "id": "CVE-2026-134918",
+      "published": "2026-12-09T12:17:11.850",
+      "lastModified": "2026-12-15T20:20:10.583",
+      "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, when ``fast_reload`` is used with a logically malformed configuration (e.g., a disallowed value that is detected only while setting up Unbound, after successful configuration parsing) an error triggers halfway of reloading. At that point the ACL parts of the old online configuration are already replaced and don't revert back resulting in dangling pointers and puts Unbound in an exploitable position. A query from outside the access-control prefixes, that exercises the refusal (by default) from ACL per interface, causes the ACL interface pointer that is use-after-free to be used leading to a crash and denial of service.",
       "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102286"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134918"
     },
     {
-      "id": "CVE-2026-102285",
-      "published": "2026-12-08T17:17:21.337",
-      "lastModified": "2026-12-10T21:57:47.297",
-      "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.0.0 until 2.10.5 and 2.16.1, demand control in Apollo Router can be bypassed when it estimates operation cost. In enforce mode, demand control estimates an operation's cost before execution and rejects operations whose estimate exceeds a configured maximum, sizing list fields from the slicing arguments named by the @listSize directive, such as first, which are read from the client's operation. Negative slicing values were used unchanged and contributed a negative amount to the estimate. Because the costs of sibling fields are summed, a client can include a negative-sized selection that offsets the cost of an otherwise expensive operation and brings the total estimate below the configured maximum, while the expensive portion of the operation still executes. Separately, a configured list_size above the signed 32-bit integer range could wrap to a negative value with the same effect. Only operators who have enabled the opt-in demand control feature in enforce mode are affected. This issue is fixed in versions 2.10.5 and 2.16.1.",
+      "id": "CVE-2026-134912",
+      "published": "2026-12-09T12:17:11.633",
+      "lastModified": "2026-12-15T20:20:10.403",
+      "description": "In NLnet Labs Unbound, 1.5.0 up to and including version 1.26.2, when the dns64 module is enabled, PTR synthesis is decided by a case-sensitive comparison to lowercase 'ip6.arpa.'. A single PTR query for a 32-nibble ip6.arpa name with the suffix in any non-lowercase spelling bypasses synthesis and is resolved against the global ip6.arpa tree. The resulting correct NXDOMAIN is cached and every later query for that name is then answered from the global cache straight away. Legitimate DNS64 synthesis is suppressed for all clients until the negative TTL expires.",
+      "score": 3.7,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134912"
+    },
+    {
+      "id": "CVE-2026-134909",
+      "published": "2026-12-09T12:17:11.410",
+      "lastModified": "2026-12-15T20:20:10.217",
+      "description": "In NLnet Labs Unbound, 1.13.0 up to and including version 1.26.2, its TCP outbound path reuses one connection to send and read at the same time controlled by a state flag. When an in-progress query is freed, the write state on its connection is cleared so no later event touches the freed query.  When a response is read it frees the matched internal TCP structure (with the appropriate DNS ID) without clearing the write state of the connection. A malicious actor who controls the upstream server could win a race and reply with the sme ID before Unbound finishes writing the query, so the read path frees the query while the write state still points at it. When the connection later errors out, already freed memory is accessed leading to a crash and denial of service.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134909"
+    },
+    {
+      "id": "CVE-2026-134904",
+      "published": "2026-12-09T12:17:11.190",
+      "lastModified": "2026-12-14T22:18:41.270",
+      "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, the fast_reload remote control functionality allows for updating a whole configuration on the fly. The no-pause option (``+p``) allows for lower reload times by updating options in sequence. In this configuration there is logic in the ``respip`` module to copy over a new configuration subtree but there is a lingering reference to the old tag configuration. On high verbosity (>= 4) or when the ``inform`` tag action is used and a tag lookup is triggered, it leads to a crash and denial of service.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134904"
+    },
+    {
+      "id": "CVE-2026-133928",
+      "published": "2026-12-09T12:17:10.953",
+      "lastModified": "2026-12-09T20:23:43.437",
+      "description": "The Points Management System For Gamification, Ranks, Badges, and Loyalty Rewards Program – myCred plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.0.4 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with contributor-level access and above, to overwrite the promotion criteria stored in post meta on arbitrary administrator-authored rank posts and trigger bulk rank assignment to users site-wide. The nonce action 'mrp-nonce' is emitted on /wp-admin/post-new.php?post_type=mycred_rank_plus, which Contributors can access, allowing them to mint a valid nonce and replay it against any rank post ID of their choosing.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133928"
+    },
+    {
+      "id": "CVE-2026-133923",
+      "published": "2026-12-09T12:17:10.717",
+      "lastModified": "2026-12-09T21:41:24.690",
+      "description": "The Icegram Collect – Easy Contact Form, Subscription Form & Lead Collection Plugin for WordPress plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 1.3.22 via the 'hubspot_api' parameter. This makes it possible for authenticated attackers, with contributor-level access and above, to extract the plaintext HubSpot, Mailchimp, and Campaign Monitor API keys stored in the site's options table. The required nonce is localized on rainmaker_form admin screens, which are accessible to Contributors because the rainmaker_form post type is registered with capability_type 'post', making the full exploit chain trivially reachable by any Contributor-level user.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133923"
+    },
+    {
+      "id": "CVE-2026-133921",
+      "published": "2026-12-09T12:17:10.460",
+      "lastModified": "2026-12-09T20:23:42.930",
+      "description": "The Icegram Collect – Easy Contact Form, Subscription Form & Lead Collection Plugin for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_data[form_code]' parameter in all versions up to, and including, 1.3.22 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires Alpine.js to be loaded on the front-end page, which is a common condition as it is bundled with Elementor, Icegram's own core themes, and other Alpine-based themes.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133921"
+    },
+    {
+      "id": "CVE-2026-133572",
+      "published": "2026-12-09T12:17:10.250",
+      "lastModified": "2026-12-14T22:18:40.257",
+      "description": "In NLnet Labs Unbound, 1.9.0 up to and including version 1.26.2, there is an error path when processing cleartext messages over the DNSCrypt port that returns the contents of the whole buffer for TCP queries. Unbound allocates TCP DNSCrypt buffer(s) on demand on the first incoming DNSCrypt query over TCP. These buffers stay alive for the duration of Unbound's life. If the first TCP query over the DNSCrypt port is a malformed cleartext one, the contents of the just allocated buffer will be returned to the client. Consecutive cleartext malformed queries will get the leftover encrypted content of the buffer. This vulnerability needs Unbound to be compiled with DNSCrypt support (``--enable-dnscrypt``) and the ``dnscrypt:`` clause to be configured and enabled for the listening interfaces.",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133572"
+    },
+    {
+      "id": "CVE-2026-133569",
+      "published": "2026-12-09T12:17:10.077",
+      "lastModified": "2026-12-14T22:18:40.107",
+      "description": "In NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, during mesh query jostling, cleanup of a request belonging to one DNS-over-QUIC (DoQ) connection can perform a stream lookup through a different, currently executing connection. When the two connections use the same stream ID, Unbound can select and free the wrong connection's active stream. Subsequent processing writes through that stream's freed pointer enabling arbitrary code execution. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
+      "score": 9.3,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133569"
+    },
+    {
+      "id": "CVE-2026-133557",
+      "published": "2026-12-09T12:17:09.863",
+      "lastModified": "2026-12-14T22:18:39.947",
+      "description": "In NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, the DNS-over-QUIC (DoQ) client answer buffer is freed when Unbound acknowledges the buffer's content length. However, there are 2 extra bytes (2-byte length prefix) that Unbound does not account for resulting in freeing memory too early. The result is that the DoQ library still references the last 2 bytes that could use for retransmission. The retransmissions of freed/reused heap memory could be used to disclose heap contents and process/library addresses enabling arbitrary code execution. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
+      "score": 9.3,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133557"
+    },
+    {
+      "id": "CVE-2026-133410",
+      "published": "2026-12-09T12:17:09.607",
+      "lastModified": "2026-12-09T15:18:10.980",
+      "description": "The Majestic Support – The Leading-Edge Help Desk & Customer Support Plugin plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'mjsupport_message' parameter in all versions up to, and including, 1.2.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that a legitimate image attachment be present in a prior reply on the same ticket, as the injected anchor element must join an existing VenoBox gallery; in the default configuration this condition is trivially met since unauthenticated visitors can both create tickets and post replies without any capability check. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "score": 6.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133410"
+    },
+    {
+      "id": "CVE-2026-133359",
+      "published": "2026-12-09T12:17:09.363",
+      "lastModified": "2026-12-09T20:23:41.427",
+      "description": "The WP RSS Aggregator – Import RSS Feeds, Feed to Post, Autoblogging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'links_before' parameter in all versions up to, and including, 5.8.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable on sites upgraded from version 4 where the legacy v4 rendering path is active (i.e., get_option('wprss_prev_update_page_version') is set and wprss_enable_v5 is not '1'), which is the default state for upgraded installations.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133359"
+    },
+    {
+      "id": "CVE-2026-133330",
+      "published": "2026-12-09T12:17:09.120",
+      "lastModified": "2026-12-09T20:23:41.230",
+      "description": "The Real Estate Listing – Realtyna WPL plugin for WordPress is vulnerable to Stored Cross-Site Scripting in versions up to, and including, 5.5.0 This is due to insufficient input sanitization and output escaping on the external gallery image URL (item_extra3) saved through the save_external_images() handler, which is later concatenated verbatim into the og:image and twitter:image <meta content=\"…\"> attributes built in set_property_page_params() and emitted by generate_head() using the raw-echo helper wpl_esc::e(). This makes it possible for authenticated attackers, with subscriber-level access and above (WPL Default membership, obtainable by self-registration through the plugin's public profile_show:ajax register endpoint when WordPress 'Anyone can register' is enabled), to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected property page. This can also be exploited by unauthenticated attackers when wordPress 'Anyone can register' is enabled and the attacker registers through the plugin's public register endpoint, which calls wpl_users::change_membership() to assign the Default WPL membership with propertywizard access — the attacker then holds an authenticated Subscriber-with-WPL-Default account and reaches the sink via the main path above, since they can then register the required account themselves.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133330"
+    },
+    {
+      "id": "CVE-2026-133329",
+      "published": "2026-12-09T12:17:08.880",
+      "lastModified": "2026-12-09T20:23:41.003",
+      "description": "The Shariff Wrapper plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'display_name' parameter in all versions up to, and including, 4.6.22 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires the Shariff widget to be active on a sidebar that renders on author archive pages, as the widget builds its shortcode from the author archive's document title, which reflects the authenticated user's stored display name.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133329"
+    },
+    {
+      "id": "CVE-2026-132223",
+      "published": "2026-12-09T12:17:08.627",
+      "lastModified": "2026-12-09T20:23:39.900",
+      "description": "The WP Dashboard Notes plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_content' parameter in all versions up to, and including, 1.0.13 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by Subscriber-level users because the plugin's AJAX nonce is exposed to all logged-in users via a singleton race condition that causes wp_localize_script to run for every Dashboard visitor, and the AJAX handlers in includes/class-wpdn-ajax.php perform no capability checks beyond nonce verification.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132223"
+    },
+    {
+      "id": "CVE-2026-132181",
+      "published": "2026-12-09T12:17:08.387",
+      "lastModified": "2026-12-09T16:16:43.780",
+      "description": "The VenoBox Lightbox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the plugin's 'Enable VenoBox for Images' option is enabled, which is not the default configuration; the attacker also requires one previously approved comment under the same name and email address before the payload comment will publish automatically.",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132181"
+    },
+    {
+      "id": "CVE-2026-131913",
+      "published": "2026-12-09T12:17:08.153",
+      "lastModified": "2026-12-14T22:18:18.727",
+      "description": "When NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, runs with a verbosity value of 3 or higher and the DNS-over-QUIC (DoQ) listener is active, receiving a QUIC CONNECTION_CLOSE frame with a zero-length reason field crashes the process with a NULL pointer dereference. Any DoQ client can crash a verbosity 3 or higher Unbound by closing a connection with an empty reason, which is a legal QUIC action. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
       "score": 7.5,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102285"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131913"
     },
     {
-      "id": "CVE-2026-102284",
-      "published": "2026-12-08T17:17:21.150",
-      "lastModified": "2026-12-10T23:17:26.803",
-      "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. Prior to 2.10.5 and 2.16.1, Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema, which is the supergraph schema with @inaccessible elements removed and the schema operation documents are validated against. As a result, a client issuing an otherwise permitted operation can set an @inaccessible input-object field or supply an @inaccessible enum value by passing it through a variable, and the value passes coercion and is forwarded to the responsible subgraph, even though the same reference written directly in the operation document is rejected. This bypasses the access-control boundary that @inaccessible is intended to enforce on operation inputs; the concrete impact depends on what the hidden field or enum value does in the subgraph, such as writing internal state or selecting a privileged code path. The strict_variable_validation setting does not mitigate the issue, because in enforce mode the affected input-object fields were treated as known fields since they exist in the supergraph schema. The issue is limited to inputs, because @inaccessible output fields are filtered separately on the response path, and deployments that do not use @inaccessible on input-object fields or enum values are not affected. This issue is fixed in versions 2.10.5 and 2.16.1.",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102284"
+      "id": "CVE-2026-131592",
+      "published": "2026-12-09T12:17:07.913",
+      "lastModified": "2026-12-09T20:23:35.897",
+      "description": "The Age Verification for your checkout page. Verify your customer’s identity plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'billing_first_name (and billing_last_name, billing_address_1, billing_postcode, billing_city, billing_country, billing_state; shipping_* equivalents when customer_info is 'shipping')' parameter in all versions up to, and including, 1.20.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable when the administrator has enabled the plugin's opt-in 'After Payment' workflow (workflow_type == 'after_payment'); the default 'Before Payment' workflow does not reach the vulnerable sink.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131592"
     },
     {
-      "id": "CVE-2026-102283",
-      "published": "2026-12-08T17:17:20.030",
-      "lastModified": "2026-12-10T21:57:47.297",
-      "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. In 2.16.0, Apollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it, such as default values, are valid for that schema. Rust-native composition in Apollo Federation does not error on or omit invalid values, so subgraphs that are each valid GraphQL can compose into an invalid supergraph in which a field-argument default value references an @inaccessible input field, for example when subgraphs declare different fields for the same input type. The router does not detect the invalid value, API schema validation passes, and the computed API schema keeps the default value containing the @inaccessible field while removing the field itself from the input type. The value of the @inaccessible field is therefore exposed to clients through the default value, for example via introspection or the served API schema. Users of Federation Build Track 2.15 automatically receive the latest composition, which uses the patched Apollo Federation library, and prior build tracks are not impacted. This issue is fixed in version 2.16.1.",
+      "id": "CVE-2026-131588",
+      "published": "2026-12-09T12:17:07.677",
+      "lastModified": "2026-12-09T20:23:35.650",
+      "description": "The Beaver Builder Page Builder – Drag and Drop Website Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'fl_builder_data[settings][text]' parameter in all versions up to, and including, 2.11.2.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131588"
+    },
+    {
+      "id": "CVE-2026-130054",
+      "published": "2026-12-09T12:17:07.383",
+      "lastModified": "2026-12-09T20:23:34.733",
+      "description": "The ACF Frontend Admin by DynamiApps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acff[post][field_XXXX][0][url]' parameter in all versions up to, and including, 3.30.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable when an administrator has configured a front-end form containing a gallery or upload_files field with public submission permissions, one of the plugin's primary documented workflows. Exploitation by attackers with contributor-level access and above requires that the admin-created form is an Edit Posts / Add Posts workflow opened to Contributor-level (the plugin's default documented workflow). On a default installation, where that is not configured, the vulnerability requires attackers with custom-level access and above.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130054"
+    },
+    {
+      "id": "CVE-2026-129515",
+      "published": "2026-12-09T12:17:07.170",
+      "lastModified": "2026-12-14T22:18:17.307",
+      "description": "In NLnet Labs Unbound, up to and including version 1.26.2, a malicious actor who controls an authoritative server for a delegated zone can crash the resolver with one crafted response to an ANY or RRSIG query. The response places an RRSIG covering CNAME before a CNAME whose RDATA is byte-identical. Unbound's parser leaves a CNAME RRset with no data records, and the response scrubber dereferences its null first-record pointer.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129515"
+    },
+    {
+      "id": "CVE-2026-128112",
+      "published": "2026-12-09T12:17:06.943",
+      "lastModified": "2026-12-12T02:17:41.593",
+      "description": "The Awesome Support – WordPress HelpDesk & Support Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.4.2 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to delete arbitrary Media Library attachments authored by other users, including Administrators, that are attached to a ticket or its agent replies by setting the auto_delete_attachments flag and then closing their own ticket. Successful exploitation requires that at least one attachment authored by another user (such as an Administrator or agent) exists on the ticket chain, which is the normal help-desk workflow.",
+      "score": 8.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128112"
+    },
+    {
+      "id": "CVE-2026-128063",
+      "published": "2026-12-09T12:17:06.713",
+      "lastModified": "2026-12-09T15:18:09.930",
+      "description": "The PayPing Gateway For Woocommerce plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.8.0. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to enumerate sequential order IDs and harvest the secret order_key from the 302 Location header, then access any customer's billing name, billing address, purchased items, and order totals via the order-received page. The leaking redirect is triggered for every paid order on the store regardless of which payment gateway was used to place the order, because the is_paid() early-return fires before the gateway-identity check.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128063"
+    },
+    {
+      "id": "CVE-2026-127114",
+      "published": "2026-12-09T12:17:06.467",
+      "lastModified": "2026-12-09T20:23:31.493",
+      "description": "The Awesome Support – WordPress HelpDesk & Support Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wpas_message' parameter in all versions up to, and including, 6.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin's built-in self-registration grants any visitor the wpas_user role by default, independent of WordPress's core user registration setting, making this effectively exploitable by unauthenticated attackers who can immediately submit a malicious ticket or reply.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127114"
+    },
+    {
+      "id": "CVE-2026-126013",
+      "published": "2026-12-09T12:17:06.240",
+      "lastModified": "2026-12-09T20:23:23.973",
+      "description": "The IdeaPush plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'tab' parameter of the save_tab_memory AJAX action in versions up to, and including, 8.77. This is due to insufficient input sanitization and output escaping: the handler is registered only for authenticated users via wp_ajax_save_tab_memory and performs no capability check and no nonce check, stores the value in a site-wide transient after only sanitize_text_field() (which does not encode double quotes), and the stored value is echoed into the data-tab-memory attribute of the settings form without esc_attr(). This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user, such as an administrator, accesses the IdeaPush Settings page.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126013"
+    },
+    {
+      "id": "CVE-2026-126006",
+      "published": "2026-12-09T12:17:05.970",
+      "lastModified": "2026-12-09T20:23:23.787",
+      "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'user-submitted-content (USP form) / post_content (any wp_kses_post channel)' parameter in all versions up to, and including, 3.1.17 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with Contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'Lazy-load images?' option to be enabled in Autoptimize's Images settings; unauthenticated exploitation additionally requires a companion plugin that accepts and stores visitor-submitted HTML through the wp_kses_post() allow-list, such as User Submitted Posts. Exploitation by unauthenticated attackers requires that a plugin that accepts visitor-submitted content and sanitises it with wp_kses_allowed_html('post') is installed and active (the researcher demonstrates with User Submitted Posts, 10,000+ installs); 'Lazy-load images?' must also be on. On a default installation, where that is not configured, the vulnerability requires attackers with contributor-level access and above.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126006"
+    },
+    {
+      "id": "CVE-2026-123873",
+      "published": "2026-12-09T12:17:05.743",
+      "lastModified": "2026-12-15T20:18:49.417",
+      "description": "A Permission Model bypass in Node.js lets code write a heap snapshot outside the directories granted by --allow-fs-write. v8.setHeapSnapshotNearHeapLimit() registers a callback that writes a .heapsnapshot file into --diagnostic-dir, or the current working directory by default, when the V8 heap approaches its limit. The destination is resolved only when the callback fires, and Environment::HeapSnapshotNearHeapLimitCallback() wrote the file without checking it against the filesystem write grants, so a permission check done when the callback was registered no longer applied if the destination changed afterwards, for example after process.chdir(). Code running under the Permission Model can therefore make Node.js write a snapshot of the complete JavaScript heap, including any secrets held in memory, to a location it was not granted write access to. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+      "score": 3.3,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123873"
+    },
+    {
+      "id": "CVE-2026-119066",
+      "published": "2026-12-09T12:17:05.480",
+      "lastModified": "2026-12-09T20:22:30.140",
+      "description": "The WP Travel Engine – Tour Booking Plugin – Tour Operator Software plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wp_travel_engine_placeorder_setting[place_order][travelers][cat_id][n]' parameter in all versions up to, and including, 6.8.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce gating this endpoint (wp_travel_engine_final_confirmation_nonce) is minted on a publicly reachable page, so any unauthenticated visitor who completes a normal booking can obtain it and submit the malicious cat_id value with no additional privileges.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119066"
+    },
+    {
+      "id": "CVE-2026-115833",
+      "published": "2026-12-09T12:17:05.240",
+      "lastModified": "2026-12-09T15:18:07.380",
+      "description": "The Tumult Hype Animations plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'file' parameter in all versions up to, and including, 1.9.20 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is stored via the OAM upload endpoint, which is gated only by the Author-level upload_files capability, and is served by an unauthenticated template_redirect handler at /?just_hypeanimations=<id>, meaning the injected script executes for any visitor — including administrators — who accesses that URL.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115833"
+    },
+    {
+      "id": "CVE-2026-110730",
+      "published": "2026-12-09T12:17:04.027",
+      "lastModified": "2026-12-09T21:41:18.793",
+      "description": "The WP Travel Engine – Tour Booking Plugin – Tour Operator Software plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 6.8.10 via the 'account_email' parameter. This makes it possible for authenticated attackers, with subscriber-level access and above, to extract another customer's personally identifiable booking information including full billing name, email address, street address, and city exposed via the checkout page of a plugin-minted payment key tied to the victim's booking. Exploitation requires the attacker to set their own account email to a syntactically valid email address that is a strict substring suffix of a guest-booking customer's email stored in a Customer post title, which in practice means controlling a vanity domain whose address is a suffix of the victim's email.",
       "score": 5.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102283"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110730"
+    },
+    {
+      "id": "CVE-2026-148666",
+      "published": "2026-12-09T11:17:10.730",
+      "lastModified": "2026-12-15T22:19:51.320",
+      "description": "In the Ninja Forms plugin for WordPress up to and including 3.15.5, the favorite-fields import of the Import / Export admin page deserializes the uploaded .nff file twice. The fix for CVE-2026-11363 restricts the first deserialization in includes/Admin/Menus/ImportExport.php to allowed_classes=false, but each element of the resulting array is then passed to import_field() in includes/Abstracts/ModelFactory.php, which calls the WordPress maybe_unserialize() function without any class restriction, instead of the plugin's own WPN_Helper::maybe_unserialize() wrapper. A crafted .nff file whose array elements are themselves serialized strings embedding objects therefore bypasses the fix and lets an authenticated user with the manage_options capability inject PHP objects. No known POP chain is present in the plugin: the issue has no impact unless another plugin, theme or library on the site provides one, in which case it may allow arbitrary file deletion, retrieval of sensitive data or code execution, depending on the chain. On a single-site installation an administrator can usually run code by other means; the issue matters where the administrator's capabilities are restricted, such as the site administrators of a WordPress Multisite network, who lack the install_plugins and edit_plugins capabilities, or installations where file modifications are disabled.",
+      "score": 6.6,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148666"
+    },
+    {
+      "id": "CVE-2026-148640",
+      "published": "2026-12-09T11:17:10.507",
+      "lastModified": "2026-12-09T15:18:58.937",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cool Plugins Cool Flipbox – Shortcode & Gutenberg Block flip-boxes allows Stored XSS.This issue affects Cool Flipbox – Shortcode & Gutenberg Block: from n/a before 3.0.1.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148640"
+    },
+    {
+      "id": "CVE-2026-147312",
+      "published": "2026-12-09T11:17:10.287",
+      "lastModified": "2026-12-09T15:18:42.513",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Sirv Sirv sirv allows Stored XSS.This issue affects Sirv: from n/a before 8.2.8.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147312"
+    },
+    {
+      "id": "CVE-2026-144442",
+      "published": "2026-12-09T11:17:09.940",
+      "lastModified": "2026-12-11T19:17:59.527",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in phoenixframework phoenix_live_view allows an attacker to execute JavaScript in the browser of a victim via a crafted tag name passed to Phoenix.Component.dynamic_tag/1.\n\nPhoenix.Component.dynamic_tag/1 in lib/phoenix_component.ex accepts a tag name when Phoenix.HTML.html_escape/1 returns it unchanged. That function escapes only &, <, >, \" and ', so a name that contains a space, a tab, / or = passes the check. The component writes the name unescaped into the opening and closing tags. The browser parses the text after the first separator as attributes, which can include event handlers such as onerror. An application is affected only when it passes a value that an attacker can influence as the tag name.\n\nThis issue affects phoenix_live_view: from 0.18.0 before 1.0.21, from 1.1.0-rc.0 before 1.1.35, and from 1.2.0-rc.0 before 1.2.16.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144442"
+    },
+    {
+      "id": "CVE-2026-144275",
+      "published": "2026-12-09T11:17:09.707",
+      "lastModified": "2026-12-14T22:18:51.080",
+      "description": "An incomplete fix for CVE-2026-123871 in Node.js proxy support lets proxy credentials reach error messages when the proxy URL cannot be parsed. The fallback in redactProxyUrl() only removed credentials found between a literal // and an @ with no / in between, so an unencoded /, \\, ? or # or a line break in the credentials, an http:/ or http:\\\\ separator, or a missing scheme left the username and password, in full or in part, in ERR_PROXY_INVALID_CONFIG messages, and ProxyConfig.href was not always redacted in ERR_PROXY_TUNNEL messages. With NODE_USE_ENV_PROXY, a proxy URL that only the fetch dispatcher rejects also printed the raw value on stderr before user code runs. The proxy URL comes from the environment or the application, but these messages reach a much wider audience, such as stderr, container logs and log aggregation services. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+      "score": 6.2,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144275"
+    },
+    {
+      "id": "CVE-2026-143938",
+      "published": "2026-12-09T11:17:09.497",
+      "lastModified": "2026-12-14T22:18:50.090",
+      "description": "An incomplete fix for CVE-2026-123867 in Node.js TLS lets a client authorized for the default hostname complete mutual TLS to a protected hostname that is configured to trust no client CA. The documentation states that a supplied ca option replaces the default CA list, so server.addContext(host, { ca: [] }) on an SNI context without a server certificate is meant to trust no client certificate at all. Because the list is empty, no CA certificate is added and the context is never marked as having its own trust store, so the handshake keeps the default context's client CA. A remote client holding a certificate signed by the default CA can select the protected hostname through SNI, is reported as authorized even with requestCert and rejectUnauthorized enabled, and can reach data meant for that host. Exploitation requires a server configured with an empty ca list on a certificate-less SNI context. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+      "score": 6.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143938"
+    },
+    {
+      "id": "CVE-2026-143937",
+      "published": "2026-12-09T11:17:09.273",
+      "lastModified": "2026-12-14T22:18:49.940",
+      "description": "A TLS session resumption flaw in Node.js lets a client authenticated with one TLS-PSK identity resume its session on a different server socket that would reject that identity. The hardening for CVE-2026-123872 disables session resumption on direct server TLSSocket instances that share a SecureContext without a sessionIdContext only when peer certificates are verified, so servers that authenticate clients through a pskCallback were not covered. When several server sockets share one SecureContext, and therefore its ticket keys, but apply different pskCallback policies, a remote client holding a low-privilege PSK for one service can obtain a session ticket there and resume it on another service, skipping that service's PSK check and reaching data and operations it was not authorized for. Exploitation requires this specific deployment, with a shared SecureContext, per-socket PSK policies and no sessionIdContext. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+      "score": 6.8,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143937"
+    },
+    {
+      "id": "CVE-2026-143936",
+      "published": "2026-12-09T11:17:09.050",
+      "lastModified": "2026-12-14T22:18:49.767",
+      "description": "An incomplete fix for CVE-2026-123868 in Node.js HTTP/2 session memory accounting lets a remote peer make a single session retain far more inbound data than maxSessionMemory allows. Http2Session::OnStreamAfterWrite restarts reading from the socket after any completed write, such as the acknowledgement of a PING frame, without checking the inbound data already queued against the maxSessionMemory budget, which undoes the backpressure added by the original fix. In addition, DATA chunks handed to a stream, or to the compatibility request, that is in reading mode but whose application does not consume them were not charged to the budget at all. A remote, unauthenticated client can send many small DATA frames on streams the application does not drain and force http2.createServer() and http2.createSecureServer() servers to buffer one Buffer view per frame until the process exhausts its memory. This vulnerability affects Node.js 26.x and 24.x.",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143936"
+    },
+    {
+      "id": "CVE-2026-143884",
+      "published": "2026-12-09T11:17:08.790",
+      "lastModified": "2026-12-15T20:20:40.033",
+      "description": "An incomplete fix for CVE-2026-123865 in Node.js HTTP/2 session handling lets a remote peer keep sessions and their sockets open indefinitely, leading to resource exhaustion. After a GOAWAY has been sent through session.goaway(), session.close() or a graceful close started by a peer GOAWAY, or while a stream that the peer reset is still held by the application, nghttp2 can terminate the session on its own when the peer then commits a protocol error. Http2Session::HasStreamsAbandonedByNghttp2() does not detect this case, so the error is never reported and Node.js stops reading from the socket, which means the peer closing the TCP connection is never noticed either. A remote, unauthenticated attacker can repeat this against http2.createServer() servers, and a malicious server can do the same to http2.connect() clients, leaking one session, its streams and its socket per connection until memory or file descriptors are exhausted. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143884"
+    },
+    {
+      "id": "CVE-2026-141030",
+      "published": "2026-12-09T11:17:08.520",
+      "lastModified": "2026-12-09T15:18:16.080",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPTasty Business Directory business-directory-plugin allows Code Injection.This issue affects Business Directory: from n/a before 6.4.31.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141030"
+    },
+    {
+      "id": "CVE-2026-129554",
+      "published": "2026-12-09T11:17:07.977",
+      "lastModified": "2026-12-14T22:18:17.550",
+      "description": "The Unbound mesh has an upper limit on the number of client queries it can process per thread (``num-queries-per-thread``). When the limit is reached, it jostles out one old query before accepting a new one. Up to and including version 1.26.2, if the jostled-out query came over a stream connection (DNS-over-TCP, DNS-over-TLS, DNS-over-HTTPS, DNS-over-QUIC) that connection is closed at the same time, so any other queries being processed concurrently on the same connection are affected as well. In this case, the very connection that sent the query being accepted is closed in the middle of accepting it. The accepting code does not notice this and registers the closed connection as the reply destination of the new query. This can eventually lead to a crash due to access to freed memory. A malicious actor who controls a purposely slow-to-reply authoritative name server can query Unbound over a stream transport for records in their hosted zone while keeping Unbound under pressure so that the jostle logic kicks in. Because answers for the vulnerable zone would be slow, the likelihood of jostling such queries is higher and could lead to denial of service through a crash; although the timing of the jostle needs to be precise.",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129554"
+    },
+    {
+      "id": "CVE-2026-128822",
+      "published": "2026-12-09T11:17:07.600",
+      "lastModified": "2026-12-14T15:18:00.770",
+      "description": "Improper neutralization of special elements used in an OS command ('OS command injection') vulnerability in Talentsoft Yazılım e-BAP allows OS Command Injection.\n\nThis issue affects e-BAP: before 49129.",
+      "score": 8.8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128822"
+    },
+    {
+      "id": "CVE-2026-148627",
+      "published": "2026-12-09T10:17:07.827",
+      "lastModified": "2026-12-09T15:18:58.600",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in HashThemes Hash Elements hash-elements allows Stored XSS.This issue affects Hash Elements: from n/a before 1.6.2.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148627"
+    },
+    {
+      "id": "CVE-2026-148626",
+      "published": "2026-12-09T10:17:07.583",
+      "lastModified": "2026-12-15T19:18:47.380",
+      "description": "In the SureForms plugin for WordPress before 2.14.1, the get_image_css() function in modules/gutenberg/classes/class-spec-block-helper.php interpolates the maskCustomShape.url attribute of the srfm/image block into the mask-image property of the inline CSS generated for the post, without escaping or validating it. An authenticated user with Author-level privileges or higher can break out of the url() value and inject arbitrary CSS rules, which are served to every visitor of the page that renders the post. Whether the injection can go further and close the style element to run JavaScript depends on the sanitization that WordPress core applies to block attributes on save: for users without the unfiltered_html capability, current WordPress versions remove the HTML tags from the attribute value, which limits the issue to CSS injection. The vendor fixed the issue independently in SureForms 2.14.1 by validating CSS values when the block CSS is generated.",
+      "score": 4.1,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148626"
+    },
+    {
+      "id": "CVE-2026-148624",
+      "published": "2026-12-09T10:17:07.353",
+      "lastModified": "2026-12-09T15:18:58.400",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Groundhogg Groundhogg groundhogg allows Stored XSS.This issue affects Groundhogg: from n/a before 4.14.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148624"
+    },
+    {
+      "id": "CVE-2026-147555",
+      "published": "2026-12-09T10:17:07.170",
+      "lastModified": "2026-12-14T22:18:58.433",
+      "description": "In Eclipse BaSyx AAS Web UI versions from v2-241220 up to and including v2-261208, the image and video previews of File and Blob elements create object URLs in the Web UI origin with a media type taken from the repository or the element. An attacker with write access to a submodel and its attachment in a repository configured in the victim's Web UI could run script in that origin when a user opens a previewed image or video in a new tab. The script could read or modify data stored by the Web UI, including reusable credentials where configured, and send requests with the victim's privileges. The issue is fixed in Eclipse BaSyx AAS Web UI v2-261209.",
+      "score": 6.2,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147555"
+    },
+    {
+      "id": "CVE-2026-147302",
+      "published": "2026-12-09T10:17:06.950",
+      "lastModified": "2026-12-09T20:24:06.717",
+      "description": "Missing Authorization vulnerability in Nelio Software Nelio Content nelio-content allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Nelio Content: from n/a before 5.0.4.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147302"
+    },
+    {
+      "id": "CVE-2026-147298",
+      "published": "2026-12-09T10:17:06.717",
+      "lastModified": "2026-12-09T15:18:42.223",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Epiphyt Form Block form-block allows Stored XSS.This issue affects Form Block: from n/a before 1.8.3.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147298"
+    },
+    {
+      "id": "CVE-2026-144174",
+      "published": "2026-12-09T10:17:06.483",
+      "lastModified": "2026-12-09T15:18:41.487",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Stored XSS.This issue affects Visual Composer Website Builder: from n/a before 45.16.7.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144174"
+    },
+    {
+      "id": "CVE-2026-144173",
+      "published": "2026-12-09T10:17:06.253",
+      "lastModified": "2026-12-09T20:23:56.833",
+      "description": "Missing Authorization vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Visual Composer Website Builder: from n/a before 45.16.7.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144173"
+    },
+    {
+      "id": "CVE-2026-144172",
+      "published": "2026-12-09T10:17:06.023",
+      "lastModified": "2026-12-09T15:18:39.250",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Stored XSS.This issue affects Visual Composer Website Builder: from n/a before 45.16.7.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144172"
+    },
+    {
+      "id": "CVE-2026-144101",
+      "published": "2026-12-09T10:17:05.790",
+      "lastModified": "2026-12-09T15:18:38.417",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Dylan Kuhn  Geo Mashup geo-mashup allows Stored XSS.This issue affects  Geo Mashup: from n/a before 1.13.28.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144101"
+    },
+    {
+      "id": "CVE-2026-144079",
+      "published": "2026-12-09T10:17:05.547",
+      "lastModified": "2026-12-09T15:18:37.033",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid Testimonial Slider testimonial-slider-and-showcase allows Stored XSS.This issue affects Testimonial Slider: from n/a before 3.0.5.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144079"
+    },
+    {
+      "id": "CVE-2026-144076",
+      "published": "2026-12-09T10:17:05.310",
+      "lastModified": "2026-12-09T15:18:36.613",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Katie Seaborn Zotpress zotpress allows DOM-Based XSS.This issue affects Zotpress: from n/a before 7.4.6.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144076"
+    },
+    {
+      "id": "CVE-2026-140996",
+      "published": "2026-12-09T10:17:05.073",
+      "lastModified": "2026-12-09T16:16:43.967",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Yoast Yoast SEO wordpress-seo allows Cross Site Request Forgery.This issue affects Yoast SEO: from n/a through 28.9.",
+      "score": 8.8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140996"
+    },
+    {
+      "id": "CVE-2026-136017",
+      "published": "2026-12-09T10:17:04.490",
+      "lastModified": "2026-12-09T15:18:12.613",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Everestthemes Everest Backup everest-backup allows Reflected XSS.This issue affects Everest Backup: from n/a before 2.3.16.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136017"
+    },
+    {
+      "id": "CVE-2026-86329",
+      "published": "2026-12-09T09:18:19.270",
+      "lastModified": "2026-12-09T20:31:37.593",
+      "description": "A flaw was found in the account_api.create_account endpoint of NooBaa, the Multi-Cloud Object Gateway used in OpenShift Data Foundation. The management API fails to require authentication or verify existing administrative state before allowing the creation of new accounts. An unauthenticated remote attacker can exploit this to create a new account with administrative privileges, obtaining a valid JSON Web Token (JWT) that grants full control over the NooBaa management interface and its data.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86329"
+    },
+    {
+      "id": "CVE-2026-148592",
+      "published": "2026-12-09T09:18:19.030",
+      "lastModified": "2026-12-14T15:18:04.033",
+      "description": "XWiki Platform is a generic wiki platform.\n\n\n\nThe  Repository Application https://extensions.xwiki.org/xwiki/bin/view/Extension/Repository%20Application  of XWiki Platform, an extension that is not bundled with XWiki by default and must be installed manually, contains a vulnerability in its ExtensionCode.ExtensionSheet sheet: authenticated users with edit rights can inject arbitrary executable code through inadequately escaped variables, by crafting malicious values in the repositoryId and repositoryURI properties of the ExtensionCode.ExtensionProxyClass XObject. Only instances where the Repository Application is installed are affected. The issue exists since version 4.0-milestone-1.\n\n\n\nThe vulnerability has been patched in XWiki 16.10.18, 17.10.10, 18.4.1 and 18.5.0RC1.",
+      "score": 8.7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148592"
+    },
+    {
+      "id": "CVE-2026-148488",
+      "published": "2026-12-09T09:18:18.817",
+      "lastModified": "2026-12-09T21:41:43.167",
+      "description": "In OpenStack Ironic before 39.0.0, an unprivileged local Linux user on a conductor host may be able to access quadlet definition files, potentially containing host credentials, when a graphical console session has been enabled.",
+      "score": 8.8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148488"
+    },
+    {
+      "id": "CVE-2026-148486",
+      "published": "2026-12-09T09:18:18.583",
+      "lastModified": "2026-12-15T20:21:02.553",
+      "description": "The CI-T10 Auto-Tracking PTZ Conferencing Camera developed by AREC has an Initialization of a Resource with an Insecure Default vulnerability. An unauthenticated remote attacker can read and modify system settings, and reboot the system.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148486"
+    },
+    {
+      "id": "CVE-2026-148134",
+      "published": "2026-12-09T09:18:18.353",
+      "lastModified": "2026-12-09T15:18:55.323",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in weDevs weDocs wedocs allows Stored XSS.This issue affects weDocs: from n/a before 2.6.4.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148134"
+    },
+    {
+      "id": "CVE-2026-148131",
+      "published": "2026-12-09T09:18:18.123",
+      "lastModified": "2026-12-09T20:24:24.217",
+      "description": "Missing Authorization vulnerability in Zaytech Smart Online Order for Clover clover-online-orders allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Smart Online Order for Clover: from n/a before 1.6.9.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148131"
+    },
+    {
+      "id": "CVE-2026-147431",
+      "published": "2026-12-09T09:18:17.797",
+      "lastModified": "2026-12-15T19:18:42.083",
+      "description": "Netty's HTTP/2 to HTTP/1 request conversion does not validate the `:authority` pseudo-header for userinfo. A request with `:scheme` set to `http` or `https` and an `:authority` value containing the deprecated userinfo subcomponent (for example `trusted.example@attacker.example`) is accepted. RFC 9113 forbids userinfo in this case. `HttpConversionUtil.toHttpRequest(...)` and `Http2StreamFrameToHttpObjectCodec` (in downgrade mode) then copy the value unchanged into the HTTP/1 `Host` header. The HTTP/1-to-HTTP/2 path strips userinfo when it builds `:authority`, but the inbound path does not. The default HTTP/2 header validation does not catch this.  An unauthenticated remote client can exploit this against a gateway or proxy that accepts HTTP/2 and forwards requests to an HTTP/1 backend. The result is inconsistent interpretation of the request authority. Components that treat the text before `@` as userinfo and the text after it as the host can disagree with components that treat the whole string as the host. This can undermine host-based or tenant-based policy checks, routing, access-control middleware, cache keys, and logging. The primary impact is to integrity. No confidentiality or availability impact is claimed.  Users of `netty-codec-http2` are affected if they convert inbound HTTP/2 requests to HTTP/1 with `HttpConversionUtil.toHttpRequest(...)`, `toFullHttpRequest(...)`, or `Http2StreamFrameToHttpObjectCodec`. This applies to Netty-based HTTP/2-to-HTTP/1 gateway or proxy deployments. Affected versions are 4.1.0.Final through 4.1.141.Final and 4.2.0.Final through 4.2.21.Final.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147431"
+    },
+    {
+      "id": "CVE-2026-147430",
+      "published": "2026-12-09T09:18:17.563",
+      "lastModified": "2026-12-10T15:18:12.350",
+      "description": "Netty's HTTP/3-to-HTTP/1 conversion in `netty-codec-http3` maps the HTTP/3 `:authority` pseudo-header directly to an HTTP/1 `Host` header without validating it. For `http` and `https` requests, RFC 9114 forbids userinfo in `:authority`, and RFC 9110 recommends treating userinfo from untrusted sources as an error. Netty does not reject such requests. `Http3HeadersSink` accepts them, and `Http3ToHttpHeaderTranslator` forwards a value such as `trusted.example@attacker.example` unchanged into the `Host` header. The reverse direction, `HttpConversionUtil.setHttp3Authority(...)`, already strips userinfo.  A remote, unauthenticated HTTP/3 client can exploit this by sending a request whose `:authority` contains userinfo. After the downgrade, a downstream component that parses the `Host` value as a URI authority may treat the part before `@` as userinfo and the part after it as the real host. That component can then make a different authority decision than the one that saw the raw string. The result is authority/Host confusion, which can affect routing, allow-list checks, URL generation, password-reset or verification links, cache keys, and backend selection. The demonstrated impact is loss of integrity. No code execution, memory corruption, or availability impact is claimed.  Affected users are those of `io.netty:netty-codec-http3` versions 4.2.2.Final through 4.2.21.Final who convert inbound HTTP/3 requests to HTTP/1, for example with `Http3FrameToHttpObjectCodec` on the server side or by calling `HttpConversionUtil.toHttpRequest(...)` directly. Gateway, proxy, and protocol-bridging deployments that pass the downgraded `Host` value to other components are the most exposed. The issue is fixed in 4.2.22.Final.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147430"
+    },
+    {
+      "id": "CVE-2026-147425",
+      "published": "2026-12-09T09:18:17.313",
+      "lastModified": "2026-12-12T02:17:42.943",
+      "description": "Netty's MQTT codec trusts the attacker-declared Remaining Length of an inbound `SUBACK` or `UNSUBACK` packet. `MqttDecoder.decodeSubackPayload()` and `MqttDecoder.decodeUnsubAckPayload()` pass the value derived from it (`bytesRemainingInVariablePart`) directly as the initial capacity of an `ArrayList`. This happens before any payload bytes are read and with no upper bound. The Remaining Length can be as large as 268,435,455, so a packet of about 7 bytes can force the JVM to eagerly allocate a very large backing array.  The result is denial of service. When the application has raised `maxBytesInMessage` above its default of 8092, a single small packet can trigger a heap allocation of roughly 1 GB to 2 GB and an `OutOfMemoryError`. This disrupts the MQTT client and any other services sharing the same JVM. With the default `maxBytesInMessage`, the oversized packet is rejected with a `TooLongFrameException` before the allocation, and the per-packet allocation stays small, about 65 KB. The attacker must be able to send `SUBACK` or `UNSUBACK` packets to the client, for example as a malicious or compromised broker, or as a network attacker on an unencrypted MQTT connection. No authentication or user interaction is needed on the client.  Users of `io.netty:netty-codec-mqtt` are affected if they use `MqttDecoder` in a client pipeline that receives broker responses. The affected versions are 4.1.52.Final through 4.1.139.Final and 4.2.0.Final through 4.2.19.Final. The risk is greatest where `maxBytesInMessage` has been raised well above the default, as is common in IoT and telemetry workloads.  Exposure can be reduced, though not eliminated, by keeping `maxBytesInMessage` at a conservative value that matches the expected maximum MQTT message size, since this limits the size of the per-packet allocation.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147425"
+    },
+    {
+      "id": "CVE-2026-147423",
+      "published": "2026-12-09T09:18:16.977",
+      "lastModified": "2026-12-15T19:18:39.790",
+      "description": "`HpackDecoder` in `netty-codec-http2` builds a stream error for failed HPACK header validation by passing the validation exception's message as the format string to `Http2Exception.streamError(...)`. That message already contains the peer-supplied header name, so the name is processed by `String.format` a second time, with no arguments. A remote HTTP/2 peer can therefore control the format pattern by sending a single HEADERS frame with a crafted header name. This happens before any application handler runs and requires no authentication.  A header name containing a specifier that needs an argument, such as `%s`, causes `HpackDecoder` to throw `MissingFormatArgumentException` or another `IllegalFormatException` instead of the intended `StreamException` with `PROTOCOL_ERROR`. A header name containing a width specifier makes the server allocate and fill a string of the requested size, limited only by the `int` range. A header field of about 15 bytes can force roughly 100 MB of heap and hundreds of milliseconds of CPU. Because the intended outcome is a stream-level error, the connection stays open and the attack can be repeated on new streams and connections.  The impact is denial of service through CPU and memory amplification, which can lead to sustained GC pressure, event-loop stalls and `OutOfMemoryError`. This can also affect unrelated threads in the same JVM.  Any Netty HTTP/2 server or client that uses `netty-codec-http2` to decode headers from an untrusted peer with header validation enabled (the default) is affected. The issue was introduced in 4.1.83.Final and affects versions 4.1.83.Final through 4.1.141.Final and 4.2.0.Final through 4.2.21.Final.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147423"
+    },
+    {
+      "id": "CVE-2026-147420",
+      "published": "2026-12-09T09:18:16.623",
+      "lastModified": "2026-12-15T19:18:39.060",
+      "description": "When `HttpObjectAggregator` rejects a request that carries an `Expect` header, `HttpObjectDecoder` resets its state without consuming the request body. If the client has already sent the body without waiting for the response, those bytes remain in the decoder's buffer and are parsed as the start of a new request. An attacker can embed a second request inside the `Content-Length` body (or chunked body) of a first request. Both rejection paths are affected: a 413 response for `Expect: 100-continue` with a `Content-Length` above `maxContentLength`, and a 417 response for an unsupported `Expect` value. The default `HttpObjectAggregator(int maxContentLength)` constructor is vulnerable because it does not close the connection after these responses.  A front-end proxy that follows RFC 9112 forwards the request with its full body and sees one request, while Netty treats the body length as 0 and sees two (CL.0 desynchronization). The result is HTTP request smuggling. Behind a reverse proxy that re-uses back-end connections, this can bypass front-end access controls, poison the request queue of a shared back-end connection and affect other users' requests, or desynchronize the response queue so that responses intended for other users are exposed. On a server reached directly, two responses are emitted for what the client framed as one request. No authentication or special privileges are required. The impact is on confidentiality and integrity and depends on the deployment.  Affected are users of `netty-codec-http` that run an HTTP/1.1 server with an HTTP decoder, such as `HttpServerCodec` or `HttpRequestDecoder`, followed by `HttpObjectAggregator` built without `closeOnExpectationFailed=true`. The affected versions are 4.1.141.Final and earlier, and 4.2.0.Final through 4.2.21.Final.  Exposure can be reduced by constructing the aggregator with `new HttpObjectAggregator(maxContentLength, true)`, or by closing the connection after any 413 or 417 response. The fix leaves one limitation: if the headers are rejected before any body bytes arrive, the decoder still resets, so a client that sends the body only after seeing the 4xx response can still desynchronize the connection unless `closeOnExpectationFailed=true` is set.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147420"
+    },
+    {
+      "id": "CVE-2026-147419",
+      "published": "2026-12-09T09:18:16.273",
+      "lastModified": "2026-12-11T17:20:41.137",
+      "description": "The fix for CVE-2025-67735 in `netty-codec-http` is incomplete. `HttpUtil.isEncodingSafeStartLineToken` rejects only CR, LF and SP in the request-target and in custom method names. It accepts all other control characters (`0x00`-`0x1F`, including HTAB, NUL, VT and FF) and DEL (`0x7F`). RFC 9112 permits only `VCHAR` and `obs-text` in the request-target. `DefaultHttpRequest` and `DefaultFullHttpRequest` use this check at construction and mutation time, so they accept such values. `HttpRequestEncoder` then writes `request.uri()` to the wire unmodified.  An attacker who influences any part of the request-target can make Netty emit request lines containing these control characters. Against lenient backends, an embedded HTAB can inject a different HTTP version into the request line, causing version-downgrade desynchronization and HTTP request smuggling. Against C/C++ or C-string-based backends, an embedded NUL can truncate the request-target, which can bypass path-based access controls. Backends that strictly validate the request line are not affected.  Affected are users of `netty-codec-http` that send HTTP/1.1 requests where part of the request-target is attacker-influenced. This includes direct use of `DefaultHttpRequest` or `DefaultFullHttpRequest` with `HttpRequestEncoder`, libraries built on Netty, and `HttpProxyHandler`. It also includes HTTP/2-to-HTTP/1.1 gateways that use `Http2StreamFrameToHttpObjectCodec`, where a `:path` value containing control characters is carried into the resulting `HttpRequest` and encoded verbatim. Affected versions are 4.1.139.Final and earlier, and 4.2.0.Final through 4.2.19.Final.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147419"
+    },
+    {
+      "id": "CVE-2026-147411",
+      "published": "2026-12-09T09:18:16.023",
+      "lastModified": "2026-12-10T15:18:12.197",
+      "description": "Netty's STOMP codec (netty-codec-stomp) is vulnerable to denial of service through excessive CPU consumption during repeated STOMP header parsing. A remote peer can send crafted STOMP frames such that the time spent parsing headers on the decoding thread grows superlinearly with the input, starving event loops and degrading or stalling other connections served by the same thread. No authentication or special privileges are required beyond the ability to send STOMP frames to the application.\n\nAffected are users of netty-codec-stomp versions up to and including 4.1.141.Final and from 4.2.0.Final through 4.2.21.Final. The issue is fixed in 4.1.142.Final and 4.2.22.Final. The upstream advisory did not include a summary text; this description is based on the advisory title, its CVSS vector (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) and CWE-400.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147411"
+    },
+    {
+      "id": "CVE-2026-147406",
+      "published": "2026-12-09T09:18:15.747",
+      "lastModified": "2026-12-15T19:18:21.790",
+      "description": "Netty's kqueue native transport does not detect a TCP connection reset (RST) that arrives after the remote peer has half-closed the connection. When a channel has `ALLOW_HALF_CLOSURE` enabled, receiving a FIN causes the transport to shut down input, set `inputClosedSeenErrorOnRead`, and disable the socket read-hangup filter. After that point, `shouldBreakReadReady()` makes read processing return early. A later RST therefore produces no actionable event, and the channel is never closed, deregistered, or reported to the application (no `channelInactive` fires).  An unauthenticated remote peer can send a FIN followed by an RST on each connection to leak one server-side channel per connection. Each leaked channel retains its socket file descriptor, `Channel` object, pipeline, and buffers. Repeating this exhausts the process's file-descriptor limit, after which the server can no longer accept new connections, resulting in denial of service. No authentication or user interaction is required. This is the kqueue counterpart of the epoll transport issue CVE-2026-42577, and that fix does not cover this artifact.  Affected are users of `netty-transport-classes-kqueue` (macOS and BSD hosts) who use the kqueue transport, for example `KQueueEventLoopGroup` with `KQueueServerSocketChannel`, with the `ALLOW_HALF_CLOSURE` channel option set to `true`. Deployments that do not enable `ALLOW_HALF_CLOSURE` are not exposed through this path.  Exposure can be reduced, though not eliminated, by adding an idle-timeout handler such as `IdleStateHandler` to bound the lifetime of stale half-closed channels. Connections can be re-established faster than a coarse timeout reclaims them, so the leak can still occur.  ---",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147406"
+    },
+    {
+      "id": "CVE-2026-147319",
+      "published": "2026-12-09T09:18:15.510",
+      "lastModified": "2026-12-09T16:16:46.530",
+      "description": "Missing Authorization vulnerability in 10up Distributor distributor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Distributor: from n/a before 2.4.0.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147319"
+    },
+    {
+      "id": "CVE-2026-147307",
+      "published": "2026-12-09T09:18:15.280",
+      "lastModified": "2026-12-09T20:24:06.867",
+      "description": "Missing Authorization vulnerability in weDevs weDocs wedocs allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects weDocs: from n/a before 2.6.4.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147307"
+    },
+    {
+      "id": "CVE-2026-147305",
+      "published": "2026-12-09T09:18:15.050",
+      "lastModified": "2026-12-09T16:16:46.323",
+      "description": "Missing Authorization vulnerability in weDevs weDocs wedocs allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects weDocs: from n/a before 2.6.4.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147305"
+    },
+    {
+      "id": "CVE-2026-147304",
+      "published": "2026-12-09T09:18:14.803",
+      "lastModified": "2026-12-09T15:18:42.363",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in POSIMYTH Innovations OoohBoi Steroids for Elementor ooohboi-steroids-for-elementor allows Stored XSS.This issue affects OoohBoi Steroids for Elementor: from n/a before 2.1.29.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147304"
+    },
+    {
+      "id": "CVE-2026-147024",
+      "published": "2026-12-09T09:18:14.563",
+      "lastModified": "2026-12-09T16:16:46.060",
+      "description": "A flaw was found in the OpenShift Console. WebSocket upgrade requests bypass Origin validation because the CSRF safe-method return occurs before the WebSocket Origin check. A tenant who can publish a Route in the same site as the console can host a page that uses a visiting user's active console session to open authenticated Kubernetes WebSocket connections, including pod exec, as that user.",
+      "score": 8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147024"
+    },
+    {
+      "id": "CVE-2026-146572",
+      "published": "2026-12-09T09:18:14.373",
+      "lastModified": "2026-12-15T19:18:20.533",
+      "description": "In Eclipse S-CORE kyron versions 0.0.3 through 0.2.1, when the runtime has the safety worker enabled and a task spawned with `kyron::safety::spawn` completes with an error, the waker stored by the task's JoinHandle is reinterpreted as a kyron task header without checking that it was created by kyron. If the JoinHandle was polled with a foreign waker, for example from a third-party future combinator or another executor, unrelated memory is used as a kyron task, causing undefined behavior, typically a crash (segmentation fault) and possible memory corruption.",
+      "score": 5.7,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146572"
+    },
+    {
+      "id": "CVE-2026-144048",
+      "published": "2026-12-09T09:18:14.120",
+      "lastModified": "2026-12-09T15:18:35.637",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Royal Ashe ashe allows Stored XSS.This issue affects Ashe: from n/a before 2.276.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144048"
+    },
+    {
+      "id": "CVE-2026-141089",
+      "published": "2026-12-09T09:18:13.850",
+      "lastModified": "2026-12-09T15:18:16.373",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Inventory WP Inventory Manager wp-inventory-manager allows Reflected XSS.This issue affects WP Inventory Manager: from n/a before 2.5.12.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141089"
+    },
+    {
+      "id": "CVE-2026-141031",
+      "published": "2026-12-09T09:18:13.617",
+      "lastModified": "2026-12-09T15:18:16.233",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPTasty AWP Classifieds another-wordpress-classifieds-plugin allows Code Injection.This issue affects AWP Classifieds: from n/a before 4.4.12.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141031"
+    },
+    {
+      "id": "CVE-2026-141029",
+      "published": "2026-12-09T09:18:13.390",
+      "lastModified": "2026-12-09T20:23:53.603",
+      "description": "Missing Authorization vulnerability in WPTasty AWP Classifieds another-wordpress-classifieds-plugin allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects AWP Classifieds: from n/a before 4.4.12.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141029"
+    },
+    {
+      "id": "CVE-2026-141028",
+      "published": "2026-12-09T09:18:13.130",
+      "lastModified": "2026-12-09T15:18:15.923",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPTasty Business Directory business-directory-plugin allows Code Injection.This issue affects Business Directory: from n/a before 6.4.31.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141028"
+    },
+    {
+      "id": "CVE-2026-138518",
+      "published": "2026-12-09T09:18:12.887",
+      "lastModified": "2026-12-09T15:18:15.410",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeHigh Extra Product Options For WooCommerce | Custom Product Addons and Fields woo-extra-product-options allows Stored XSS.This issue affects Extra Product Options For WooCommerce | Custom Product Addons and Fields: from n/a before 3.4.0.",
+      "score": 7.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138518"
+    },
+    {
+      "id": "CVE-2026-131915",
+      "published": "2026-12-09T09:18:12.123",
+      "lastModified": "2026-12-15T20:19:51.480",
+      "description": "An improper state reset vulnerability in the Qt Framework QXmlStreamReader class of the QtCore module",
+      "score": 2,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131915"
+    },
+    {
+      "id": "CVE-2026-120525",
+      "published": "2026-12-09T09:18:11.290",
+      "lastModified": "2026-12-09T20:22:58.473",
+      "description": "The Code Snippets plugin for WordPress is vulnerable to Cross-Site Request Forgery in all versions up to, and including, 4.1.0 This is due to missing or incorrect nonce validation on the execute_snippet function. This makes it possible for unauthenticated attackers to execute arbitrary PHP code on the server by forging a snippet-creation request that leverages the administrator's automatically attached REST nonce to bypass the plugin's capability and nonce gates via a forged request granted they can trick a site administrator into performing an action such as clicking on a link.",
+      "score": 8.8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120525"
     }
   ]
 }
