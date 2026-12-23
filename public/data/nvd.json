@@ -1,905 +1,905 @@
 {
-  "syncedAt": "2026-12-22T23:30:02.469Z",
+  "syncedAt": "2026-12-23T03:36:19.075Z",
   "items": [
     {
-      "id": "CVE-2026-153191",
-      "published": "2026-12-16T00:23:43.717",
-      "lastModified": "2026-12-17T15:25:14.890",
-      "description": "Use after free in Auth in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153191"
+      "id": "CVE-2026-149627",
+      "published": "2026-12-16T09:17:51.027",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "SwitchUserToken extends UsernamePasswordToken, so AuthenticationTrustResolver::isRememberMe() didn't see the remember-me token that an impersonation started from. A user who was only remembered got IS_AUTHENTICATED_FULLY by switching to another user, or to themselves.\n\nTake an attacker who stole the remember-me cookie of a user allowed to impersonate. The attacker can then reach what IS_AUTHENTICATED_FULLY protects, like the forms that change an email address or a password. This needs remember_me and switch_user on the same firewall, or on firewalls that have the same context. IS_AUTHENTICATED_RECENTLY, on 8.2 and later, isn't bypassed.\n\nAuthenticationTrustResolver::isRememberMe() now looks at the token that the impersonation started from. An impersonation is then as trusted as the authentication of the impersonator. Such impersonations now get IS_REMEMBERED. A denied IS_AUTHENTICATED_FULLY sends them to the login form, like any remembered user.",
+      "score": 2.1,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149627"
     },
     {
-      "id": "CVE-2026-153190",
-      "published": "2026-12-16T00:23:43.590",
-      "lastModified": "2026-12-17T15:25:14.670",
-      "description": "Use after free in Ruby in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153190"
+      "id": "CVE-2026-149626",
+      "published": "2026-12-16T09:17:50.860",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "NoPrivateNetworkHttpClient resolves the host of each request and checks the IP before connecting. HttpClientTrait::parseUrl() kept a host that idn_to_ascii() refuses, like %6cocalhost. The decorator resolved and checked this name as is. But curl 8 and amphp decode it, and connect to localhost. The same happened with an IPv6 literal that has a zone identifier, like [::1%25x.example.com]. The decorator resolved this literal as a name, and curl 8 connected to ::1. A host that starts with -, like -x.example or -5, had a similar effect with CurlHttpClient. The decorator gave curl the IP it checked, with the resolve option. But curl read this entry as the removal of an entry. curl then resolved the name again by itself, and could connect to another IP. This needs a system resolver that answers for such names, like the one of musl. The resolver of glibc doesn't.\n\nThe check of the primary_ip in the on_progress callback still aborts the request before anything is sent. But the connection is made, and the error differs depending on whether the port is open or closed. This allows enumerating internal hosts and ports, like CVE-2024-50342. The application must fetch a URL chosen by the attacker, or follow their redirect, with CurlHttpClient and curl 8, or with AmpHttpClient. Its DNS resolver must also answer for names that contain %.\n\nparseUrl() now rejects a host that contains % or non-ASCII bytes after the IDN conversion, except in bracketed IPv6 literals. NoPrivateNetworkHttpClient now removes the zone identifier before it recognizes an IPv6 literal. CurlHttpClient now throws an InvalidArgumentException when the resolve option gives an IP for a host that starts with -. curl would read such an entry as a removal.",
+      "score": 2.3,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149626"
     },
     {
-      "id": "CVE-2026-153189",
-      "published": "2026-12-16T00:23:43.480",
-      "lastModified": "2026-12-17T15:25:14.447",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153189"
-    },
-    {
-      "id": "CVE-2026-153188",
-      "published": "2026-12-16T00:23:43.360",
-      "lastModified": "2026-12-17T15:25:14.270",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153188"
-    },
-    {
-      "id": "CVE-2026-153187",
-      "published": "2026-12-16T00:23:43.240",
-      "lastModified": "2026-12-17T15:25:14.083",
-      "description": "Use after free in Inline in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153187"
-    },
-    {
-      "id": "CVE-2026-153186",
-      "published": "2026-12-16T00:23:43.130",
-      "lastModified": "2026-12-17T21:18:04.730",
-      "description": "Race condition in Bindings in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-      "score": 6.8,
+      "id": "CVE-2026-149625",
+      "published": "2026-12-16T09:17:50.723",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "CachingHttpClient prepares each request with the default options of the library, and passes all these options to the client it decorates. Every option is then already set, so that client ignores its own default options. It's the flaw of CVE-2026-133758 in another decorator.\n\nWhen these defaults restrict TLS trust, the restriction is lost without any error. A client created with peer_fingerprint or a minimum crypto_method refuses a server on its own. Once cached, the same client connects to that server. Someone on the network path with a certificate that the client trusts can then read and answer the requests. A default proxy is bypassed too, and max_redirects goes back to 20. The default timeout, max_duration, ciphers, no_proxy and bindto options are ignored as well.\n\nThis also applies to the default_options of FrameworkBundle, when a scoped client enables caching on Symfony 7.4 and higher.\n\nCachingHttpClient now forwards only the options given to the request, to its constructor or to withOptions(), plus the headers and the body. The decorated client then applies its own default options again.",
+      "score": 6.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153186"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149625"
     },
     {
-      "id": "CVE-2026-153185",
-      "published": "2026-12-16T00:23:43.013",
-      "lastModified": "2026-12-17T15:25:13.887",
-      "description": "Use after free in Inline in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-149624",
+      "published": "2026-12-16T09:17:50.217",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "With the peer_fingerprint option, AmpHttpClient compares the certificate of the server with a pinned key. It appended the certificates of each connection to the peer_certificate_chain info of the response, and compared the pin with the first entry. So each connection after the first one was checked against the certificate of the first connection. amphp opens such a connection to retry an idempotent request, and to follow a redirect.\n\nSomeone on the network path can relay the first handshake to the pinned server, then cut the connection. The retry then goes to a server that has another key. This server gets the URL and the headers of the request, Authorization included, and chooses the response. The next hop of a redirect isn't checked either.\n\nWith verify_peer disabled, which is common with self-signed certificates, the pin is the only check of the server. With verify_peer enabled, the attacker also needs a certificate that the client trusts.\n\nAmpHttpClient now compares the pin with the certificate of each connection, before sending anything on it. A pinned request that is redirected to a host with another key now fails, as it does with CurlHttpClient.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149624"
+    },
+    {
+      "id": "CVE-2026-149623",
+      "published": "2026-12-16T09:17:50.057",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "When a cache entry is stale, HttpCache revalidates it with a conditional request to the application. This request contained the If-None-Match and If-Modified-Since values sent by the client, along with the validators of the entry. HttpCache took any 304 response as proof that its entry was still current.\n\nA client could send If-None-Match: *, a weak ETag or a recent date. The application then answered 304 for a version that the cache doesn't have. The old body was then stored with the new validators and served to every client. Later revalidations kept it.\n\nOne request from an anonymous client is enough. It must be the first revalidation after the resource changed. The response must be public, and the application must answer conditional requests with an ETag or a Last-Modified date. The cache entry doesn't need these validators. For example, a 404 response stored before the resource existed works too. All versions of HttpCache are affected.\n\nHttpCache now revalidates its entries with their own validators only. It still answers the conditional requests of clients itself, so a client gets its 304 when the new response matches.\n\nWhen a client has a private copy that the cache doesn't have, the application now renders the full response. HttpCache still answers 304 to the client when this response matches its copy.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149623"
+    },
+    {
+      "id": "CVE-2026-149622",
+      "published": "2026-12-16T09:17:49.903",
+      "lastModified": "2026-12-17T19:19:45.420",
+      "description": "When X-Forwarded-For or Forwarded is a trusted header, Symfony reads the client IP from the chain of addresses that the proxies append to it. A proxy can append its value as a new line of the header, instead of adding it to the existing line. HAProxy does so with its usual option forwardfor. PHP-FPM joins these lines into one value, but servers that build the request from PSR-7, like RoadRunner, pass them to Symfony as separate lines.\n\nRequest::getTrustedValues() only read the first line, which is the line sent by the client. Request::getClientIp() then returned an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nApplications that don't trust these headers aren't affected. Neither are those behind a proxy that merges or replaces the header, like nginx, Caddy, Traefik or Envoy.\n\nRequest now reads all the lines of a trusted header as a single comma-separated list, as RFC 9110 defines them.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149622"
+    },
+    {
+      "id": "CVE-2026-149621",
+      "published": "2026-12-16T09:17:49.750",
+      "lastModified": "2026-12-17T21:18:01.110",
+      "description": "With keepQueryParams: true, RedirectController::redirectAction() keeps the query string of the request. It passes the query parameters to the URL generator, together with the parameters of the route. A query parameter named like a host placeholder of the target route then fills this placeholder. The fix for CVE-2026-133754 rejects the characters that are forbidden in a host, but a plain domain name passes.\n\nWith a target route on m.{domain}, /mobile?domain=evil.example redirects to http://m.evil.example/. Requirements aren't checked when strict_requirements is null, which is the production setting of Flex applications. A placeholder without requirement also accepts any single label, like {brand}.com with ?brand=evil. trusted_hosts doesn't prevent this, since the host of the request doesn't change.\n\n_locale gives the same result on localized routes. With routes on www.example.{_locale}, ?_locale=fr_x.evil.example selects the fr route, and the URL generator fills the placeholder with the whole value.\n\nAn attacker can then craft a link on the domain of the application that redirects to their own host. The other query parameters are forwarded to that host. With keepRequestMethod: true, the method and the body of the request are sent there too.\n\nThe query string can still fill the query parameters and the path placeholders of the target route, but not its host. When the generated host differs from the host of the request, the query parameters that change the host are left out. A host placeholder that only the query string fills makes the redirection fail.\n\nThe URL generators now fill a {_locale} placeholder with the locale of the localized route they select, like fr for fr_FR. This change is in symfony/routing. The fixed symfony/framework-bundle conflicts with the versions of symfony/routing that don't have it.",
+      "score": 2.3,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149621"
+    },
+    {
+      "id": "CVE-2026-149620",
+      "published": "2026-12-16T09:17:49.610",
+      "lastModified": "2026-12-17T21:18:00.987",
+      "description": "RouteCompiler removes the _locale requirement of a localized route, then writes the locale into the path with str_replace('{_locale}', ...). This call missed the {!_locale} spelling, which marks the variable as important. The placeholder then lost its requirement, and matched any first segment.\n\nAn anonymous request to /zz/admin then reaches a page that an access_control rule on ^/(en|fr)/admin protects. Nothing fails when the routes are loaded, so the author of the route gets no warning.\n\nThe locale of a localized route now replaces both the {_locale} and the {!_locale} spellings. Such routes stop matching other locales. Generating them with another locale now returns their own locale, as with {_locale}.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149620"
+    },
+    {
+      "id": "CVE-2026-149619",
+      "published": "2026-12-16T09:17:49.473",
+      "lastModified": "2026-12-17T21:18:00.857",
+      "description": "RouteCompiler closed the group of an optional first variable at once, instead of nesting the next variables in it. A route made only of optional variables, like /{_locale}/{page} with the en|fr requirement on _locale, then matched //account, with an empty _locale. Yet its requirement excludes this value.\n\nAn access_control rule that lists the locales, like ^/(en|fr)/account, doesn't match //account. An anonymous request to //account then reaches the page without this access check. Applications that deny access by default, with a rule on ^/, aren't affected.\n\nThe first variable now encloses the next ones, so a later variable can only be given when the first one is. URLs that leave the first variable empty stop matching, like //value, /.json on /{page}.{_format}, and /abc on adjacent variables that have defaults.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149619"
+    },
+    {
+      "id": "CVE-2026-149618",
+      "published": "2026-12-16T09:17:49.323",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "The default_ttl option of HttpCache gives a lifetime to the responses that have none. It's 0 by default, which disables it. When set, HttpCache also gave this lifetime to responses marked private, like with Cache-Control: private. Response::setTtl() sets s-maxage, which makes the response public. HttpCache then stored these responses and served them to other clients, without calling the application.\n\nRequests that have a Cookie or an Authorization header aren't affected, since HttpCache keeps their responses private. Requests authenticated another way are, like with an API key in a custom header, a client certificate, REMOTE_USER or the client IP. Another client that requested the same URL within the lifetime then got the response meant for the authenticated user.\n\nHttpCache no longer applies default_ttl to responses on which private was set. Responses that say nothing about caching still get it.\n\nResponses stored before the upgrade stay in the cache until they expire, so clear the HttpCache store after upgrading. A CDN or a proxy in front of the application may also have stored these responses, since they were sent as public. Purge them there too.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149618"
+    },
+    {
+      "id": "CVE-2026-149617",
+      "published": "2026-12-16T09:17:49.150",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "Esi and Ssi applied their patterns to the whole body of a response, so they also processed the tags found inside CDATA sections and comments. XmlEncoder puts values that contain <, > or & in CDATA sections. When an XML response contains a value sent by the client, the client can make HttpCache process ESI tags of their choice. The application doesn't need to use ESI on that response, since SurrogateListener enables ESI on any response whose body contains <esi:include.\n\nSince Symfony 6.3, the validation errors of #[MapRequestPayload] and #[MapQueryString] contain the invalid value in a CDATA section when the client asks for XML. On older versions, the application must serialize a client value to XML itself.\n\nEach level of nested includes doubles the work. A GET request of 1.5 KB made 4,095 requests to the kernel, and a request of 2.2 KB exhausted a memory limit of 128 MB.\n\nA client can also close the CDATA section with an <esi:remove> block. The value then becomes markup in an XML response that a victim opens through a link.\n\nEsi and Ssi now skip CDATA sections, like Varnish. Esi also skips comments, except <!--esi ones. Includes can't be nested more than 15 levels deep. When a response reflects raw markup sent by the client, this limit doesn't stop the amplification. Each of the 15 levels can still double the work.\n\nESI tags inside comments, and ESI and SSI tags inside CDATA sections, like a render_esi() in an RSS description, aren't processed anymore. Like in Varnish, a CDATA section or a comment that isn't closed runs to the end of the body. The tags after it aren't processed either.\n\nSymfony 8.0 is no longer maintained and won't get a patch. Users of 8.0 have to upgrade to 8.1.15.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149617"
+    },
+    {
+      "id": "CVE-2026-149616",
+      "published": "2026-12-16T09:17:48.960",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "CsrfValidationListener didn't check the CSRF token of a POST form when the request exceeded post_max_size. It relied on the request handler to make the form invalid in that case. But only handleRequest() goes through a request handler. A form submitted with Form::submit() was accepted without a token.\n\nPHP leaves $_POST empty when a request exceeds post_max_size, but the whole body is still available from php://input. For example, Request::getPayload() decodes this body as JSON whatever its content type. An attacker can then pad a text/plain JSON body past post_max_size and choose the submitted values. This allows cross-site request forgery on forms submitted with $form->submit($request->getPayload()->all()), as the documentation shows since Symfony 6.4.\n\nThe front server must accept bodies larger than post_max_size. Apache does by default, nginx doesn't. With the default SameSite=Lax session cookie, the attacker also needs a page on the same site.\n\nCsrfValidationListener now always checks the token. On an oversized submission, handleRequest() still reports only the \"too large\" error.",
+      "score": 2.1,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149616"
+    },
+    {
+      "id": "CVE-2026-149615",
+      "published": "2026-12-16T09:17:48.817",
+      "lastModified": "2026-12-17T16:36:14.650",
+      "description": "When a class has no attribute of a given name, ClassMetadata::merge() stored the attribute metadata of the parent class instead of a copy. Merging the interfaces of a child class then changed the metadata of the parent and of every other child. Their groups, serialized names, contexts, max depth and ignore flag were affected.\n\nTake an abstract parent with two children, where only one child implements an interface that adds a group to a property. Once the class of this child is loaded first, the property also becomes readable and writable through that group on the other child. On a cold metadata cache, a client can choose this order, like with the order of the items of a discriminated list in a request. CacheClassMetadataFactory then saves the wrong metadata.\n\nApplications that use groups to control which fields a client can read or write expose these fields.\n\nThe attribute metadata taken from another class is now copied, as the Validator already does for constraints. A metadata cache that is already wrong stays wrong until it's cleared.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149615"
+    },
+    {
+      "id": "CVE-2026-149614",
+      "published": "2026-12-16T09:17:48.690",
+      "lastModified": "2026-12-17T16:35:40.847",
+      "description": "Since 5.4.23 and 6.2.10, when errors are collected, a TypeError thrown by a constructor makes instantiateObject() fall back to newInstanceWithoutConstructor(). The arguments already denormalized stayed in the data, so denormalize() denormalized them again. With a recursive constructor, like Category(array $children, string $name), the work doubled at each level. A body of 329 bytes uses 376 MB, and 225 bytes take 5.9 seconds.\n\n#[MapRequestPayload] collects errors by default. So an anonymous request to an action whose DTO has such a recursive constructor can exhaust the memory or the CPU of the server.\n\nThe arguments already denormalized are now set without being denormalized again, variadic ones included. Their errors are no longer reported twice.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149614"
+    },
+    {
+      "id": "CVE-2026-149613",
+      "published": "2026-12-16T09:17:48.543",
+      "lastModified": "2026-12-17T16:35:40.830",
+      "description": "The fix for CVE-2026-118515 made DataUriNormalizer refuse to build UploadedFile and other \\SplFileInfo objects from data. This only works when DataUriNormalizer runs before the object normalizers. But the documentation of the Serializer shows how to enable GetSetMethodNormalizer by declaring it as a service. Autoconfiguration then gives it priority 0, ahead of serializer.normalizer.data_uri at -920. ObjectNormalizer and GetSetMethodNormalizer then built these objects through their constructor, so the data chose the file they point at.\n\nClasses chosen by a discriminator map never went through DataUriNormalizer. An application that maps an UploadedFile subclass in a discriminator map was affected even with the default order of the normalizers.\n\nTake #[MapRequestPayload] and a DTO that has an UploadedFile property. An anonymous request can then make the application handle any file of the server as an upload. Depending on what the application does with the upload, this exposes the content of a server file. A \\SplFileObject property with \"mode\": \"w\" truncates the file it points at. A serializer built by hand, without DataUriNormalizer first, is affected too.\n\nAbstractNormalizer::instantiateObject() now refuses \\SplFileInfo and its subclasses, with the same error as DataUriNormalizer, whatever the order of the normalizers. On Symfony 6.4 and later, the object normalizers still pass an instance of the expected type through, so real uploads keep working. On 5.4, the object normalizers never accepted such an instance, while DataUriNormalizer still passes it through.",
+      "score": 8.4,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149613"
+    },
+    {
+      "id": "CVE-2026-149612",
+      "published": "2026-12-16T09:17:48.407",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "Login links and signature-based remember-me cookies were signed with the same secret and the same payload. This happened when their signature_properties had the same values, like with ['email', 'password'], the example of the configuration reference. Both use kernel.secret by default.\n\nA login link sent as a remember-me cookie then logged its user in for a year, whatever its max_uses. A remember-me cookie opened as a login link gave a full authentication. So an attacker who steals a remember-me cookie can get a full login. Someone who has a used login link can get a fresh remember-me cookie.\n\nSignatureHasher now derives the key of its signatures from an optional purpose, and SecurityBundle gives login_link to the hashers of login links. Remember-me cookies keep their signatures, so remembered users stay logged in. Login links created before the upgrade stop working as login links. But until they expire, they're still accepted as remember-me cookies, which then get renewed. In applications with two or more user providers, the fix for GHSA-qv5j-6mf7-gx8x signs remember-me cookies with another key. There, old login links and remember-me cookies stop working, and remembered users log in again once.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149612"
+    },
+    {
+      "id": "CVE-2026-149611",
+      "published": "2026-12-16T09:17:48.237",
+      "lastModified": "2026-12-17T16:35:38.910",
+      "description": "XmlEncoder::decode() refuses documents that have a document type, but it checked them after loading the document. libxml processes the internal subset of the document type first. With libxml before 2.11, a body of 16 KB grows the process by about 410 MB outside memory_limit, before the error. With libxml before 2.12, a body of 54 KB takes about 6 seconds of CPU. Debian 12 and 13, Ubuntu 24.04 and the official PHP images still ship such versions of libxml.\n\nApplications that decode XML sent by a client are affected, like with #[MapRequestPayload], which accepts XML unless its acceptFormat option says otherwise.\n\nXmlEncoder::decode() now refuses documents that may have a document type, before loading them. Documents in UTF-16 or UCS-4, and in encodings like Shift_JIS or UTF-7, are refused when they contain <!DOCTYPE, even as text. In other documents, <!DOCTYPE as text is refused when more than 50,000 bytes of comments, processing instructions and white space come before the root element. This limit is 16,666 bytes when the XML declaration names another encoding than UTF-8 or ASCII. An XML declaration that isn't well-formed is refused too.\n\nUTF-16 and UCS-4 documents that declare UCS-4, UTF-32 or UCS-2 are refused. EBCDIC documents are refused, and so are documents in another encoding that iconv can't convert. Without the iconv extension, all the documents in another encoding are refused. So are the encoding names that only libxml knows, like ISO-LATIN-1. Where libxml converts with ICU, like on Ubuntu and on Debian up to 12, libxml knows about 500 more encoding labels than iconv, like ks_c_5601-1987. Documents with these labels are refused too. All these refusals give the error \"Document types are not allowed.\", even when the document has no document type. An application can convert such a document to UTF-8 and remove its XML declaration before decoding it.\n\nXML_DOCUMENT_TYPE_NODE in the decoder_ignored_node_types context option still skips the check.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149611"
+    },
+    {
+      "id": "CVE-2026-149610",
+      "published": "2026-12-16T09:17:48.090",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "In SMTP, a line with a single dot ends the data of a message. So the client must double the dot at the start of a line. SmtpTransport only doubled a dot that follows a CRLF, and it sent bare CR and LF characters as is. A server that ends lines at a bare LF could then read part of the message as the end of the data. The rest was read as new SMTP commands. These commands could send other messages through the session of the application, with a sender of the attacker's choice.\n\nThe default encodings of Email, quoted-printable and base64, are safe. Bare line endings reach the transport through a RawMessage, a MessagePart, or a text or data part with the 8bit or binary encoding. For example, a helpdesk that forwards a received email as a MessagePart, or a calendar part sent with the 8bit encoding as the docs suggest.\n\nPostfix 3.7, the version of Debian 12, ends lines at a bare LF for every client by default. Postfix 3.10 doesn't.\n\nSmtpTransport now converts bare CR and LF characters to CRLF, as RFC 5321 requires. It also doubles the dot at the start of every line, the first one included.\n\nParts with the binary encoding lose their lone CR and LF bytes. A DKIM signature over a body that contains a bare CR no longer matches.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149610"
+    },
+    {
+      "id": "CVE-2026-149609",
+      "published": "2026-12-16T09:17:47.957",
+      "lastModified": "2026-12-17T16:36:19.280",
+      "description": "CsvEncoder::decode() builds nested arrays from headers like a.b. With a header like a,a.N,a, the nested column wrote to an offset of the string set by the plain column. Each data row then allocated and padded a string of N bytes, and the last column freed it. So memory_limit never stops it, and the time grows with the number of rows. 616 bytes take 7 seconds, and 3 KB fill a time limit of 30 seconds. The budgets added for CVE-2026-133761 don't count this cost, since no array is created.\n\nApplications that decode CSV sent by a client are affected, like an import form, or #[MapRequestPayload] when it accepts CSV.\n\nCsvEncoder::decode() now makes sure that every intermediate value is an array when flat and nested headers overlap. The new arrays count toward the existing budget, and later columns keep precedence.\n\nOn 7.4 and later, CsvEncoder::decode() rejects these headers instead, with a NotEncodableValueException.",
+      "score": 8.7,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149609"
+    },
+    {
+      "id": "CVE-2026-149608",
+      "published": "2026-12-16T09:17:47.810",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "DkimSigner signed the headers of the message, but not the headers of its body part, like Content-Type and Content-Transfer-Encoding. These headers are sent as headers of the email, though. Someone who receives a signed email that contains their own text could replace or prepend a Content-Type header. Their text then became the only part shown, and the signature still verified. With the body_show_length option (l=), they didn't even need their own text in the email.\n\nThe attacker can then send the email to someone else. This person sees the content of the attacker under a valid signature of the domain of the application. This needs an application that signs emails with DKIM and sends text written by a user back to that user, or that uses body_show_length.\n\nThe headers of the body part are now signed. Content-Type and Content-Transfer-Encoding are listed once more than they occur, so that adding one also breaks the signature. The headers_to_ignore option can still exclude them.",
+      "score": 2.3,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149608"
+    },
+    {
+      "id": "CVE-2026-149607",
+      "published": "2026-12-16T09:17:47.667",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "Address::create(), which Email::to() and similar methods use for strings, split \"<attacker@evil.example>\"@corp.example at its angle brackets. The email was then sent to attacker@evil.example, both in RCPT TO and in the To header. Yet this string is a valid address of corp.example. filter_var() with FILTER_VALIDATE_EMAIL and new Address() accept it unchanged. A comment or a domain literal in the domain had the same effect.\n\nSome applications validate an address sent by a client this way, check its domain, and give the string to Email. They then send the email to a domain chosen by the attacker. The Email constraint accepts these addresses in its loose mode. That's the default on 5.4 and 6.4 when email_validation_mode isn't set. For example, an attacker can register with such an address and receive the verification email. The attacker then gets a verified account with an address of a domain that the application trusts.\n\nAddress::create() now keeps a string whole when it has an @ outside the angle brackets and doesn't end with >. The deprecated Address::fromString() gets the same check on 5.4.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149607"
+    },
+    {
+      "id": "CVE-2026-149606",
+      "published": "2026-12-16T09:17:47.540",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "Since 5.4.45, 6.4.13 and 7.1.6, AbstractHeader::getEncodableWordTokens() called array_splice() each time it merged two encoded words. This rebuilt the list of tokens each time. Since 6.4.43, 7.4.15, 8.0.15 and 8.1.2, the method also scanned the rest of a run of white space again for each of its tokens.\n\nOn 6.4 and later, a subject made of a, 20,000 spaces and b takes about 19 seconds in Email::toString(). 8,000 tabs in a display name take 3 seconds. On 5.4, 64 KB of \"  é\" take 1 second, and 256 KB take about 16 seconds.\n\nEvery text header goes through this method, whatever its content. Applications that put a value sent by a client in a header are affected, like the subject or the name of a contact form. Each request can then keep a worker busy for seconds. Mailer usually sends emails from Messenger workers, which have no time limit.\n\nThe merged list of tokens is now built aside instead of spliced, and runs of white space are scanned once. Both take linear time, with the same output.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149606"
+    },
+    {
+      "id": "CVE-2026-149605",
+      "published": "2026-12-16T09:17:47.403",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "AbstractHeader::createPhrase() checks whether a display name is a valid phrase with the PHRASE_PATTERN regular expression. This pattern lets two atoms follow each other without a separator. A name that isn't a phrase was then tried under every split of its letters, until PCRE reached its backtrack limit.\n\nA display name of 30 letters followed by 50,000 spaces and an @ takes about 9 seconds in Email::toString(). Memory stays flat, so memory_limit doesn't stop it. Applications that put a value sent by a client in a display name are affected, like replyTo(new Address($email, $name)) in a contact form. Each request can then keep a PHP worker busy for seconds.\n\ncreatePhrase() now checks names against the same grammar written with possessive quantifiers, which takes linear time. The public PHRASE_PATTERN constant keeps its value.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149605"
+    },
+    {
+      "id": "CVE-2026-149604",
+      "published": "2026-12-16T09:17:47.270",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "CharacterStream::read() skipped an invalid UTF-8 sequence, but didn't move the end of the pending run with its start. substr() then returned the rest of the data again. Encoding a header that contains invalid UTF-8 used memory that grew with the square of its length. A subject of 6,000 bytes in ISO-8859-1 exhausts a memory_limit of 128 MB in Email::toString().\n\nEvery header that goes through QpEncoder or Rfc2231Encoder is affected. This includes subjects and other text headers, display names, file names of attachments and names of form-data fields. An application that puts bytes sent by a client in such a header, without checking their encoding, lets one small request exhaust the memory. A contact form that puts the name or the subject it receives in a header is enough. When Messenger sends the email, the message kills a worker at each redelivery.\n\nThe end of the pending run now moves with its start, so encoding a header takes linear memory.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149604"
+    },
+    {
+      "id": "CVE-2026-149603",
+      "published": "2026-12-16T09:17:47.123",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "PHP builds $_FILES from multipart requests. A crafted body can make PHP build an entry that misses some of the file keys. Its other keys then contain values sent by the client, like file names or content types. FileBag didn't recognize such an entry as a file, and read its children instead. One of them could look like a complete file record, and became an UploadedFile with a path chosen by the client.\n\nUploadedFile::isValid() returns false for such a file, but some code reads its path anyway:\n- PsrHttpFactory of the PSR-7 bridge opens the path. A PSR-7 request handler then gets a successful upload with the content of a file of the server, like .env.\n- Request::createFromGlobals() throws when the path doesn't exist, which tells whether a file exists on the server. With an ftp:// URL as path, it opens a connection to any host.\n- Upload handlers that don't call isValid() read or move the file.\n\nFileBag now ignores an entry that contains only some of the file keys, like a missing file.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149603"
+    },
+    {
+      "id": "CVE-2026-149602",
+      "published": "2026-12-16T09:17:46.970",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "When the Forwarded header is trusted (Request::HEADER_FORWARDED, or forwarded in framework.trusted_headers), Symfony reads its chain from the right. Each proxy appends what it saw to the value it received. HeaderUtils::split() lets a quoted-string that isn't closed run to the end of the header. A client could end its own value with an unterminated quoted-string, so that the values appended by the next proxies became part of that string:\n\nForwarded: for=6.6.6.6, for=\", for=1.2.3.4\n\nThe real client address 1.2.3.4 was then dropped as invalid, and Request::getClientIp() returned 6.6.6.6, an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nA long quoted-string that is closed had the same effect. Past about 8 KB, or 3 KB on PHP 7.2, the regular expression of HeaderUtils::split() failed. The method then returned the values parsed so far, without the ones appended by the next proxies. Some proxies accept headers of that size.\n\nApplications that don't trust the Forwarded header aren't affected, and neither are those behind a proxy that replaces this header.\n\nHeaderUtils::split() now parses long quoted-strings in full, and returns nothing rather than a partial result. A trusted Forwarded header that can't be parsed in full, like one with an unclosed quoted-string, now makes Request::getClientIps() throw a ConflictingHeadersException. Symfony turns this exception into a 400 response, as for conflicting headers. The other methods that read this header, like getHost() or isSecure(), throw too.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149602"
+    },
+    {
+      "id": "CVE-2026-149601",
+      "published": "2026-12-16T09:17:46.800",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "RedisSessionHandler, MemcachedSessionHandler and MongoDbSessionHandler don't lock the session while a request runs, and neither does PdoSessionHandler with the LOCK_NONE lock mode. Their writes create the session when it's missing. When a request reads the session before a logout and saves it after, the save recreates the session under the same ID. Whoever has that ID is then logged in again.\n\nAn attacker who stole a session ID, for example from a cookie, can then keep using the session after the victim logs out. Any request with that ID that is in flight during the logout works, and the attacker can send such requests in a loop. The session is saved when its data changed, which happens on every request that starts in a new second with the default metadata_update_threshold of 0. The native file handler isn't affected, nor is PdoSessionHandler with its default locking, since the logout waits for the other request.\n\nWhen the session existed at read time, these handlers now update it without creating it. That's SET ... XX for Redis, replace() for Memcached, no upsert for MongoDB, and only UPDATE for PDO. When a session expires during a request, the last write of that request is now dropped instead of recreating the session.\n\nThis only covers the sessions that a logout destroys. With invalidate_session: false, the logout keeps the session, and a concurrent request can still write the token back into it. During a migration with MigratingSessionHandler, the handler that only receives writes can still recreate the session in the new store.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149601"
+    },
+    {
+      "id": "CVE-2026-148738",
+      "published": "2026-12-16T09:17:46.617",
+      "lastModified": "2026-12-16T16:19:49.283",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in FunnelKit Funnel Builder by FunnelKit funnel-builder allows Cross Site Request Forgery.This issue affects Funnel Builder by FunnelKit: from n/a before 3.20.0.",
       "score": 8.8,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153185"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148738"
     },
     {
-      "id": "CVE-2026-153184",
-      "published": "2026-12-16T00:23:42.900",
-      "lastModified": "2026-12-17T15:25:13.697",
-      "description": "Incorrect authorization in Headless in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153184"
-    },
-    {
-      "id": "CVE-2026-153183",
-      "published": "2026-12-16T00:23:42.777",
-      "lastModified": "2026-12-17T15:25:13.513",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-147300",
+      "published": "2026-12-16T09:17:46.440",
+      "lastModified": "2026-12-16T21:21:39.577",
+      "description": "Deserialization of Untrusted Data vulnerability in ThemeFusion Avada avada allows Object Injection.This issue affects Avada: from n/a before 7.17.2.",
       "score": 8.8,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153183"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147300"
     },
     {
-      "id": "CVE-2026-153182",
-      "published": "2026-12-16T00:23:42.657",
-      "lastModified": "2026-12-17T15:25:13.303",
-      "description": "Use after free in XML in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
+      "id": "CVE-2026-146979",
+      "published": "2026-12-16T09:17:46.267",
+      "lastModified": "2026-12-17T19:19:33.123",
+      "description": "HtmlSanitizer parses the HTML into a DOM tree before sanitizing it. PHP frees a tree that isn't attached to a document with a recursive function. This function calls itself once per nesting level. Deeply nested HTML then overflows the C stack, and the PHP process crashes with a segmentation fault. The application can't catch this crash. In a threaded server, the crash also ends the other requests that the process was handling.\n\nTwo parsers return such a tree:\n- MastermindsParser returns the fragment parsed by masterminds/html5. It's the default parser on Symfony 6 and 7, except on 7.4 with PHP 8.4 or higher. Every context is affected, body included.\n- NativeParser is the default parser on 7.4 with PHP 8.4 or higher, and on Symfony 8. Since 7.4.20 and 8.1.8, it returns a detached element when sanitizeFor() uses one of these contexts: caption, col, colgroup, image, plaintext, tbody, td, tfoot, th, thead and tr.\n\nThe crash happens when the tree is freed, so the allowed elements of the configuration don't matter. The default input limit (maxInputLength) is 20,000 bytes. This allows about 6,600 nested elements, like str_repeat('<b>', 6666). That's enough to crash PHP when it runs on a 1 MiB stack. Apache with mod_php on Windows runs each request on a thread that has such a stack. PHP-FPM, Apache with the prefork MPM, CLI workers, the default images of FrankenPHP, Swoole and IIS with php-cgi don't crash with the default limit. Applications that raise the limit above about 105 KB crash even on an 8 MiB stack.\n\nNativeParser now attaches the element of these contexts to its document. HtmlSanitizer now moves the nodes of the fragment returned by MastermindsParser into an element of the document before sanitizing them. PHP then frees the tree with its document, and the stack doesn't overflow.",
+      "score": 2.3,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146979"
+    },
+    {
+      "id": "CVE-2026-137139",
+      "published": "2026-12-16T09:17:46.063",
+      "lastModified": "2026-12-16T21:21:27.140",
+      "description": "The Event Tickets with Ticket Scanner plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'sasoEventtickets_seat_selection' parameter in all versions up to, and including, 3.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload persists through cart item meta, order item meta, and the ticket's wc_ticket.seat_label metaObj without sanitization at any storage step, and the esc_html mitigation present in the ticket-scanner UI does not apply to the Twig renderer used by the public ticket detail page.",
+      "score": 7.2,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153182"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137139"
     },
     {
-      "id": "CVE-2026-153181",
-      "published": "2026-12-16T00:23:42.530",
-      "lastModified": "2026-12-17T15:25:13.030",
-      "description": "Use after free in WebAppInstalls in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
+      "id": "CVE-2026-133427",
+      "published": "2026-12-16T09:17:45.570",
+      "lastModified": "2026-12-18T18:18:49.583",
+      "description": "The WP Steam Auth plugin for WordPress is vulnerable to Authentication Bypass in all versions up to, and including, 0.6.4. This is due to the plugin's OpenID login callback trusting any OpenID provider named in the request's 'openid.claimed_id' parameter, and not stopping when the returned identity is not a Steam identity: the Steam ID is then empty, the user lookup drops its value filter, and the first user who has linked a Steam account is logged in. This makes it possible for unauthenticated attackers to log in as that user, which is an administrator when an administrator has linked their Steam account. The vulnerability can only be exploited if at least one user has linked a Steam account; the attacker cannot choose which account is taken over.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133427"
+    },
+    {
+      "id": "CVE-2026-125284",
+      "published": "2026-12-16T09:17:45.367",
+      "lastModified": "2026-12-16T17:17:52.710",
+      "description": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.2.23 via the upload function. This is due to missing executable-extension validation in the upload function, which bypasses WordPress file upload APIs entirely by calling move_uploaded_file() directly without wp_handle_upload(), wp_check_filetype_and_ext(), or any deny-list for executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. Exploitation requires the administrator to have enabled Editable Fields and configured a File custom field with a wildcard or permissive extension filter, which is the default behavior.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125284"
+    },
+    {
+      "id": "CVE-2026-61999",
+      "published": "2026-12-16T08:19:25.657",
+      "lastModified": "2026-12-16T11:18:08.753",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WC Lovers WCFM – Frontend Manager for WooCommerce wc-frontend-manager allows Reflected XSS.This issue affects WCFM – Frontend Manager for WooCommerce: from n/a through 6.8.2.",
+      "score": 7.1,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153181"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61999"
     },
     {
-      "id": "CVE-2026-153180",
-      "published": "2026-12-16T00:23:42.410",
-      "lastModified": "2026-12-16T18:19:02.943",
-      "description": "Out of bounds read in Video in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-153338",
+      "published": "2026-12-16T08:19:25.200",
+      "lastModified": "2026-12-17T16:18:47.263",
+      "description": "A security flaw has been discovered in TommyLemon APIAuto up to a61946f6e1121565261c9536fe1c9914b438a225. Affected by this issue is some unknown functionality of the file js/server.js of the component Headless Regression-Test HTTP API. Performing a manipulation results in missing authentication. The attack is possible to be carried out remotely.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153338"
+    },
+    {
+      "id": "CVE-2026-153337",
+      "published": "2026-12-16T08:19:24.953",
+      "lastModified": "2026-12-16T21:22:19.560",
+      "description": "A vulnerability was identified in itsourcecode Laundry Management System 1.0. Affected by this vulnerability is an unknown functionality of the file manage_user.php. Such manipulation of the argument ID leads to sql injection. The attack can be executed remotely. The exploit is publicly available and might be used.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153337"
+    },
+    {
+      "id": "CVE-2026-153336",
+      "published": "2026-12-16T08:19:24.700",
+      "lastModified": "2026-12-18T18:19:13.433",
+      "description": "A vulnerability was determined in itsourcecode Restaurant Management System 1.0. Affected is an unknown function of the file /admin/user_update.php. This manipulation of the argument ID causes sql injection. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153336"
+    },
+    {
+      "id": "CVE-2026-153335",
+      "published": "2026-12-16T08:19:24.437",
+      "lastModified": "2026-12-16T17:17:57.530",
+      "description": "A vulnerability was found in itsourcecode Restaurant Management System 1.0. This impacts an unknown function of the file admin/team_member_update.php of the component Admin Panel. The manipulation of the argument ID results in sql injection. The attack may be launched remotely. The exploit has been made public and could be used.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153335"
+    },
+    {
+      "id": "CVE-2026-153334",
+      "published": "2026-12-16T08:19:24.160",
+      "lastModified": "2026-12-16T16:19:57.330",
+      "description": "A vulnerability has been found in itsourcecode Restaurant Management System 1.0. This affects an unknown function of the file admin/reservation_view.php of the component Admin Panel. The manipulation of the argument ID leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153334"
+    },
+    {
+      "id": "CVE-2026-153093",
+      "published": "2026-12-16T08:19:23.897",
+      "lastModified": "2026-12-17T19:18:36.440",
+      "description": "A vulnerability was determined in baiwumm vue3-admin up to 1.2.6. This impacts the function validate of the file server/.env of the component Jwt Authentication Module. Executing a manipulation of the argument JWT_SECRET can lead to use of hard-coded cryptographic key\r . It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 7.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153093"
+    },
+    {
+      "id": "CVE-2026-153092",
+      "published": "2026-12-16T08:19:23.643",
+      "lastModified": "2026-12-16T21:22:19.220",
+      "description": "A vulnerability was found in baiwumm vue3-admin up to 1.2.6. This affects the function MulterModule diskStorage filename callback of the file server/src/modules/file-upload/file-upload.module.ts of the component FileUploadModule. Performing a manipulation of the argument File results in unrestricted upload. It is possible to initiate the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153092"
+    },
+    {
+      "id": "CVE-2026-153091",
+      "published": "2026-12-16T08:19:23.370",
+      "lastModified": "2026-12-18T18:19:13.203",
+      "description": "A vulnerability has been found in baiwumm vue3-admin up to 1.2.6. The impacted element is the function Transform of the file server/src/pipe/validation.pipe.ts of the component User Manage Module. Such manipulation of the argument roleId leads to dynamically-determined object attributes. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153091"
+    },
+    {
+      "id": "CVE-2026-153090",
+      "published": "2026-12-16T08:19:23.103",
+      "lastModified": "2026-12-16T16:19:57.037",
+      "description": "A vulnerability was detected in baiwumm vue3-admin up to 1.2.6. Impacted is the function JwtStrategy.validate of the component AuthGuard. The manipulation results in missing authorization. The attack can be executed remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153090"
+    },
+    {
+      "id": "CVE-2026-153089",
+      "published": "2026-12-16T08:19:22.810",
+      "lastModified": "2026-12-17T19:18:36.227",
+      "description": "A security vulnerability has been detected in baiwumm vue3-admin up to 1.2.6. This issue affects the function create of the file server/src/modules/administrative/message/message.service.ts of the component Message Module. The manipulation of the argument content leads to cross site scripting. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 3.5,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153089"
+    },
+    {
+      "id": "CVE-2026-153088",
+      "published": "2026-12-16T08:19:22.523",
+      "lastModified": "2026-12-16T21:22:19.017",
+      "description": "A security flaw has been discovered in baiwumm vue3-admin up to 1.2.6. This affects the function findOne of the file server/src/modules/system-manage/user-manage/user-manage.service.ts of the component user-manage Module. Performing a manipulation of the argument ID results in information disclosure. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
       "score": 4.3,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153180"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153088"
     },
     {
-      "id": "CVE-2026-153179",
-      "published": "2026-12-16T00:23:42.293",
-      "lastModified": "2026-12-17T15:25:12.753",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
+      "id": "CVE-2026-153087",
+      "published": "2026-12-16T08:19:22.230",
+      "lastModified": "2026-12-18T18:19:12.930",
+      "description": "A vulnerability was identified in baiwumm vue3-admin up to 1.2.6. Affected by this issue is the function logAction/findAll of the file server/src/modules/system-manage/operation-log/operation-log.service.ts of the component operation-log module. Such manipulation leads to sensitive information in log files. The attack can be launched remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153087"
+    },
+    {
+      "id": "CVE-2026-151013",
+      "published": "2026-12-16T08:19:21.903",
+      "lastModified": "2026-12-16T11:17:53.843",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Asgaros Asgaros Forum asgaros-forum allows Reflected XSS.This issue affects Asgaros Forum: from n/a through 3.5.0.",
+      "score": 7.1,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153179"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151013"
     },
     {
-      "id": "CVE-2026-153178",
-      "published": "2026-12-16T00:23:42.177",
-      "lastModified": "2026-12-17T15:25:12.473",
-      "description": "Use after free in ViewTransitions in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
+      "id": "CVE-2026-151012",
+      "published": "2026-12-16T08:19:21.720",
+      "lastModified": "2026-12-18T18:19:04.387",
+      "description": "Authentication Bypass by Spoofing vulnerability in yalla ya! Simple Payment simple-payment allows Identity Spoofing.This issue affects Simple Payment: from n/a through 2.5.23.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151012"
+    },
+    {
+      "id": "CVE-2026-151006",
+      "published": "2026-12-16T08:19:21.540",
+      "lastModified": "2026-12-16T11:17:52.453",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Showcaseidx Showcase IDX Real Estate Search &amp; Lead Capture showcase-idx allows Reflected XSS.This issue affects Showcase IDX Real Estate Search &amp; Lead Capture: from n/a through 3.3.3.",
+      "score": 7.1,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153178"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151006"
     },
     {
-      "id": "CVE-2026-153177",
-      "published": "2026-12-16T00:23:42.060",
-      "lastModified": "2026-12-17T15:25:12.237",
-      "description": "Use after free in Input in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
+      "id": "CVE-2026-151005",
+      "published": "2026-12-16T08:19:21.353",
+      "lastModified": "2026-12-16T11:17:52.223",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pluggabl Booster for WooCommerce woocommerce-jetpack allows Stored XSS.This issue affects Booster for WooCommerce: from n/a through 9.0.0.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151005"
+    },
+    {
+      "id": "CVE-2026-150995",
+      "published": "2026-12-16T08:19:21.180",
+      "lastModified": "2026-12-16T11:17:51.393",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPFunnels Team WP VR wpvr allows Stored XSS.This issue affects WP VR: from n/a before 9.5.0.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150995"
+    },
+    {
+      "id": "CVE-2026-150994",
+      "published": "2026-12-16T08:19:21.010",
+      "lastModified": "2026-12-16T11:17:51.217",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP BookIt bookit allows Stored XSS.This issue affects BookIt: from n/a before 2.6.0.12.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150994"
+    },
+    {
+      "id": "CVE-2026-150991",
+      "published": "2026-12-16T08:19:20.840",
+      "lastModified": "2026-12-16T16:19:52.630",
+      "description": "Missing Authorization vulnerability in weDevs WP User Frontend wp-user-frontend allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP User Frontend: from n/a before 4.3.16.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150991"
+    },
+    {
+      "id": "CVE-2026-150990",
+      "published": "2026-12-16T08:19:20.667",
+      "lastModified": "2026-12-17T16:18:34.333",
+      "description": "Missing Authorization vulnerability in weDevs WP User Frontend wp-user-frontend allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP User Frontend: from n/a before 4.3.16.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150990"
+    },
+    {
+      "id": "CVE-2026-150989",
+      "published": "2026-12-16T08:19:20.490",
+      "lastModified": "2026-12-16T12:18:22.430",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Roundupwp Registrations for the Events Calendar registrations-for-the-events-calendar allows Code Injection.This issue affects Registrations for the Events Calendar: from n/a before 3.2.5.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150989"
+    },
+    {
+      "id": "CVE-2026-150987",
+      "published": "2026-12-16T08:19:20.313",
+      "lastModified": "2026-12-16T21:21:53.177",
+      "description": "Missing Authorization vulnerability in NextScripts NextScripts social-networks-auto-poster-facebook-twitter-g allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects NextScripts: from n/a before 4.5.4.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150987"
+    },
+    {
+      "id": "CVE-2026-150923",
+      "published": "2026-12-16T08:19:20.137",
+      "lastModified": "2026-12-16T12:18:21.833",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in weDevs WP User Frontend wp-user-frontend allows Code Injection.This issue affects WP User Frontend: from n/a before 4.3.16.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150923"
+    },
+    {
+      "id": "CVE-2026-150922",
+      "published": "2026-12-16T08:19:19.963",
+      "lastModified": "2026-12-16T12:18:21.683",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in weDevs WP User Frontend wp-user-frontend allows Code Injection.This issue affects WP User Frontend: from n/a before 4.3.16.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150922"
+    },
+    {
+      "id": "CVE-2026-150880",
+      "published": "2026-12-16T08:19:19.780",
+      "lastModified": "2026-12-16T12:18:21.540",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in PublishPress PublishPress Authors publishpress-authors allows Code Injection.This issue affects PublishPress Authors: from n/a before 4.20.2.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150880"
+    },
+    {
+      "id": "CVE-2026-148734",
+      "published": "2026-12-16T08:19:19.603",
+      "lastModified": "2026-12-16T11:17:50.227",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ShortPixel ShortPixel Adaptive Images shortpixel-adaptive-images allows Stored XSS.This issue affects ShortPixel Adaptive Images: from n/a before 3.12.1.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148734"
+    },
+    {
+      "id": "CVE-2026-145206",
+      "published": "2026-12-16T08:19:19.297",
+      "lastModified": "2026-12-16T16:19:02.847",
+      "description": "The VikBooking Hotel Booking Engine & PMS plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'vbf<phone_field_id> (default vbf5)' parameter in all versions up to, and including, 1.8.23 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful execution of the injected payload requires that the viewing operator have the Tableaux tool permission with guestphone=1 enabled, and that the affected booking fall within the date window currently displayed in the Tableaux view.",
+      "score": 7.2,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153177"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145206"
     },
     {
-      "id": "CVE-2026-153176",
-      "published": "2026-12-16T00:23:41.953",
-      "lastModified": "2026-12-17T15:25:12.013",
-      "description": "Use after free in Layout in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153176"
+      "id": "CVE-2026-144176",
+      "published": "2026-12-16T08:19:18.083",
+      "lastModified": "2026-12-16T11:17:49.247",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Ahmad WP Job Portal wp-job-portal allows Stored XSS.This issue affects WP Job Portal: from n/a before 2.9.4.",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144176"
     },
     {
-      "id": "CVE-2026-153175",
-      "published": "2026-12-16T00:23:41.833",
-      "lastModified": "2026-12-17T15:25:11.773",
-      "description": "Use after free in Model in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153175"
-    },
-    {
-      "id": "CVE-2026-153174",
-      "published": "2026-12-16T00:23:41.713",
-      "lastModified": "2026-12-17T15:25:11.523",
-      "description": "Use after free in Inline in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153174"
-    },
-    {
-      "id": "CVE-2026-153173",
-      "published": "2026-12-16T00:23:41.603",
-      "lastModified": "2026-12-17T15:25:11.200",
-      "description": "Use after free in CustomTabs in Google Chrome on on Android prior to 159.0.8154.107 allowed a local attacker leveraging social engineering to execute arbitrary code outside the sandbox via a co-installed app. (Chromium security severity: High)",
-      "score": 7.4,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153173"
-    },
-    {
-      "id": "CVE-2026-153172",
-      "published": "2026-12-16T00:23:41.490",
-      "lastModified": "2026-12-17T15:25:10.703",
-      "description": "Use after free in Navigation in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153172"
-    },
-    {
-      "id": "CVE-2026-153171",
-      "published": "2026-12-16T00:23:41.370",
-      "lastModified": "2026-12-17T15:25:10.463",
-      "description": "Out of bounds write in Dawn in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153171"
-    },
-    {
-      "id": "CVE-2026-153170",
-      "published": "2026-12-16T00:23:41.253",
-      "lastModified": "2026-12-17T15:25:10.023",
-      "description": "Use after free in Ozone in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153170"
-    },
-    {
-      "id": "CVE-2026-153169",
-      "published": "2026-12-16T00:23:41.130",
-      "lastModified": "2026-12-17T15:25:09.587",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153169"
-    },
-    {
-      "id": "CVE-2026-153168",
-      "published": "2026-12-16T00:23:41.010",
-      "lastModified": "2026-12-17T15:25:09.117",
-      "description": "Use after free in Grid in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153168"
-    },
-    {
-      "id": "CVE-2026-153167",
-      "published": "2026-12-16T00:23:40.890",
-      "lastModified": "2026-12-17T15:25:08.647",
-      "description": "Use after free in Autofill in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153167"
-    },
-    {
-      "id": "CVE-2026-153166",
-      "published": "2026-12-16T00:23:40.777",
-      "lastModified": "2026-12-17T15:25:08.390",
-      "description": "Out of bounds read in CacheStorage in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Low)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153166"
-    },
-    {
-      "id": "CVE-2026-153165",
-      "published": "2026-12-16T00:23:40.660",
-      "lastModified": "2026-12-17T15:25:08.180",
-      "description": "Use after free in WebUI in Google Chrome prior to 159.0.8154.107 allowed a local attacker to potentially execute arbitrary code outside the sandbox via UI Interaction. (Chromium security severity: High)",
+      "id": "CVE-2026-141915",
+      "published": "2026-12-16T08:19:17.707",
+      "lastModified": "2026-12-18T22:57:24.813",
+      "description": "A use after free vulnerability exists in VT STUDIO Ver.8.56 and earlier. Opening a specially crafted VS4 file may lead to information exposure or arbitrary code execution on the affected product.",
       "score": 7.8,
       "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153165"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141915"
     },
     {
-      "id": "CVE-2026-153164",
-      "published": "2026-12-16T00:23:40.550",
-      "lastModified": "2026-12-17T15:25:07.950",
-      "description": "Use after free in Input in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153164"
-    },
-    {
-      "id": "CVE-2026-153163",
-      "published": "2026-12-16T00:23:40.440",
-      "lastModified": "2026-12-17T15:25:07.693",
-      "description": "Race condition in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153163"
-    },
-    {
-      "id": "CVE-2026-153162",
-      "published": "2026-12-16T00:23:40.320",
-      "lastModified": "2026-12-17T15:25:07.443",
-      "description": "Use after free in XML in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153162"
-    },
-    {
-      "id": "CVE-2026-153161",
-      "published": "2026-12-16T00:23:40.203",
-      "lastModified": "2026-12-16T18:19:00.737",
-      "description": "Use of released resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to obtain cross-origin data via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153161"
-    },
-    {
-      "id": "CVE-2026-153160",
-      "published": "2026-12-16T00:23:40.080",
-      "lastModified": "2026-12-16T18:19:00.593",
-      "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153160"
-    },
-    {
-      "id": "CVE-2026-153159",
-      "published": "2026-12-16T00:23:39.967",
-      "lastModified": "2026-12-17T15:25:07.210",
-      "description": "Use after free in Extensions in Google Chrome on on Windows prior to 159.0.8154.107 allowed a local attacker to execute arbitrary code outside the sandbox via a local program. (Chromium security severity: High)",
-      "score": 7.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153159"
-    },
-    {
-      "id": "CVE-2026-153158",
-      "published": "2026-12-16T00:23:39.840",
-      "lastModified": "2026-12-17T15:25:07.010",
-      "description": "Out of bounds write in Media in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
+      "id": "CVE-2026-141463",
+      "published": "2026-12-16T08:19:17.497",
+      "lastModified": "2026-12-16T16:19:02.057",
+      "description": "The LocalFonts plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.0.1 via the lgfl_process_google_font function. This is due to substring-only URL validation that checks only for the literal string 'fonts.googleapis.com/css' anywhere in the URL, combined with no host allowlist, extension allowlist, MIME type check, or scheme restriction on the fetched content written to disk. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. An unauthenticated attacker can inject a malicious URL into the frontend HTML output by reflecting a crafted value through the ?s= search parameter; the plugin's output-buffer scanner detects the spoofed Google Fonts URL and schedules its download via WP-Cron, requiring no authentication, nonce, victim interaction, or non-default configuration.",
+      "score": 9.8,
       "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153158"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141463"
     },
     {
-      "id": "CVE-2026-153157",
-      "published": "2026-12-16T00:23:39.720",
-      "lastModified": "2026-12-16T18:18:59.160",
-      "description": "Use after free in WebAudio in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153157"
-    },
-    {
-      "id": "CVE-2026-153156",
-      "published": "2026-12-16T00:23:39.603",
-      "lastModified": "2026-12-16T18:18:58.633",
-      "description": "Improper input validation in Desktop in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to obtain cross-origin data via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153156"
-    },
-    {
-      "id": "CVE-2026-153155",
-      "published": "2026-12-16T00:23:39.473",
-      "lastModified": "2026-12-17T21:18:04.563",
-      "description": "Missing authorization in Core in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153155"
-    },
-    {
-      "id": "CVE-2026-153154",
-      "published": "2026-12-16T00:23:39.353",
-      "lastModified": "2026-12-17T15:25:06.797",
-      "description": "Use after free in Browser in Google Chrome on on Windows prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153154"
-    },
-    {
-      "id": "CVE-2026-153153",
-      "published": "2026-12-16T00:23:39.217",
-      "lastModified": "2026-12-17T15:25:06.570",
-      "description": "Use after free in Sessions in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted Chrome extension. (Chromium security severity: Low)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153153"
-    },
-    {
-      "id": "CVE-2026-153152",
-      "published": "2026-12-16T00:23:39.063",
-      "lastModified": "2026-12-17T15:25:06.360",
-      "description": "Use after free in Views in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153152"
-    },
-    {
-      "id": "CVE-2026-153151",
-      "published": "2026-12-16T00:23:38.930",
-      "lastModified": "2026-12-17T15:25:06.163",
-      "description": "Use after free in DOM in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153151"
-    },
-    {
-      "id": "CVE-2026-153150",
-      "published": "2026-12-16T00:23:38.810",
-      "lastModified": "2026-12-17T15:25:05.963",
-      "description": "Use after free in Preload in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153150"
-    },
-    {
-      "id": "CVE-2026-153149",
-      "published": "2026-12-16T00:23:38.690",
-      "lastModified": "2026-12-16T18:18:57.987",
-      "description": "Origin validation error in Offline in Google Chrome on on Android prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to obtain cross-origin data via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153149"
-    },
-    {
-      "id": "CVE-2026-153148",
-      "published": "2026-12-16T00:23:38.573",
-      "lastModified": "2026-12-16T18:18:57.840",
-      "description": "Use after free in DOM in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153148"
-    },
-    {
-      "id": "CVE-2026-153147",
-      "published": "2026-12-16T00:23:38.463",
-      "lastModified": "2026-12-17T15:25:05.740",
-      "description": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153147"
-    },
-    {
-      "id": "CVE-2026-153146",
-      "published": "2026-12-16T00:23:38.347",
-      "lastModified": "2026-12-17T15:25:05.400",
-      "description": "Out of bounds write in ANGLE in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153146"
-    },
-    {
-      "id": "CVE-2026-153145",
-      "published": "2026-12-16T00:23:38.237",
-      "lastModified": "2026-12-16T18:18:57.553",
-      "description": "Concurrent execution using shared resource with improper synchronization in Canvas in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153145"
-    },
-    {
-      "id": "CVE-2026-153144",
-      "published": "2026-12-16T00:23:38.117",
-      "lastModified": "2026-12-17T15:25:05.153",
-      "description": "Use after free in Fullscreen in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153144"
-    },
-    {
-      "id": "CVE-2026-153143",
-      "published": "2026-12-16T00:23:37.993",
-      "lastModified": "2026-12-17T15:25:04.587",
-      "description": "Use after free in WebGL in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153143"
-    },
-    {
-      "id": "CVE-2026-153142",
-      "published": "2026-12-16T00:23:37.867",
-      "lastModified": "2026-12-17T15:25:04.263",
-      "description": "Buffer overflow in PDFium in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153142"
-    },
-    {
-      "id": "CVE-2026-153141",
-      "published": "2026-12-16T00:23:37.747",
-      "lastModified": "2026-12-17T15:25:04.037",
-      "description": "Use after free in PDF in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153141"
-    },
-    {
-      "id": "CVE-2026-153140",
-      "published": "2026-12-16T00:23:37.627",
-      "lastModified": "2026-12-17T15:25:03.843",
-      "description": "Use after free in Safebrowsing in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Low)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153140"
-    },
-    {
-      "id": "CVE-2026-153139",
-      "published": "2026-12-16T00:23:37.503",
-      "lastModified": "2026-12-17T15:25:03.627",
-      "description": "Use after free in SVG in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153139"
-    },
-    {
-      "id": "CVE-2026-153138",
-      "published": "2026-12-16T00:23:37.390",
-      "lastModified": "2026-12-17T15:25:03.307",
-      "description": "Use after free in Loader in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153138"
-    },
-    {
-      "id": "CVE-2026-153137",
-      "published": "2026-12-16T00:23:37.260",
-      "lastModified": "2026-12-17T15:25:02.703",
-      "description": "Use after free in Preload in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153137"
-    },
-    {
-      "id": "CVE-2026-153136",
-      "published": "2026-12-16T00:23:37.150",
-      "lastModified": "2026-12-17T20:18:30.167",
-      "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153136"
-    },
-    {
-      "id": "CVE-2026-153135",
-      "published": "2026-12-16T00:23:37.033",
-      "lastModified": "2026-12-17T21:18:04.407",
-      "description": "Improper privilege management in Workers in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153135"
-    },
-    {
-      "id": "CVE-2026-153134",
-      "published": "2026-12-16T00:23:36.903",
-      "lastModified": "2026-12-16T12:18:24.233",
-      "description": "Use after free in Tint in Google Chrome on on Android prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153134"
-    },
-    {
-      "id": "CVE-2026-153133",
-      "published": "2026-12-16T00:23:36.727",
-      "lastModified": "2026-12-17T15:25:02.187",
-      "description": "Integer overflow in Workers in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153133"
-    },
-    {
-      "id": "CVE-2026-153132",
-      "published": "2026-12-16T00:23:36.553",
-      "lastModified": "2026-12-17T15:24:59.890",
-      "description": "Use after free in MediaStream in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153132"
-    },
-    {
-      "id": "CVE-2026-153131",
-      "published": "2026-12-16T00:23:36.430",
-      "lastModified": "2026-12-17T15:24:59.320",
-      "description": "Concurrent execution using shared resource with improper synchronization in Core in Google Chrome on on Windows prior to 159.0.8154.107 allowed a local attacker to potentially execute arbitrary code outside the sandbox via a local program. (Chromium security severity: High)",
-      "score": 8.1,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153131"
-    },
-    {
-      "id": "CVE-2026-153130",
-      "published": "2026-12-16T00:23:36.293",
-      "lastModified": "2026-12-17T15:24:59.127",
-      "description": "Use after free in Paint in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153130"
-    },
-    {
-      "id": "CVE-2026-153129",
-      "published": "2026-12-16T00:23:36.180",
-      "lastModified": "2026-12-17T15:24:58.640",
-      "description": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153129"
-    },
-    {
-      "id": "CVE-2026-153128",
-      "published": "2026-12-16T00:23:36.073",
-      "lastModified": "2026-12-17T15:24:58.460",
-      "description": "Use after free in SidePanel in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153128"
-    },
-    {
-      "id": "CVE-2026-153127",
-      "published": "2026-12-16T00:23:35.957",
-      "lastModified": "2026-12-16T18:18:56.000",
-      "description": "Incorrect reference resolution in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153127"
-    },
-    {
-      "id": "CVE-2026-153126",
-      "published": "2026-12-16T00:23:35.840",
-      "lastModified": "2026-12-17T15:24:58.197",
-      "description": "Use after free in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153126"
-    },
-    {
-      "id": "CVE-2026-153125",
-      "published": "2026-12-16T00:23:35.727",
-      "lastModified": "2026-12-17T15:24:57.720",
-      "description": "Use after free in Serial in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153125"
-    },
-    {
-      "id": "CVE-2026-153124",
-      "published": "2026-12-16T00:23:35.620",
-      "lastModified": "2026-12-17T15:24:57.557",
-      "description": "Use after free in Layout in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153124"
-    },
-    {
-      "id": "CVE-2026-153123",
-      "published": "2026-12-16T00:23:35.503",
-      "lastModified": "2026-12-17T15:24:57.380",
-      "description": "Use after free in WebAppInstalls in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153123"
-    },
-    {
-      "id": "CVE-2026-153122",
-      "published": "2026-12-16T00:23:35.390",
-      "lastModified": "2026-12-17T15:24:57.197",
-      "description": "Use after free in Scroll in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153122"
-    },
-    {
-      "id": "CVE-2026-153121",
-      "published": "2026-12-16T00:23:35.277",
-      "lastModified": "2026-12-17T20:18:30.013",
-      "description": "Improper input validation in WebView in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to bypass site isolation via a crafted HTML page. (Chromium security severity: High)",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153121"
-    },
-    {
-      "id": "CVE-2026-153120",
-      "published": "2026-12-16T00:23:35.160",
-      "lastModified": "2026-12-17T15:24:57.017",
-      "description": "Use after free in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153120"
-    },
-    {
-      "id": "CVE-2026-153119",
-      "published": "2026-12-16T00:23:35.043",
-      "lastModified": "2026-12-17T15:24:56.847",
-      "description": "Use after free in Navigation in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153119"
-    },
-    {
-      "id": "CVE-2026-153118",
-      "published": "2026-12-16T00:23:34.930",
-      "lastModified": "2026-12-17T15:24:56.667",
-      "description": "Concurrent execution using shared resource with improper synchronization in CacheStorage in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153118"
-    },
-    {
-      "id": "CVE-2026-153117",
-      "published": "2026-12-16T00:23:34.817",
-      "lastModified": "2026-12-17T15:24:56.497",
-      "description": "Use after free in WebAppInstalls in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153117"
-    },
-    {
-      "id": "CVE-2026-153116",
-      "published": "2026-12-16T00:23:34.710",
-      "lastModified": "2026-12-17T15:24:56.330",
-      "description": "Use after free in Core in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process and leveraged social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153116"
-    },
-    {
-      "id": "CVE-2026-153115",
-      "published": "2026-12-16T00:23:34.593",
-      "lastModified": "2026-12-17T15:24:56.147",
-      "description": "Use after free in Views in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153115"
-    },
-    {
-      "id": "CVE-2026-153114",
-      "published": "2026-12-16T00:23:34.480",
-      "lastModified": "2026-12-17T15:24:55.960",
-      "description": "Integer overflow in Core in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153114"
-    },
-    {
-      "id": "CVE-2026-153113",
-      "published": "2026-12-16T00:23:34.363",
-      "lastModified": "2026-12-17T15:24:55.800",
-      "description": "Use after free in DOM in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153113"
-    },
-    {
-      "id": "CVE-2026-153112",
-      "published": "2026-12-16T00:23:34.247",
-      "lastModified": "2026-12-17T15:24:55.633",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153112"
-    },
-    {
-      "id": "CVE-2026-153111",
-      "published": "2026-12-16T00:23:34.130",
-      "lastModified": "2026-12-17T15:24:55.470",
-      "description": "Concurrent execution using shared resource with improper synchronization in FileSystem in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153111"
-    },
-    {
-      "id": "CVE-2026-153110",
-      "published": "2026-12-16T00:23:34.017",
-      "lastModified": "2026-12-17T15:24:55.297",
-      "description": "Use after free in WebUI in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153110"
-    },
-    {
-      "id": "CVE-2026-153109",
-      "published": "2026-12-16T00:23:33.887",
-      "lastModified": "2026-12-16T18:18:54.070",
-      "description": "Use after free in Loader in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153109"
-    },
-    {
-      "id": "CVE-2026-153108",
-      "published": "2026-12-16T00:23:33.763",
-      "lastModified": "2026-12-17T15:24:54.940",
-      "description": "Race condition in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 7.5,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153108"
-    },
-    {
-      "id": "CVE-2026-153107",
-      "published": "2026-12-16T00:23:33.627",
-      "lastModified": "2026-12-17T15:24:54.760",
-      "description": "Use after free in ServiceWorker in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted Chrome extension. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153107"
-    },
-    {
-      "id": "CVE-2026-153106",
-      "published": "2026-12-16T00:23:33.497",
-      "lastModified": "2026-12-16T18:18:53.723",
-      "description": "Confused deputy in Mobile in Google Chrome on on Android prior to 159.0.8154.107 allowed a local attacker to obtain sensitive information via a co-installed app. (Chromium security severity: High)",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153106"
-    },
-    {
-      "id": "CVE-2026-153105",
-      "published": "2026-12-16T00:23:33.377",
-      "lastModified": "2026-12-17T15:24:54.597",
-      "description": "Use after free in Views in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153105"
-    },
-    {
-      "id": "CVE-2026-153104",
-      "published": "2026-12-16T00:23:33.260",
-      "lastModified": "2026-12-17T15:24:54.377",
-      "description": "Use after free in Parser in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153104"
-    },
-    {
-      "id": "CVE-2026-153103",
-      "published": "2026-12-16T00:23:33.143",
-      "lastModified": "2026-12-17T15:24:54.180",
-      "description": "Use after free in PDF in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153103"
-    },
-    {
-      "id": "CVE-2026-153102",
-      "published": "2026-12-16T00:23:33.023",
-      "lastModified": "2026-12-17T15:24:53.973",
-      "description": "Use after free in Contextual Tasks in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153102"
-    },
-    {
-      "id": "CVE-2026-153101",
-      "published": "2026-12-16T00:23:32.893",
-      "lastModified": "2026-12-17T15:24:53.440",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153101"
-    },
-    {
-      "id": "CVE-2026-153100",
-      "published": "2026-12-16T00:23:32.767",
-      "lastModified": "2026-12-17T15:24:53.130",
-      "description": "Use after free in BFCache in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153100"
-    },
-    {
-      "id": "CVE-2026-153099",
-      "published": "2026-12-16T00:23:32.657",
-      "lastModified": "2026-12-17T15:24:52.967",
-      "description": "Use after free in Ruby in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153099"
-    },
-    {
-      "id": "CVE-2026-153098",
-      "published": "2026-12-16T00:23:32.547",
-      "lastModified": "2026-12-17T15:24:52.790",
-      "description": "Use after free in Bluetooth in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153098"
-    },
-    {
-      "id": "CVE-2026-153097",
-      "published": "2026-12-16T00:23:32.433",
-      "lastModified": "2026-12-17T15:24:52.603",
-      "description": "Use after free in UI in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.3,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153097"
-    },
-    {
-      "id": "CVE-2026-153096",
-      "published": "2026-12-16T00:23:32.267",
-      "lastModified": "2026-12-17T15:24:52.447",
-      "description": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "score": 8.8,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153096"
-    },
-    {
-      "id": "CVE-2026-152982",
-      "published": "2026-12-16T00:23:32.097",
-      "lastModified": "2026-12-17T22:03:10.570",
-      "description": "libEtPan through 2.0.1 contains an improper certificate validation vulnerability in the GnuTLS backend that accepts any server certificate because ssl_data_new() performs gnutls_handshake() without verifying the peer. On-path attackers can present a self-signed certificate for an unrelated host to intercept IMAP, POP3 and SMTP sessions, capturing passwords, OAuth2 tokens and messages.",
-      "score": 7.4,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152982"
-    },
-    {
-      "id": "CVE-2026-152981",
-      "published": "2026-12-16T00:23:31.920",
-      "lastModified": "2026-12-18T18:19:11.323",
-      "description": "libEtPan through 2.0.1 contains an improper certificate validation vulnerability in mailstream_openssl.c that fails to verify server hostnames and skips certificate verification unless mailstream_ssl_set_server_certicate() is called. On-path attackers can present any certificate to intercept IMAP, POP3 and SMTP sessions and capture passwords, OAuth2 tokens and message contents.",
-      "score": 7.4,
-      "severity": "HIGH",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152981"
-    },
-    {
-      "id": "CVE-2026-152980",
-      "published": "2026-12-16T00:23:31.223",
-      "lastModified": "2026-12-17T22:04:00.777",
-      "description": "Internxt drive-server-wip before commit cdc7271 contains an improper authentication vulnerability in UserController.createUser that allows unauthenticated attackers to claim pre-created users without email verification. Attackers can sign up with an unregistered invitee's email to receive their pending sharing and workspace invitations, with encryption keys re-encrypted to the attacker's public key.",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152980"
-    },
-    {
-      "id": "CVE-2024-58411",
-      "published": "2026-12-16T00:18:59.267",
-      "lastModified": "2026-12-17T21:55:56.113",
-      "description": "Afterlogic WebMail Lite before 9.7.7.build12 contains a stored cross-site scripting vulnerability in MailSo HtmlUtils::ClearHtml() because its event-handler denylist omits ontoggle. Unauthenticated attackers can send an HTML e-mail with a details open ontoggle payload that executes JavaScript when opened, stealing authentication tokens and acting as the victim.",
+      "id": "CVE-2026-139943",
+      "published": "2026-12-16T08:19:17.303",
+      "lastModified": "2026-12-17T15:23:16.487",
+      "description": "The VikBooking Hotel Booking Engine & PMS plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'type' parameter in all versions up to, and including, 1.8.23 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The endpoint's only access gate is a WordPress nonce bound to a fixed action string publicly emitted on front-end booking pages; because WordPress nonces for logged-out users are identical across all anonymous visitors, any unauthenticated attacker trivially possesses a valid token. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
       "score": 6.1,
       "severity": "MEDIUM",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-58411"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139943"
+    },
+    {
+      "id": "CVE-2026-136603",
+      "published": "2026-12-16T08:19:16.713",
+      "lastModified": "2026-12-17T15:23:12.650",
+      "description": "The WP First Letter Avatar plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'name' parameter in all versions up to, and including, 2.2.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires a Subscriber-level account whose display name contains a single quote — achievable via a POST to the REST /wp-json/wp/v2/users/me endpoint, as JSON bodies bypass wp_magic_quotes and sanitize_text_field preserves single quotes — and is exploitable on any site using a block theme (the WordPress default since 6.1) once the attacker's first comment is approved. Exploitation by unauthenticated attackers requires that guest comments allowed and the attacker's guest comment is approved once (core holds a new author's first comment for moderation). On a default installation, where that is not configured, the vulnerability requires attackers with custom-level access and above.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136603"
+    },
+    {
+      "id": "CVE-2026-136531",
+      "published": "2026-12-16T08:19:16.510",
+      "lastModified": "2026-12-16T21:21:26.980",
+      "description": "The pensopay Payments plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'id / order_id (JSON body)' parameter in all versions up to, and including, 7.2.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the merchant has not configured a PensoPay private key, which is the default state of a fresh installation, as the HMAC check accepts any body signed with an empty key in that scenario.",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136531"
+    },
+    {
+      "id": "CVE-2026-131745",
+      "published": "2026-12-16T08:19:16.310",
+      "lastModified": "2026-12-16T21:21:25.223",
+      "description": "Missing Authorization vulnerability in Kings Plugins MarketKing marketking-multivendor-marketplace-for-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MarketKing: from n/a before 2.2.00.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131745"
+    },
+    {
+      "id": "CVE-2026-131644",
+      "published": "2026-12-16T08:19:16.117",
+      "lastModified": "2026-12-16T21:21:25.080",
+      "description": "The UserPro - Community and User Profile WordPress Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_profile_bg' parameter in all versions up to, and including, 5.1.18 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131644"
+    },
+    {
+      "id": "CVE-2026-126719",
+      "published": "2026-12-16T08:19:15.280",
+      "lastModified": "2026-12-18T18:18:47.757",
+      "description": "The Quentn WP plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 1.2.16. The `quentn_reset_password()` function, registered on the `login_init` hook and reachable by unauthenticated requests, computes its autologin signature as a raw SHA-256 hash over the undelimited concatenation of the `vu`, `email`, `api_key`, and `force_login` fields — with no separator or length prefix between them — meaning the hash commits only to the total byte sequence and not to individual field boundaries, so a single legitimately issued `qntn_pwd` token is cryptographically valid for every possible partition of those bytes between `vu` and `email`. This makes it possible for unauthenticated attackers to rewrite the JSON blob so the email field resolves via `get_user_by()` to an Administrator account rather than the original recipient, while the same hash value and the already-satisfied expiry check remain valid, causing the `force_login` branch to issue a WordPress authentication cookie for that Administrator and granting full control over the site. Exploitation requires the attacker to possess a single legitimately issued Quentn autologin link for any lower-privilege account on the site, and to know an Administrator email address whose byte sequence can be formed by shifting the `vu`/`email` boundary within the signed concatenated string. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+      "score": 8.1,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126719"
+    },
+    {
+      "id": "CVE-2026-121467",
+      "published": "2026-12-16T08:19:15.087",
+      "lastModified": "2026-12-17T20:49:14.270",
+      "description": "The Datadog data source plugin kept the secure SOCKS proxy (Private Data Source Connect) settings of the most recently loaded proxy-enabled data source in a process-wide variable and applied them to data sources created afterwards. Data sources without the proxy configured could therefore send their requests through another data source's proxy connection and credentials. This could cause queries to fail, or let a user who can configure a data source send requests through a proxy connection that belongs to another data source. Affected versions are 3.14.0 and later. Grafana Cloud has been patched.",
+      "score": 4.2,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121467"
+    },
+    {
+      "id": "CVE-2026-109866",
+      "published": "2026-12-16T08:19:14.557",
+      "lastModified": "2026-12-18T22:57:24.813",
+      "description": "An uncontrolled recursion vulnerability exists in the LINE Android and iOS apps prior to version 26.18.0, and in the LINE Windows and macOS apps prior to version 26.7.0. The end-to-end encrypted message processing component does not adequately validate the structure of decrypted message content. As a result, an attacker who is able to send a crafted message to a victim could cause the application to crash when the message is received.",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109866"
+    },
+    {
+      "id": "CVE-2026-109117",
+      "published": "2026-12-16T08:19:14.363",
+      "lastModified": "2026-12-18T22:03:47.240",
+      "description": "PSKC Signature Verification Bypass in libpskc 2.0.1-2.6.14 may allow Denial-of-Service or OATH secret key substitution",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109117"
+    },
+    {
+      "id": "CVE-2025-13458",
+      "published": "2026-12-16T08:19:13.773",
+      "lastModified": "2026-12-16T17:17:51.667",
+      "description": "Multiple plugins for WordPress by merkulove are vulnerable to unauthorized access due to a missing capability check on the ajax_export_settings() and ajax_import_settings() functions of the TabMigration class in various versions. This makes it possible for authenticated attackers, with Subscriber-level access and above, to import and export plugin settings.",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-13458"
+    },
+    {
+      "id": "CVE-2026-153066",
+      "published": "2026-12-16T05:18:53.673",
+      "lastModified": "2026-12-16T17:17:57.290",
+      "description": "A vulnerability has been found in Katanemo Plano up to 0.4.40. Affected by this vulnerability is the function create_streaming_response_with_output_filter of the file crates/brightstaff/src/streaming.rs of the component brightstaff. Such manipulation leads to protection mechanism failure. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used. The name of the patch is b865d61fe742966a37d4000e09bb37521b327277. A patch should be applied to remediate this issue.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153066"
+    },
+    {
+      "id": "CVE-2026-153065",
+      "published": "2026-12-16T05:18:53.327",
+      "lastModified": "2026-12-16T16:19:56.763",
+      "description": "A flaw has been found in Mattpocock Sandcastle up to 0.15.0. Affected is the function cleanupWorktree of the file src/SandboxFactory.ts of the component Worktree Cleanup. This manipulation causes not failing securely. The attack can only be executed locally. The exploit has been published and may be used. Upgrading to version 0.16.0 is able to address this issue. Patch name: fcd7d6dc864c4317ded62d834807f29466bf0c5f. It is advisable to upgrade the affected component.",
+      "score": 4.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153065"
+    },
+    {
+      "id": "CVE-2026-153064",
+      "published": "2026-12-16T05:18:52.970",
+      "lastModified": "2026-12-17T19:18:32.267",
+      "description": "A security flaw has been discovered in stakpak agent up to 0.3.88. This affects the function AutoApproveManager::new of the file tui/src/services/auto_approve.rs of the component TUI Auto-approve Service. The manipulation results in incorrect authorization. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153064"
+    },
+    {
+      "id": "CVE-2026-151959",
+      "published": "2026-12-16T05:18:52.750",
+      "lastModified": "2026-12-18T18:19:06.117",
+      "description": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to generic SQL Injection via the 'import_args[id_employee]' parameter in all versions up to, and including, 1.2.24 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The administrator capability check can be bypassed entirely by supplying a different value for the POST 'option' parameter, which causes the runtime-derived hook name to change and the check to never fire; a valid nonce required by the endpoint is freely available to unauthenticated visitors on any page rendering the [vikappointments view=\"employeeslist\"] shortcode.",
+      "score": 7.5,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151959"
+    },
+    {
+      "id": "CVE-2026-151749",
+      "published": "2026-12-16T05:18:52.537",
+      "lastModified": "2026-12-16T17:17:56.883",
+      "description": "The rtMedia for WordPress, BuddyPress and bbPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'context_id' parameter in all versions up to, and including, 4.7.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The rtmedia_upload_nonce required by the endpoint's only gate is printed on every public front-end page, meaning no account of any kind is needed to obtain a valid nonce and complete the upload.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151749"
+    },
+    {
+      "id": "CVE-2026-149240",
+      "published": "2026-12-16T05:18:51.080",
+      "lastModified": "2026-12-17T16:35:37.367",
+      "description": "LiteLLM provided by Berri AI contains an improper access control vulnerability that allows an authenticated attacker to obtain information related to other tenants that they are not authorized to access.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149240"
+    },
+    {
+      "id": "CVE-2026-147604",
+      "published": "2026-12-16T05:18:50.570",
+      "lastModified": "2026-12-18T23:23:48.647",
+      "description": "Authentication Bypass by Primary Weakness vulnerability in malach-it boruta allows an attacker who obtains an unexchanged OAuth authorization code to access protected resources as the resource owner, without the client secret or the PKCE code verifier.\n\nBoruta.Ecto.TokenStore caches authorization codes and access tokens under the same key, which it builds from the token value. On a cache hit, Boruta.Ecto.AccessTokens.get_by/1 and Boruta.Ecto.Codes.get_by/1 return the cached token and do not check its type. The database queries of both functions filter on the type. Boruta.Oauth.Authorization.AccessToken.authorize/1 therefore accepts a cached code as a bearer access token until the code is exchanged or expires. In the other direction, the token endpoint accepts a cached access token as an authorization code when the redirect_uri matches.\n\nThis issue affects boruta: from 1.0.0 before 2.3.9 and from 3.0.0-beta.1 onward.",
+      "score": 7.6,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147604"
+    },
+    {
+      "id": "CVE-2026-141914",
+      "published": "2026-12-16T05:18:49.607",
+      "lastModified": "2026-12-18T22:57:24.813",
+      "description": "An out-of-bounds read vulnerability exists in VT STUDIO Ver.8.56 and earlier. Opening a specially crafted VS4 file may lead to information exposure or arbitrary code execution on the affected product.",
+      "score": 7.8,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141914"
+    },
+    {
+      "id": "CVE-2026-120121",
+      "published": "2026-12-16T05:18:45.113",
+      "lastModified": "2026-12-16T16:18:50.250",
+      "description": "The GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'title (post_title via REST wp/v2/<achievement-type>)' parameter in all versions up to, and including, 8.2.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. A Contributor can craft a malicious achievement title via the REST API, embed the [gamipress_achievement] shortcode in a pending post, and trigger script execution in the browser of any editor or administrator who previews or publishes that post.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120121"
+    },
+    {
+      "id": "CVE-2026-153063",
+      "published": "2026-12-16T04:17:49.953",
+      "lastModified": "2026-12-16T21:22:18.800",
+      "description": "A vulnerability was determined in jonschlinkert gray-matter up to 4.0.3. The affected element is the function parseMatter of the file index.js. Executing a manipulation can lead to inefficient regular expression complexity. The attack may be launched remotely. The pull request to fix this issue awaits acceptance.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153063"
+    },
+    {
+      "id": "CVE-2026-153062",
+      "published": "2026-12-16T04:17:49.680",
+      "lastModified": "2026-12-18T18:19:12.677",
+      "description": "A vulnerability has been found in 0x4m4 hexstrike-ai up to d689933ff579d839c676c82b231f8e98326c5f04. This issue affects the function _in_scope of the file hexstrike_server.py of the component HTTP Testing Framework. Such manipulation leads to incorrect authorization. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153062"
+    },
+    {
+      "id": "CVE-2026-151679",
+      "published": "2026-12-16T04:17:49.493",
+      "lastModified": "2026-12-17T15:24:41.240",
+      "description": "The CryptX plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (css_class attribute of [cryptx] inside comment body)' parameter in all versions up to, and including, 4.2.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. On block-based themes, CryptX processes shortcodes found inside rendered comment blocks via the render_block hook, meaning a crafted [cryptx] shortcode submitted in an unauthenticated comment is executed for all subsequent page viewers once the comment clears standard moderation.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151679"
+    },
+    {
+      "id": "CVE-2026-151446",
+      "published": "2026-12-16T04:17:49.360",
+      "lastModified": "2026-12-18T23:23:48.647",
+      "description": "Missing Critical Step in Authentication vulnerability in elixir-ecto postgrex allows an attacker in the network path to impersonate a PostgreSQL server to a client that sets channel_binding: :require.\n\nWhen the server sends AuthenticationOk, Postgrex.Protocol.auth_recv/3 in lib/postgrex/protocol.ex checks only that the client selected SCRAM-SHA-256-PLUS. It does not check that the server sent AuthenticationSASLFinal and that Postgrex.SCRAM.verify_server/3 accepted the server signature. A server that answers the client final message with AuthenticationOk completes the handshake without proof that it knows the password verifier or the channel binding data. The client then sends its queries to that server and accepts the results. An application is affected when it relies on channel binding to authenticate the server, for example with ssl: [verify: :verify_none].\n\nThis issue affects postgrex: from 0.23.0 before 0.23.1.",
+      "score": 8.3,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151446"
+    },
+    {
+      "id": "CVE-2026-149224",
+      "published": "2026-12-16T04:17:48.267",
+      "lastModified": "2026-12-18T23:22:45.910",
+      "description": "Incorrect Authorization vulnerability in ash-project ash_phoenix lets a user who submits AshPhoenix.FilterForm params filter on attributes and aggregates hidden from them by Ash field policies, and learn their values from which rows come back.\n\nAshPhoenix.FilterForm built the reference for a filtered attribute or aggregate as a plain ref, without marking it as user input (input?: true), and applied the filter with Ash.Query.do_filter/2. Ash replaces fields the actor may not see with nil only in input refs, so FilterForm filters ran against the real values. Repeated greater_than, eq or contains probes recover a protected value exactly, for example a salary in about 25 requests. Calculations were already marked as input. The fix marks attribute and aggregate refs as input too.\n\nThis issue affects ash_phoenix: from 1.1.0 before 2.3.27.",
+      "score": 6,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149224"
+    },
+    {
+      "id": "CVE-2026-147789",
+      "published": "2026-12-16T04:17:47.887",
+      "lastModified": "2026-12-16T21:21:40.547",
+      "description": "The Themify Builder plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 7.8.7. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with author-level access and above, to overwrite or create arbitrary post meta — including security-relevant keys such as _wp_page_template and _themify_builder_settings_json — on any post or page, including administrator-owned content, and re-parent uploaded attachments onto those posts. The upload_files capability and themify-plupload nonce checks required to reach the vulnerable handler are trivially satisfied by any Author, as the nonce is emitted on every post-edit screen that renders a Themify plupload field.",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147789"
+    },
+    {
+      "id": "CVE-2026-147716",
+      "published": "2026-12-16T04:17:47.670",
+      "lastModified": "2026-12-17T15:23:52.830",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the '<opt_name>[<multi_text_field_id>][] (e.g. poc_opts[poc-links][])' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a theme or plugin has declared a Redux Users profile containing a multi_text field and a second user-changeable field sharing a required dependency, and that an administrator opens the attacker's user-edit.php profile page and interacts with that second parent control to trigger dependency re-evaluation. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147716"
+    },
+    {
+      "id": "CVE-2026-146741",
+      "published": "2026-12-16T04:17:47.487",
+      "lastModified": "2026-12-16T17:17:55.637",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '{opt_name}[{social_profiles_field_id}][0][data] (URL-encoded JSON) and {opt_name}[{media_field_id}][id]/[url]' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The bypass is effective because wp_kses_post() sees no raw HTML markup in the URL-encoded JSON payload on save, and the missing capability check in Redux_Options_Constructor::set() allows a Subscriber's poisoned user meta to be promoted to the site-wide option during their own admin_init request, without any administrator involvement.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146741"
+    },
+    {
+      "id": "CVE-2026-145201",
+      "published": "2026-12-16T04:17:47.283",
+      "lastModified": "2026-12-16T16:19:02.673",
+      "description": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.2.24 via the getTemplate function. This is due to missing capability checks on the media.dropupload and configuration.mailpreview AJAX tasks, combined with a bypassable pre-dispatch hook and a publicly leaked nonce. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. A valid nonce is publicly emitted on any page rendering the [vikappointments view=\"employeeslist\"] shortcode, and the capability-check callback can be silently skipped by setting option=other in the request, which rewrites the pre-dispatch hook name to an unregistered hook.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145201"
+    },
+    {
+      "id": "CVE-2026-144219",
+      "published": "2026-12-16T04:17:47.097",
+      "lastModified": "2026-12-17T15:23:26.513",
+      "description": "The Ultimate Gift Cards for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wps_wgm_message' parameter in all versions up to, and including, 3.2.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The add-to-cart handler is accessible to unauthenticated visitors because its only access gate is a nonce (wps_wgm_single_nonce) that the plugin itself emits on the public gift card product page, requiring no capability check to pass.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144219"
+    },
+    {
+      "id": "CVE-2026-142528",
+      "published": "2026-12-16T04:17:46.920",
+      "lastModified": "2026-12-16T21:21:30.907",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '<opt_name>[<field_id>][gradient-angle] (e.g. acme_options[author-box-gradient][gradient-angle])' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires a theme or plugin to register two or more Redux profile boxes under the same opt_name, with a color_gradient field containing gradient-angle in any box other than the last registered, as the validator bug only leaves the final box's fields protected.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142528"
+    },
+    {
+      "id": "CVE-2026-139965",
+      "published": "2026-12-16T04:17:46.520",
+      "lastModified": "2026-12-18T23:22:45.910",
+      "description": "Improper Validation of Specified Quantity in Input vulnerability in elixir-ecto postgrex allows an attacker to exhaust CPU time via a Decimal query parameter with a large exponent.\n\nPostgrex.Extensions.Numeric.encode_numeric/1 in lib/postgrex/extensions/numeric.ex computes the power of ten for the exponent and the full digit list of the value before it checks that the value fits a PostgreSQL numeric. The work grows quadratically with the exponent, and an out-of-range value raises DBConnection.EncodeError only after the work is done. An application is affected when it passes a Decimal struct with an attacker-controlled exponent as a query parameter. The parser of decimal 3.0 and later rejects such exponents, so the struct must come from an earlier decimal version or from code that builds the struct without the parser, such as a deserializer.\n\nThis issue affects postgrex: from 0.13.0-rc.0 before 0.23.1.",
+      "score": 2.1,
+      "severity": "LOW",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139965"
+    },
+    {
+      "id": "CVE-2026-137055",
+      "published": "2026-12-16T04:17:46.323",
+      "lastModified": "2026-12-17T15:23:13.083",
+      "description": "The FundEngine – Donation and Crowdfunding Platform plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'xs_donate_data_submit[additonal][receipt_note] (and any additonal key)' parameter in all versions up to, and including, 1.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wp_rest nonce required by the REST endpoint is localized on any front-end page that loads the plugin's donation script and is valid for unauthenticated (user ID 0) requests, making the endpoint effectively public.",
+      "score": 7.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137055"
+    },
+    {
+      "id": "CVE-2026-136217",
+      "published": "2026-12-16T04:17:46.107",
+      "lastModified": "2026-12-16T17:17:54.490",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '{opt_name}[{field_id}][] (icon-picker select value array)' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site's Redux configuration to declare a Users profile containing a select field with an icon set data source configured as both multi and sortable, which is a documented but non-default configuration.",
+      "score": 6.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136217"
+    },
+    {
+      "id": "CVE-2026-135648",
+      "published": "2026-12-16T04:17:45.887",
+      "lastModified": "2026-12-16T16:19:00.487",
+      "description": "The User Frontend – Membership, User Registration, User Profile, User Directory & Content Restriction with Frontend Post Submission plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 4.3.15 This is due to an asymmetry between the protected-shortcode guard in the `submit_post` function — which uses `wpuf_normalize_for_shortcode_check()` to perform a literal `stripos()` search for `[wpuf-registration` — and the save path, which additionally calls `strip_shortcodes()` before persisting content via `wp_insert_post()`; a nested `post_content` payload such as `[wpuf-reg[caption]istration role=\"editor\"]` bypasses the guard's literal match, whereupon `strip_shortcodes()` collapses it into a live `[wpuf-registration role=\"editor\"]` shortcode that is stored and rendered unimpeded because the render-time safety net `wpuf_modify_shortcodes()` is never triggered (the frontend submission path does not write the `_edit_last` post meta it requires), and `is_role_allowed_for_registration()` accepts the Editor role by design since its forbidden-capability list omits `unfiltered_html`, `edit_others_posts`, `publish_pages`, `moderate_comments`, and other editor-level capabilities. This makes it possible for unauthenticated attackers to create a publicly accessible registration form that grants any registrant a full Editor account — with capabilities including `unfiltered_html`, `edit_others_posts`, `delete_others_posts`, `publish_pages`, and `moderate_comments` — by publishing a post that renders the attacker-controlled shortcode and completing the resulting registration. Authentication of Subscriber-level or above is required only when the targeted WPUF form does not have guest posting enabled. Successful exploitation gives the attacker control of a distinct, already-privileged editor account; it does not promote the attacker's original account. Exploitation by unauthenticated attackers requires that a WPUF submission form is configured with post_permission='guest_post' (non-default). On a default installation, where that is not configured, the vulnerability requires attackers with subscriber-level access and above.",
+      "score": 9.8,
+      "severity": "CRITICAL",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135648"
+    },
+    {
+      "id": "CVE-2026-134907",
+      "published": "2026-12-16T04:17:45.527",
+      "lastModified": "2026-12-18T23:22:45.910",
+      "description": "Inefficient Algorithmic Complexity vulnerability in Phoenix.LiveView.UploadConfig in phoenixframework phoenix_live_view allows an attacker who can load a LiveView page with a file upload to exhaust server CPU and memory via upload messages that list a large number of entries.\n\nput_entries/2 in lib/phoenix_live_view/upload_config.ex registers every entry the client sends. For each entry it searches the registered entries linearly and appends to the end of the entry list, so registration takes time quadratic in the number of entries. The max_entries limit is checked only after all entries are registered, and Phoenix.LiveView.Upload.put_entries/4 keeps the over-limit entries in the LiveView state. Every LiveView that calls allow_upload/3 is affected, whatever its max_entries setting.\n\nThis issue affects phoenix_live_view: from 0.15.0 before 1.0.22, from 1.1.0-rc.0 before 1.1.36, and from 1.2.0-rc.0 before 1.2.17.",
+      "score": 8.2,
+      "severity": "HIGH",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134907"
+    },
+    {
+      "id": "CVE-2026-133399",
+      "published": "2026-12-16T04:17:45.317",
+      "lastModified": "2026-12-17T15:23:00.367",
+      "description": "The ShortPixel Image Optimizer – Optimize Images, Convert WebP & AVIF plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_content (planted earlier via bbp_reply_content)' parameter in all versions up to, and including, 6.6.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires a two-step chain: a Subscriber-level attacker plants a Unicode-escaped payload (e.g. via a bbPress reply) that survives wp_kses as inert text, and the payload is activated only when an Author-or-higher user subsequently performs the legitimate ShortPixel 'Change Filename' action on an image referenced by that content. Successful exploitation additionally requires an action by an author — the attacker cannot trigger the vulnerability on their own.",
+      "score": 4.4,
+      "severity": "MEDIUM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133399"
     }
   ]
 }
